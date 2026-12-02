@@ -8,6 +8,17 @@ App de treino, dieta, corrida e rede social do Higo. Ele é o dono, fala portugu
 - **Mudanças no Supabase quem aplica é o Higo.** Escreva o `.sql` e explique o passo a passo; ele roda no SQL Editor.
 - **Chaves de API e senhas:** nunca pedir nem digitar no chat. Ele cola direto no Supabase.
 - **Saúde:** nada de recomendar dose de suplemento nem dar conselho médico no app.
+- **Design: sempre use a skill `frontend-design`** em qualquer mudança de tela, layout ou visual (cartões, telas novas, site, página de download). O visual do ATHOS é preto com dourado. Antes de gerar o APK, mostre imagens.
+- **Use TODAS as skills do Higo quando servirem.** Antes de começar, veja a lista de skills disponíveis e carregue as que se aplicam à tarefa. Exemplos:
+  - `frontend-design`: design de qualquer tela.
+  - `claude-security`, `ponytail-review` ou `ponytail-audit` e as do `strix-main`: segurança e revisão de código.
+  - `video-editor`, `video-making` e `tiktok-vlog-editor`: vídeos do ATHOS, como o tutorial e a divulgação.
+  - `claude-md-management`: manter este arquivo em dia.
+  - `headroom`: arquivos grandes, como o `app_base.html`.
+  - `dataviz`: gráficos do app.
+  - `skill-creator`: criar skills novas.
+  
+  Se uma skill não se aplica, não force.
 - **Chave de assinatura do APK** (`.jks`, alias `ficha`): fica com o Higo e **nunca vai para o repositório**. Use sempre a mesma chave, porque sem ela o Android recusa a atualização.
 
 ## Como o projeto é montado
