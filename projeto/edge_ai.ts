@@ -22,9 +22,10 @@ const late = (deadline: number) => { if (Date.now() > deadline - 300) throw new 
 const GEM = "https://generativelanguage.googleapis.com/v1beta/models";
 let gemModels: string[] | null = null, gemAt = 0;
 const gemThink: Record<string, any> = {};
-async function gemList(key: string): Promise<string[]> {
+async function gemList(key: string, deadline: number): Promise<string[]> {
   if (gemModels && Date.now() - gemAt < 6 * 3600e3) return gemModels;
-  const r = await fetch(GEM + "?pageSize=1000", { headers: { "x-goog-api-key": key } });
+  // com prazo: sem ele, a lista travada segurava a função inteira e o uso do dia não era devolvido
+  const r = await fetch(GEM + "?pageSize=1000", { headers: { "x-goog-api-key": key }, signal: sig(deadline) });
   if (!r.ok) throw new AiErr(r.status === 429 ? "rate_limited" : "upstream_error");
   const j = await r.json();
   const ver = (n: string) => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
@@ -38,7 +39,7 @@ async function gemList(key: string): Promise<string[]> {
   return gemModels!;
 }
 async function callGemini(key: string, turns: Turn[], imgs: string[], json: boolean, quick: boolean, deadline: number, fast = true) {
-  const ms = await gemList(key);
+  const ms = await gemList(key, deadline);
   const lite = ms.filter((m) => /lite/.test(m)), full = ms.filter((m) => !/lite/.test(m));
   const order = quick ? [...lite, ...full] : [...full, ...lite];
   const contents = turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: String(t.content) }] as any[] }));
@@ -66,6 +67,8 @@ async function callGemini(key: string, turns: Turn[], imgs: string[], json: bool
     if (r.ok) {
       const j = await r.json(); const c = j.candidates && j.candidates[0];
       const t = c && c.content ? (c.content.parts || []).map((p: any) => p.text || "").join("") : "";
+      // JSON cortado pelo limite de tokens não serve para o app: tenta o próximo motor
+      if (t.trim() && json && c.finishReason === "MAX_TOKENS") { last = "truncated"; continue; }
       if (t.trim()) return { text: t, used: "Gemini · " + m };
       if ((j.promptFeedback && j.promptFeedback.blockReason) || (c && c.finishReason === "SAFETY")) throw new AiErr("refused");
       last = "empty_completion"; continue;
@@ -89,7 +92,7 @@ async function groqRaw(key: string, model: string, messages: any[], json: boolea
   let r = await send();
   if (r.status === 400 && body.reasoning_effort) { delete body.reasoning_effort; late(deadline); r = await send(); }
   if (r.status === 400 && json) { delete body.response_format; late(deadline); r = await send(); }
-  if (r.ok) { const j = await r.json(); const t = stripThink(j.choices?.[0]?.message?.content); if (!t) throw new AiErr("empty_completion"); return t; }
+  if (r.ok) { const j = await r.json(); const t = stripThink(j.choices?.[0]?.message?.content); if (!t) throw new AiErr("empty_completion"); if (json && j.choices?.[0]?.finish_reason === "length") throw new AiErr("truncated"); return t; }
   throw new AiErr(r.status === 429 ? "rate_limited" : "upstream_error");
 }
 const groqMsgs = (turns: Turn[], imgs: string[]) => turns.map((t, i) => {
@@ -137,7 +140,7 @@ async function compatRaw(url: string, key: string, model: string, messages: any[
   const send = () => fetch(url, { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: sig(deadline) });
   let r = await send();
   if ((r.status === 400 || r.status === 422) && json) { delete body.response_format; late(deadline); r = await send(); }
-  if (r.ok) { const j = await r.json(); const t = stripThink(j.choices?.[0]?.message?.content || j.result?.response || ""); if (!t) throw new AiErr("empty_completion"); return t; }
+  if (r.ok) { const j = await r.json(); const t = stripThink(j.choices?.[0]?.message?.content || j.result?.response || ""); if (!t) throw new AiErr("empty_completion"); if (json && j.choices?.[0]?.finish_reason === "length") throw new AiErr("truncated"); return t; }
   try { lastHttp = `${model} HTTP ${r.status} ${(await r.text()).slice(0, 160)}`; } catch (_) { lastHttp = `${model} HTTP ${r.status}`; }
   throw new AiErr(r.status === 429 ? "rate_limited" : "upstream_error");
 }
@@ -222,7 +225,7 @@ Deno.serve(async (req) => {
     let tb: any = {}; try { tb = await req.json(); } catch (_) { /* sem corpo */ }
     if (tb && tb.gemdiag) {
       // diagnóstico: tempo de cada modelo do Gemini, com e sem "pensamento"
-      const gk = Deno.env.get("GEMINI_KEY")!; const ms = await gemList(gk); const rows: Record<string, string> = {};
+      const gk = Deno.env.get("GEMINI_KEY")!; const ms = await gemList(gk, Date.now() + 10000); const rows: Record<string, string> = {};
       await Promise.all(ms.slice(0, 6).flatMap((m) => [true, false].map(async (fast) => {
         const body: any = { contents: [{ role: "user", parts: [{ text: "Responda só com a palavra: OK" }] }], generationConfig: { temperature: 0.4 } };
         if (fast) body.generationConfig.thinkingConfig = /gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: "minimal" };

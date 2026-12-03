@@ -93,9 +93,10 @@ async function groqSetup(key){
 
 /* ----- IA do ATHOS (servidor, sem chave) ----- */
 async function callServer(turns,b64s,json,quick){
-  let res;try{res=await SOC.sb.functions.invoke('ai',{body:{turns,images:b64s,json:!!json,quick:!!quick}})}catch(e){throw{code:'offline'}}
+  // o supabase-js 2.45 não aceita prazo no invoke: sem isto, servidor travado deixa o Coach "pensando" para sempre
+  let res,tm;try{res=await Promise.race([SOC.sb.functions.invoke('ai',{body:{turns,images:b64s,json:!!json,quick:!!quick}}),new Promise((_,no)=>{tm=setTimeout(()=>no({code:'timeout'}),150000)})])}catch(e){throw{code:e&&e.code==='timeout'?'timeout':'offline'}}finally{clearTimeout(tm)}
   const{data,error}=res;
-  if(error){let code='upstream_error';try{const ctx=error.context;if(ctx&&ctx.json){const j=await ctx.json();code=j.code||code}else if(/fetch|network/i.test(error.message||''))code='offline'}catch(e){}
+  if(error){let code='upstream_error';try{const ctx=error.context;if(error.name==='FunctionsFetchError')code='offline';else if(ctx&&ctx.json){const j=await ctx.json();code=j.code||code}}catch(e){}
     if(code==='user_limit'){AI.srvLeft=0;lsSet('ficha.ai',AI)}
     throw{code:code==='not_logged'?'not_granted':code}}
   if(!data||typeof data.text!=='string')throw{code:'upstream_error'};
