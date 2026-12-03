@@ -76,7 +76,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 
 ### Hoje (`app_base.html` mais blocos)
 - **Bolinhas da semana:** acendem nos dias com treino ou refeição e mostram a sequência 🔥.
-- **Anel dourado de calorias:** mostra quanto falta, já descontando as calorias do treino. Fica primeiro na tela.
+- **Anel dourado de calorias:** mostra quanto falta da meta do dia. As calorias gastas no treino aparecem ao lado (🔥), mas **não são somadas à meta**: a meta automática já traz o fator de atividade, e somar de novo contaria em dobro (auditoria 5). Fica primeiro na tela.
 - **Atalhos:** + Refeição, + Água e + Peso.
 - **Treino de hoje:** sugere a próxima ficha.
 - **Contador de passos** (`step_block.js`, 2.5.12):
@@ -221,7 +221,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 - O app usa a chave pública (anon). Segredos como `GEMINI_KEY` e `GROQ_KEY` ficam só no Supabase.
 
 ## Estado atual
-- **Versão no ar:** 2.5.15 (versionCode 52), publicada em 2026-12-03: recorde só com carga anterior para superar. A 2.5.14 trouxe as correções do treino (auditoria 4/9); a 2.5.13, o Coach mais seguro.
+- **Versão no ar:** 2.5.15 (versionCode 52; a 2.5.16 com as correções da dieta está só na branch `claude/05-dieta`), publicada em 2026-12-03: recorde só com carga anterior para superar. A 2.5.14 trouxe as correções do treino (auditoria 4/9); a 2.5.13, o Coach mais seguro.
 - **SQL já aplicado:** `moderacao.sql`. A conta do Higo é moderadora.
 - **SQL escrito mas NÃO aplicado:**
   - `db_limites.sql`, com tempos-limite do banco. O Higo preferiu deixar para depois.
@@ -241,7 +241,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 | 2 | Segurança e LGPD: RLS, RPC, SECURITY DEFINER, buckets, Edge Functions, abuso da IA, exclusão e exportação de dados | 1 | Opus alto, com `claude-security` e `strix` | **Feita** (`02-seguranca-lgpd.md`, branch `claude/auditoria-seguranca-lgpd-*`). Correções e SQL ainda não aplicados |
 | 3 | Coach ATHOS: memória, contexto cruzado, streaming, custo, provedores, anti-alucinação | 4 | Opus médio | **Feita** (`03-coach-atheos.md`, branch `claude/03-coach`, testes em `auditoria/03-coach-testes/`). Corrigido: biblioteca sem dose de creatina, prazo de 150 s no Coach, Edge com prazo no Gemini e JSON cortado indo ao próximo motor, ficha cortada/nula, "sem internet", regras de dose e injeção, sair da conta apaga conversa e chave, IA tolera formato errado, novidades 2.5.13. Pendente do Higo: aplicar `coach_kb.sql`, publicar a Edge `ai`, conferir cotas do Gemini/Groq, testar 7 perguntas no app, decidir streaming (C1) e memória (C2) |
 | 4 | Treino: evolução física, recuperação e descanso, calendário inteligente | 2, 3, 5 | Sonnet alto | **Feita** (`04-treino.md`, branch `claude/04-treino`, testes em `auditoria/04-treino-testes/`). Corrigidos com teste: treino esquecido aberto (duração e kcal), peso do corpo no relatório, 1RM do gráfico, sugestão de carga após pausa longa, empate do próximo treino, descanso que some ao reabrir, cardio com entrada absurda. Publicadas a 2.5.14 e a 2.5.15 (primeiro registro não conta como recorde). Pendente do Higo: testar no celular. Propostas P-B a P-I (volume por grupo e deload, descanso por tipo, calendário) |
-| 5 | Dieta: lista de compras, planejamento semanal, precisão do registro | 6 | Sonnet médio | **Falta** |
+| 5 | Dieta: lista de compras, planejamento semanal, precisão do registro | 6 | Sonnet médio | **Feita** (`05-dieta.md`, branch `claude/05-dieta`, testes em `auditoria/05-dieta-testes/`). Corrigidos com teste: meta automática sem piso (890 kcal) e com idade/peso impossíveis, plano da IA somado duas vezes sem perguntar, Dieta presa em "Ontem" com o app aberto na virada do dia, código de barras com NaN e dado impossível, porção da embalagem não salva, kcal negativo (manual, edição, IA), salvar edição de item já apagado levando o vizinho, grama e kcal incoerentes no plano, busca por palavras fora de ordem, creatina com "dose" na lista de alimentos; novidades 2.5.16. **Plano semanal e lista de compras: AUSENTES** (propostas). Pendente do Higo: testar no celular, decidir D-A a D-D, publicar a 2.5.16 |
 | 6 | Corrida e dispositivos: parciais, altimetria, GPS e Health Connect (viabilidade sem Gradle) | 7, 8 | Sonnet alto | **Falta.** Já existe base em `05-android-nativo.md` e `05b-medicao-emulador.md` (serviço de GPS, relógio da corrida, build sem Gradle). Não cobre parciais, altimetria nem Health Connect |
 | 7 | Social e gamificação: feed, desafios, clubes, vários moderadores, antispam, XP e medalhas | 9, 12 | Sonnet médio | **Falta** |
 | 8 | UX, design e recursos profissionais: contagem de toques, tutorial, offline, recuperação de senha, suporte, métricas | 10, 11 | Sonnet alto, com `frontend-design` e Playwright | **Falta.** Ponto já levantado: o portão de atualização bloqueia o app sem internet (decisão do Higo) |

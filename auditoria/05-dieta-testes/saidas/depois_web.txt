@@ -1,0 +1,31 @@
+PASSOU    F1 metas: Mifflin-St Jeor, atividade, objetivo e água batem com a conta feita à mão | A=2740/1768 (2740/1768) B=1350 (1350) C=3350 (3350) água=2800
+PASSOU    F1b proteína, carbo e gordura somam as calorias da meta (±10 kcal) | desvios acima de 10 kcal: []
+PASSOU    F1c meta automática nunca abaixo de 1.200 kcal (mulher de 50 kg, sedentária, perder gordura) | kcal=1200 e 1200; carbo=89 g
+PASSOU    F1d idade 250, altura 17 cm, peso 8.000 kg e idade 3 não geram meta | resultados=[null,null,null,null]
+PASSOU    F2 tabela de 69 alimentos: kcal fecha com os macros (exceto álcool) | nenhum desvio acima de 20% e 25 kcal
+PASSOU    F2b a lista de alimentos não traz suplemento com "dose" (creatina 3 g = recomendação de dose) | encontrado: []
+PASSOU    F3 gramas: 150 g de arroz = 192 kcal; 40 registros de 33 g de banana: desvio de macros ≤ 0,05 g por item | 150g=192/3.8/42.2; 0,1g=0.1; 1kg=1280; 40x banana=1292.0 (exato 1293.6); prot 16.0 (17.2)
+PASSOU    F4 soma do dia: vírgula decimal, texto, nulo, dia sem refeições, dia que não existe | {"kcal":200.75,"p":3,"c":2,"f":3,"n":2}
+PASSOU    F5 plano ajustado: kcal de cada item bate com gramas × valor por 100 g (≤ 2%) e a refeição fica a ≤ 5% do alvo | pior item=0.2% | pior refeição vs alvo=4.3%
+PASSOU    F6 IA com kcal ou macros negativos não registra valor negativo | [[0,0,5,1],[0,0,0,0]]
+PASSOU    E3 repetir o café de ontem: 2 itens copiados com ids novos, mesmas calorias, botão some; sem botão onde ontem não tem nada | copiados=2 kcal=198 idsNovos=true
+PASSOU    E1 busca + 150 g de arroz grava 192 kcal no almoço | item={"n":"Arroz branco cozido","g":150,"k":192,"p":3.8}
+PASSOU    E2 porção padrão do pão francês = 50 g (150 kcal); chip "100 g" troca para 300 kcal | padrão=50 g, depois=100 g, gravado=300 kcal
+PASSOU    E4 editar: 200 g = 256 kcal e muda para o jantar; apagar um item não mexe nos outros | jantar=256 kcal/200 g, almoço antes de apagar=1, jantar depois=1
+PASSOU    E5 anel do Hoje: "kcal restam" NÃO muda com o treino (mostra as gastas à parte). Meta já tem o fator de atividade, somar de novo contaria em dobro | sem treino=2.240, com treino de 300 kcal=2.240, kcal gastas mostradas=300
+PASSOU    E6 app aberto de um dia para o outro: a aba Dieta passa a ser "Hoje" (e não fica em "Ontem") | antes="Hoje" depois da virada="Hoje"
+PASSOU    E8a código de barras: porção da embalagem (26 g) já vem preenchida; 52 g = 260 kcal gravados | porção=26 g, gravado=260 kcal/52 g
+PASSOU    E8b ao salvar em "Meus alimentos" guarda também a porção da embalagem (não volta a 100 g) | customFoods[0]={"name":"Leite em pó — Marca X","kcal":500,"p":26,"c":38,"f":27,"pg":26,"pl":"1 porção da embalagem"}
+PASSOU    E7 plano inteiro duas vezes: a segunda pergunta antes de duplicar (e duplica só se a pessoa confirmar) | após 2º toque=2 itens, pergunta=true, após confirmar=4
+PASSOU    E9 busca "frango peito" acha "Peito de frango grelhado" (palavras em qualquer ordem, sem acento nem maiúscula) | "frango peito"=1 resultado(s), "PEITO de frango"=1
+PASSOU    E8c só kJ na base: 1.046 kJ por 100 g viram 250 kcal | texto="250 kcal · P 6 g · C 70 g · G 10 g"
+PASSOU    E10 alimento manual com kcal "-300" não grava valor negativo | kcal=0 prot=0
+PASSOU    E13 dia sem "meals" (hoje) e com "meals: null" (ontem) abrem a aba Dieta sem erro | erros=[]
+PASSOU    E11 Tomei põe o whey (120 kcal) na dieta uma vez; creatina sem calorias não cria item; desmarcar tira | itens ao marcar=1 (120 kcal), depois de desmarcar=0
+PASSOU    E14 datas do app usam o relógio local: 22:30 de 03/12 em Brasília é dia 03 (o ISO daria 04); nenhum toISOString().slice(0,10) no build | local=2026-12-03 iso=2026-12-04 usos de ISO como data=0
+PASSOU    E12 água: +250 +250 +500 −250 −2000 +250 termina em 250 ml (nunca negativa) e fica salva | água=250
+PASSOU    E15 salvar a edição de um item que já foi apagado não apaga outro item (antes: splice(-1) levava o último) | almoço=["e2"] total=1
+PASSOU    E8d kcal ilegível ("abc") na base: avisa em vez de mostrar NaN | msg="Produto quebrado: os valores desse cadastro parecem errados. Use o modo Manual com o rótulo." box=""
+PASSOU    E8e 3.200 kcal por 100 g (impossível: gordura pura tem 900) não é aceito sem aviso | msg="Produto absurdo: os valores desse cadastro parecem errados. Use o modo Manual com o rótulo." box=""
+
+29 casos | 29 passaram | 0 quebraram | 40.6 s (web)

@@ -584,7 +584,7 @@ const FOODS=[
 ['Queijo mussarela',330,22.6,3.0,25.2,20,'1 fatia'],['Queijo minas frescal',264,17.4,3.2,20.2,30,'1 fatia'],['Requeijão cremoso',257,9.6,2.4,23.4,15,'1 colher de sopa'],
 ['Iogurte natural integral',51,4.1,1.9,3.0,170,'1 pote'],['Iogurte grego tradicional',110,4.6,12.0,5.0,100,'1 pote'],
 ['Leite integral',61,2.9,4.3,3.2,200,'1 copo (200 ml)'],['Leite desnatado',35,3.4,4.9,0.1,200,'1 copo (200 ml)'],
-['Whey protein (concentrado)',400,75.0,10.0,6.0,30,'1 scoop'],['Creatina',0,0,0,0,3,'1 dose'],
+['Whey protein (concentrado)',400,75.0,10.0,6.0,30,'1 scoop'],
 ['Pasta de amendoim',588,25.0,20.0,50.0,15,'1 colher de sopa'],['Amendoim torrado',606,22.5,18.7,54.0,30,'1 punhado'],['Castanha-do-pará',643,14.5,15.1,63.5,8,'2 unidades'],
 ['Azeite de oliva',884,0,0,100,13,'1 colher de sopa'],['Manteiga',726,0.4,0.1,82.4,5,'1 colher de chá'],
 ['Alface',11,1.3,1.7,0.2,40,'1 pires'],['Tomate',15,1.1,3.1,0.2,100,'1 unidade'],['Brócolis cozido',25,2.1,4.4,0.5,60,'3 ramos'],
@@ -700,11 +700,12 @@ function weightsList(){return Object.values(S.days).filter(d=>d.weight).sort((a,
 function curWeight(){const w=weightsList();return w.length?w[w.length-1].kg:S.profile.weight}
 function calcGoals(p,w){
   if(!(p.age&&p.height&&w))return null;
+  if(p.age<12||p.age>100||p.height<100||p.height>250||w<25||w>400)return null; /* idade 250 ou peso 8000 kg é erro de digitação: não gera meta */
   const bmr=10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:5);
-  const tdee=bmr*p.activity;const kcal=Math.round((tdee+GOALS[p.goal][1])/10)*10;
+  const tdee=bmr*p.activity;const raw=Math.round((tdee+GOALS[p.goal][1])/10)*10,kcal=Math.max(1200,raw); /* piso de 1.200 kcal: sedentária de 50 kg perdendo gordura dava 890 */
   const prot=Math.round(w*(p.goal==='perder'?2.2:2.0)),fat=Math.round(w*0.9);
   const carb=Math.max(0,Math.round((kcal-prot*4-fat*9)/4));
-  return{kcal,p:prot,c:carb,f:fat,water:Math.round(w*35/50)*50,bmr:Math.round(bmr),tdee:Math.round(tdee)};
+  return{kcal,low:raw<1200,p:prot,c:carb,f:fat,water:Math.round(w*35/50)*50,bmr:Math.round(bmr),tdee:Math.round(tdee)};
 }
 function goals(){const p=S.profile;if(p.auto){const g=calcGoals(p,curWeight());if(g)return g}return{kcal:p.kcal,p:p.p,c:p.c,f:p.f,water:p.water}}
 function dayTotals(date){const d=S.days[date];const t={kcal:0,p:0,c:0,f:0,n:0};if(!d)return t;for(const[k]of MEALS)for(const it of(d.meals&&d.meals[k])||[]){t.kcal+=num(it.kcal);t.p+=num(it.p);t.c+=num(it.c);t.f+=num(it.f);t.n++}return t}
@@ -927,7 +928,8 @@ function createMenu(){const ai=!!SAMPLE,img=!!(SAMPLE&&SAMPLE_IMG);
       if(c==='zero')ACT.newTemplate();else if(c==='ai')ACT.aiWorkout();else if(c==='foto')ACT.importPhoto();else modelsSheet()})})}
 function modelsSheet(){openSheet('Modelos prontos',`<div class="list">${MODELS.map((m,i)=>`<div class="li"><span class="t"><b>${esc(m.name)}</b><small>${m.ex.map(e=>e[0]).slice(0,3).join(', ')}…</small></span><button class="btn sm soft" data-act="addModel" data-i="${i}">Adicionar</button></div>`).join('')}</div>`)}
 function vDieta(){
-  const date=S.ui.dietDate,d=S.days[date],t=today(),p=S.profile,g=goals(),tt=dayTotals(date);
+  const t=today();if(S.ui.dietTop!==t){if(!S.ui.dietTop||S.ui.dietDate===S.ui.dietTop)S.ui.dietDate=t;S.ui.dietTop=t} /* app aberto de um dia para o outro: quem estava em "Hoje" continua em "Hoje" */
+  const date=S.ui.dietDate,d=S.days[date],p=S.profile,g=goals(),tt=dayTotals(date);
   const lbl=date===t?'Hoje':date===addDays(t,-1)?'Ontem':dlabel(date,{day:'numeric',month:'short'});
   S.ui.mealOpen=S.ui.mealOpen||{};
   let html=`<div class="row between" style="padding-top:4px;flex-wrap:nowrap"><h1>Dieta</h1><div class="daysw"><button data-act="dietDay" data-n="-1" aria-label="Dia anterior">‹</button><b>${esc(lbl)}</b><button data-act="dietDay" data-n="1" aria-label="Próximo dia" ${date>=t?'disabled':''}>›</button></div></div>`;
@@ -1188,7 +1190,7 @@ function aiMsg(e){const c=e&&e.code;switch(c){
 const FOOD_JSON='Responda SOMENTE com JSON no formato {"itens":[{"nome":"Arroz branco cozido","gramas":120,"kcal":154,"proteina":3,"carbo":33.7,"gordura":0.2}],"obs":"observação curta opcional"}. Os valores de kcal e macros são do TOTAL da porção (não por 100 g). Use como referência a Tabela TACO e porções típicas brasileiras. Se algo não estiver claro, faça a melhor estimativa.';
 const WK_JSON='Responda SOMENTE com JSON no formato {"treinos":[{"nome":"Treino A — Peito e tríceps","exercicios":[{"nome":"Supino reto (barra)","series":4,"reps":"8-10"}]}]}. Para cardio ou prancha, "reps" é o tempo em minutos (ex.: "20"). Sempre que possível use exatamente estes nomes de exercícios: '+EX.map(e=>e.name).join('; ')+'.';
 const aiArr=v=>(Array.isArray(v)?v:[]).filter(x=>x&&typeof x==='object');// a IA às vezes devolve texto ou null no lugar da lista
-function aiToItems(r){const arr=aiArr(r&&(r.itens||r.items));return arr.map(x=>{const g=num(x.gramas??x.grams);const it={id:newId('f'),name:String(x.nome||x.name||'Alimento').slice(0,80),grams:g||null,kcal:r1(num(x.kcal)),p:r1(num(x.proteina??x.p)),c:r1(num(x.carbo??x.c)),f:r1(num(x.gordura??x.f))};if(g>0)it.per={kcal:it.kcal*100/g,p:it.p*100/g,c:it.c*100/g,f:it.f*100/g};return it}).filter(it=>it.name)}
+function aiToItems(r){const arr=aiArr(r&&(r.itens||r.items));return arr.map(x=>{const g=num(x.gramas??x.grams);const it={id:newId('f'),name:String(x.nome||x.name||'Alimento').slice(0,80),grams:g>0?g:null,kcal:Math.max(0,r1(num(x.kcal))),p:Math.max(0,r1(num(x.proteina??x.p))),c:Math.max(0,r1(num(x.carbo??x.c))),f:Math.max(0,r1(num(x.gordura??x.f)))};if(g>0)it.per={kcal:it.kcal*100/g,p:it.p*100/g,c:it.c*100/g,f:it.f*100/g};return it}).filter(it=>it.name)}
 function aiToTemplates(r){return aiArr(r&&r.treinos).map(t=>({id:newId('t'),name:String(t.nome||'Treino').slice(0,80),exercises:aiArr(t.exercicios).map(e=>{const m=matchEx(e.nome||'');return{name:m.name,group:m.group,type:m.type,sets:Math.max(1,Math.min(10,parseInt(e.series)||3)),reps:String(e.reps||'8-12').slice(0,12)}})})).filter(t=>t.exercises.length)}
 function pickPhotos(multi){return new Promise(res=>{const inp=$('#photoIn');inp.value='';inp.multiple=!!multi;inp.onchange=()=>res(inp.files?[...inp.files]:[]);inp.click()})}
 /* links de playlist aceitos: YouTube Music, YouTube e Spotify */
@@ -1204,6 +1206,7 @@ function scaleItem(it,g){if(!it.per)return;it.grams=g;it.kcal=r1(it.per.kcal*g/1
 function loadZX(){if(window.ZXing)return Promise.resolve();return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='zxing/zxing.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 async function offLookup(code){const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_pt,brands,nutriments,serving_quantity,quantity`);if(!r.ok&&r.status!==404)throw new Error('net');const j=await r.json();if(j.status!==1||!j.product)return null;
   const P=j.product,n=P.nutriments||{};const kcal=n['energy-kcal_100g']!=null?+n['energy-kcal_100g']:(n['energy_100g']!=null?+n['energy_100g']/4.184:null);if(kcal==null)return{name:P.product_name_pt||P.product_name||'Produto',noData:true};
+  const pp=+n.proteins_100g||0,cc=+n.carbohydrates_100g||0,ff=+n.fat_100g||0;if(!isFinite(kcal)||kcal<0||kcal>900||pp<0||cc<0||ff<0||pp+cc+ff>105)return{name:P.product_name_pt||P.product_name||'Produto',noData:true,bad:true}; /* a base é colaborativa: texto no lugar do número ou mais de 900 kcal por 100 g (gordura pura) é erro de cadastro */
   const name=[P.product_name_pt||P.product_name||'Produto',P.brands?P.brands.split(',')[0].trim():''].filter(Boolean).join(' — ');
   return{name,kcal:r1(kcal),p:r1(+n.proteins_100g||0),c:r1(+n.carbohydrates_100g||0),f:r1(+n.fat_100g||0),serving:+P.serving_quantity||null}}
 function barcodeSheet(date,meal){let stream=null,reader=null,timer=null,busy=false,stopped=false;
@@ -1216,12 +1219,12 @@ function barcodeSheet(date,meal){let stream=null,reader=null,timer=null,busy=fal
       msg.textContent=`Código ${code}: buscando…`;
       try{const f=await offLookup(code);
         if(!f){msg.textContent='Não encontrei esse produto na base pública.';res.innerHTML=`<p class="hint">Cadastre pelo modo Manual em "Adicionar alimento". Código: ${esc(code)}</p>`;busy=false;return}
-        if(f.noData){msg.textContent=`${f.name}: a base não tem a tabela nutricional.`;busy=false;return}
+        if(f.noData){msg.textContent=f.bad?`${f.name}: os valores desse cadastro parecem errados. Use o modo Manual com o rótulo.`:`${f.name}: a base não tem a tabela nutricional.`;busy=false;return}
         msg.textContent='Produto encontrado';const g0=f.serving||100;
         res.innerHTML=`<div class="picked"><b>${esc(f.name)}</b><span class="small muted">Por 100 g: ${fmtN(f.kcal)} kcal · P ${fmtD(f.p)} · C ${fmtD(f.c)} · G ${fmtD(f.f)}</span><label class="fld"><span>Quantidade (g ou ml)</span><input id="bcG" inputmode="decimal" value="${g0}"></label><p class="small" id="bcT"></p><button class="btn primary block" data-s="add">Adicionar em ${esc((MEALS.find(m=>m[0]===meal)||[0,''])[1])}</button><label class="check small"><input type="checkbox" id="bcSave" checked> Salvar em "Meus alimentos" para buscar depois</label></div>`;
         const upd=()=>{const g=num(res.querySelector('#bcG').value);res.querySelector('#bcT').textContent=`${fmtN(f.kcal*g/100)} kcal · P ${fmtD(f.p*g/100)} g · C ${fmtD(f.c*g/100)} g · G ${fmtD(f.f*g/100)} g`};upd();res.querySelector('#bcG').oninput=upd;
         res.querySelector('[data-s=add]').onclick=()=>{const g=num(res.querySelector('#bcG').value)||100;addItems(date,meal,[fromFood(f,g)]);
-          if(res.querySelector('#bcSave').checked){const cf=S.profile.customFoods=S.profile.customFoods||[];if(!cf.some(x=>x.name===f.name)){cf.push({name:f.name,kcal:f.kcal,p:f.p,c:f.c,f:f.f});store.mark('profile')}}
+          if(res.querySelector('#bcSave').checked){const cf=S.profile.customFoods=S.profile.customFoods||[];if(!cf.some(x=>x.name===f.name)){cf.push({name:f.name,kcal:f.kcal,p:f.p,c:f.c,f:f.f,...(f.serving>0?{pg:f.serving,pl:'1 porção da embalagem'}:{})});store.mark('profile')}}
           closeSheet(w);toast('Adicionado')}}
       catch(e){msg.textContent='Sem internet para buscar o produto. Tente de novo.';busy=false}}
     b.querySelector('[data-s=go]').onclick=()=>{const c=b.querySelector('#bcIn').value.replace(/\D/g,'');if(c.length<6){toast('Digite o código completo');return}busy=false;found(c)};
@@ -1253,7 +1256,7 @@ function foodSheet(date,meal){
     b.querySelector('[data-bc]').onclick=()=>{const m=b.querySelector('#fMeal').value;closeSheet(el);barcodeSheet(date,m)};
     b.querySelector('.seg').onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;mode=m.dataset.m;b.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===m));body.onchange=body.oninput=body.onclick=null;drawMode()};
     const allFoods=()=>[...(S.profile.customFoods||[]).map(f=>({...f,mine:true})),...FOODS];
-    function drawResults(){const n=norm(q);const list=allFoods().filter(f=>!n||norm(f.name).includes(n)).slice(0,40);const box=body.querySelector('#res');
+    function drawResults(){const tk=norm(q).split(/\s+/).filter(Boolean);const list=allFoods().filter(f=>{const nn=norm(f.name);return tk.every(t=>nn.includes(t))}).slice(0,40);const box=body.querySelector('#res');
       box.innerHTML=list.length?list.map((f,i)=>`<button class="result" data-k="${esc(f.name)}"><span><b>${esc(f.name)}</b><br><small>${fmtN(f.kcal)} kcal · P ${fmtD(f.p)} · C ${fmtD(f.c)} · G ${fmtD(f.f)} por 100 g${f.mine?' · meu':''}</small></span><span class="muted">+</span></button>`).join(''):`<p class="hint">Nada encontrado. Use “Manual”${SAMPLE?' ou “Descrever”':''}.</p>`}
     function drawPicked(){const box=body.querySelector('#pick');if(!sel){box.innerHTML='';return}const g=num(box.querySelector?.('#pg')?.value)||sel.g;sel.g=g;const it=fromFood(sel.f,g);
       box.innerHTML=`<div class="picked"><div class="row between"><b>${esc(sel.f.name)}</b><button class="icon-btn" data-s="unpick" aria-label="Trocar">✕</button></div><div class="chips"><button class="chip" data-pg="100">100 g</button>${sel.f.pg?`<button class="chip" data-pg="${sel.f.pg}">${esc(sel.f.pl||'1 porção')} (${sel.f.pg} g)</button>`:''}</div><label class="fld"><span>Quantidade (g)</span><input id="pg" inputmode="decimal" value="${g}"></label><p id="pv"><b class="num" style="font-size:22px">${fmtN(it.kcal)} kcal</b> <span class="muted small">· P ${fmtD(it.p)} · C ${fmtD(it.c)} · G ${fmtD(it.f)}</span></p><button class="btn primary block" data-s="addPicked">Adicionar</button></div>`}
@@ -1276,7 +1279,7 @@ function foodSheet(date,meal){
           catch(err){const m=aiMsg(err);body.onclick=null;drawMode();if(m)toast(m)}};
       }else{body.innerHTML=`<label class="fld"><span>Nome</span><input id="mName" placeholder="Ex.: Marmita de frango"></label><label class="fld"><span>Quantidade (g) — opcional</span><input id="mG" inputmode="decimal"></label><div class="grid2"><label class="fld"><span>Calorias (kcal)</span><input id="mK" inputmode="decimal"></label><label class="fld"><span>Proteína (g)</span><input id="mP" inputmode="decimal"></label><label class="fld"><span>Carboidrato (g)</span><input id="mC" inputmode="decimal"></label><label class="fld"><span>Gordura (g)</span><input id="mF" inputmode="decimal"></label></div><label class="check"><input type="checkbox" id="mSave">Salvar em “Meus alimentos” para buscar depois</label><button class="btn primary block" data-s="manual">Adicionar</button>`;
         body.onclick=e=>{if(!e.target.closest('[data-s=manual]'))return;const v=id=>body.querySelector(id).value;const name=v('#mName').trim();if(!name){toast('Dê um nome ao alimento');return}
-          const g=num(v('#mG'));const it={id:newId('f'),name:name.slice(0,80),grams:g||null,kcal:r1(num(v('#mK'))),p:r1(num(v('#mP'))),c:r1(num(v('#mC'))),f:r1(num(v('#mF')))};
+          const g=num(v('#mG'));const nz=id=>Math.max(0,r1(num(v(id))));const it={id:newId('f'),name:name.slice(0,80),grams:g>0?g:null,kcal:nz('#mK'),p:nz('#mP'),c:nz('#mC'),f:nz('#mF')};
           if(g>0)it.per={kcal:it.kcal*100/g,p:it.p*100/g,c:it.c*100/g,f:it.f*100/g};
           if(body.querySelector('#mSave').checked){const base=g>0?it.per:{kcal:it.kcal,p:it.p,c:it.c,f:it.f};S.profile.customFoods=(S.profile.customFoods||[]).filter(f=>f.name!==it.name);S.profile.customFoods.unshift({name:it.name,kcal:r1(base.kcal),p:r1(base.p),c:r1(base.c),f:r1(base.f),pg:g||100,pl:'1 porção'});store.mark('profile')}
           addItems(date,b.querySelector('#fMeal').value,[it]);done();toast('Alimento adicionado')};
@@ -1292,8 +1295,8 @@ function editFoodSheet(date,meal,id){
    <div class="btns"><button class="btn danger" data-s="del">Remover</button><button class="btn primary" data-s="save">Salvar</button></div>`,(b,el)=>{
     const pv=()=>{const e=b.querySelector('#eV');if(e)e.innerHTML=`<b class="num" style="font-size:22px">${fmtN(w.kcal)} kcal</b> <span class="muted small">· P ${fmtD(w.p)} · C ${fmtD(w.c)} · G ${fmtD(w.f)}</span>`};pv();
     b.oninput=e=>{if(e.target.id==='eG'){const g=num(e.target.value);if(g>0){scaleItem(w,g);pv()}}};
-    b.onclick=e=>{const s=e.target.closest('[data-s]');if(!s)return;const list=d.meals[meal];const i=list.findIndex(x=>x.id===id);
-      if(s.dataset.s==='del'){list.splice(i,1)}else{if(!w.per){w.kcal=r1(num(b.querySelector('#eK').value));w.p=r1(num(b.querySelector('#eP').value));w.c=r1(num(b.querySelector('#eC').value));w.f=r1(num(b.querySelector('#eF').value))}const nm=b.querySelector('#eM').value;list.splice(i,1);ensureDay(date).meals[nm].push(w)}
+    b.onclick=e=>{const s=e.target.closest('[data-s]');if(!s)return;const list=d.meals[meal];const i=list.findIndex(x=>x.id===id);if(i<0){closeSheet(el);render();return} /* o item já saiu (apagado em outra tela ou pela nuvem): splice(-1) apagaria o último da refeição */
+      if(s.dataset.s==='del'){list.splice(i,1)}else{if(!w.per){const nz=id=>Math.max(0,r1(num(b.querySelector(id).value)));w.kcal=nz('#eK');w.p=nz('#eP');w.c=nz('#eC');w.f=nz('#eF')}const nm=b.querySelector('#eM').value;list.splice(i,1);ensureDay(date).meals[nm].push(w)}
       store.mark('d-'+date);closeSheet(el);render()}});
 }
 
@@ -1614,7 +1617,7 @@ function weightSheet(){
 function profileSheet(){
   const p=clone(S.profile);
   openSheet('Dados e metas','',(b,el)=>{
-    const prevHtml=()=>{const cg=calcGoals(p,p.weight||curWeight());return cg?`<div class="picked"><b>Suas metas</b><p>${fmtN(cg.kcal)} kcal · Proteína ${cg.p} g · Carbo ${cg.c} g · Gordura ${cg.f} g · Água ${fmtD(cg.water/1000)} L</p><p class="small muted">Fórmula de Mifflin-St Jeor. Atualiza quando você registra um peso novo.</p></div>`:'<p class="hint">Preencha idade, altura e peso para calcular.</p>'};
+    const prevHtml=()=>{const cg=calcGoals(p,p.weight||curWeight());return cg?`<div class="picked"><b>Suas metas</b><p>${fmtN(cg.kcal)} kcal · Proteína ${cg.p} g · Carbo ${cg.c} g · Gordura ${cg.f} g · Água ${fmtD(cg.water/1000)} L</p><p class="small muted">Fórmula de Mifflin-St Jeor. Atualiza quando você registra um peso novo.</p>${cg.low?'<p class="small muted">A conta deu menos de 1.200 kcal, então o app usa 1.200 como mínimo. Para uma meta mais baixa, fale com um nutricionista ou médico.</p>':''}</div>`:'<p class="hint">Preencha idade, altura e peso para calcular.</p>'};
     const draw=()=>{
       b.innerHTML=`<label class="fld"><span>Nome</span><input id="pName" value="${esc(p.name)}"></label>
       <div class="grid2"><label class="fld"><span>Sexo</span><select id="pSex"><option value="m" ${p.sex==='m'?'selected':''}>Masculino</option><option value="f" ${p.sex==='f'?'selected':''}>Feminino</option></select></label><label class="fld"><span>Idade</span><input id="pAge" inputmode="numeric" value="${p.age||''}"></label>
@@ -1642,15 +1645,17 @@ function viewPlanSheet(){
   openSheet('Meu plano alimentar','',(b,el)=>{
     b.innerHTML=body();
     b.onclick=e=>{const op=e.target.closest('[data-op]');if(op){const[i,k]=op.dataset.op.split(':').map(Number);const r=plan.refeicoes[i];if(r&&r.options&&r.options[k]){r.sel=k;r.items=r.options[k];store.mark('profile');b.innerHTML=body()}return}
-      const pm=e.target.closest('[data-pm]');if(pm){applyPlanMeal(plan.refeicoes[+pm.dataset.pm]);pm.disabled=true;pm.textContent='Adicionado';return}
-      if(e.target.closest('[data-s=all]')){plan.refeicoes.forEach(applyPlanMeal);closeSheet(el);go('dieta');toast('Plano adicionado ao dia');return}
+      const busy=rs=>{const d0=S.days[today()];return !!d0&&!!d0.meals&&rs.some(r=>(d0.meals[r.meal]||[]).length)}; /* já tem comida registrada nessas refeições hoje? */
+      const pm=e.target.closest('[data-pm]');if(pm){const r=plan.refeicoes[+pm.dataset.pm],go1=()=>{applyPlanMeal(r);pm.disabled=true;pm.textContent='Adicionado'};if(busy([r]))confirmSheet('Essa refeição já tem alimentos hoje. Adicionar o plano mesmo assim? Vai somar.','Adicionar',go1);else go1();return}
+      if(e.target.closest('[data-s=all]')){const go2=()=>{plan.refeicoes.forEach(applyPlanMeal);closeSheet(el);go('dieta');toast('Plano adicionado ao dia')};if(busy(plan.refeicoes))confirmSheet('Hoje já tem alimentos nessas refeições. Adicionar o plano inteiro mesmo assim? Vai somar.','Adicionar',go2);else go2();return}
       if(e.target.closest('[data-s=del]'))confirmSheet('Apagar o plano alimentar salvo?','Apagar',()=>{S.profile.plan=null;store.mark('profile');closeSheet(el);render()})};
   });
 }
 /* ajusta as porções para a refeição ficar na meta de calorias (a IA erra a conta) */
 function fitKcal(items,target){const t=items.reduce((a,it)=>a+num(it.kcal),0);if(!(t>0)||!(target>0)||Math.abs(t-target)/target<=0.03)return;
   const f=Math.min(2.5,Math.max(0.4,target/t));
-  items.forEach(it=>{if(it.grams){const g=it.grams*f;it.grams=g<30?Math.max(1,Math.round(g)):Math.round(g/5)*5}it.kcal=r1(num(it.kcal)*f);it.p=r1(num(it.p)*f);it.c=r1(num(it.c)*f);it.f=r1(num(it.f)*f)})}
+  items.forEach(it=>{if(it.grams&&it.per){const g=it.grams*f;scaleItem(it,g<30?Math.max(1,Math.round(g)):Math.round(g/5)*5);return} /* kcal sai da grama arredondada: antes o item dizia 45 g e 69 kcal mas o valor por 100 g dava 65 */
+    it.kcal=r1(num(it.kcal)*f);it.p=r1(num(it.p)*f);it.c=r1(num(it.c)*f);it.f=r1(num(it.f)*f)})}
 /* se a IA for cortada no meio, aproveita as refeições que vieram completas */
 function salvagePlan(t){t=stripThink(t||'');const ix=[...t.matchAll(/\{\s*"refeicao"/g)].map(m=>m.index).reverse();for(const i of ix){if(i<=0)continue;try{const r=JSON.parse(t.slice(0,i).replace(/,\s*$/,'')+']}');if(r&&r.refeicoes&&r.refeicoes.length)return r}catch(e){}}return null}
 function aiPlanSheet(){
@@ -3064,7 +3069,7 @@ function tourSteps(){const and=!!NATIVE;return[
   {tab:'treino',ic:'treino',t:'Seus treinos',h:`<ul><li><b>Começar agora</b>: Musculação, Check-in${and?', Correr, Caminhar e Pedalar':''} com um toque.</li><li><b>+ Criar</b> monta sua ficha do zero, com IA, por foto ou por modelo pronto.</li><li>Cada ficha tem <b>Iniciar</b>. Pode até colar uma <b>playlist</b> nela.</li></ul>`},
   {tab:'treino',ic:'go',t:'Durante o treino',h:`<ul><li>Anote carga e repetições e toque em <b>✓</b> em cada série. O <b>descanso</b> começa sozinho.</li><li>Exercício por tempo? Toque em <b>⏱</b> para o cronômetro.</li><li>Ao finalizar, o <b>relatório</b> mostra as 🔥 <b>calorias gastas</b> e o seu progresso.</li><li>💡 A <b>sugestão de carga</b> mostra quanto colocar hoje. Toque em <b>Usar</b>. Se você ficou mais de 8 semanas sem o exercício, ela não manda subir.</li><li>▶ <b>Como fazer</b> mostra a execução de cada exercício.</li>${and?'<li>Controle a <b>música</b> do YouTube Music ou do Spotify sem sair do app.</li>':''}</ul>`},
   ...(and?[{tab:'treino',ic:'run',t:'Corrida com GPS',h:`<p>Toque em <b>Correr</b>, <b>Caminhar</b> ou <b>Pedalar</b>.</p><ul><li>Mapa, ritmo por km e passos.</li><li>Funciona com a <b>tela bloqueada</b> e fala o ritmo a cada km.</li></ul>`}]:[]),
-  {tab:'dieta',ic:'dieta',t:'Sua dieta',h:`<ul><li>Toque no <b>+</b> de cada refeição para adicionar.</li><li><b>Ler código de barras</b>: aponte a câmera para a embalagem e o alimento entra sozinho.</li><li>Com a IA: <b>foto do prato</b> (tire na hora ou escolha da galeria) ou <b>descrever</b> o que comeu.</li><li>Toque na refeição para ver os alimentos ou <b>repetir a de ontem</b>.</li></ul>`},
+  {tab:'dieta',ic:'dieta',t:'Sua dieta',h:`<ul><li>Toque no <b>+</b> de cada refeição para adicionar.</li><li><b>Ler código de barras</b>: aponte a câmera para a embalagem e o alimento entra sozinho.</li><li>Com a IA: <b>foto do prato</b> (tire na hora ou escolha da galeria) ou <b>descrever</b> o que comeu.</li><li>Toque na refeição para ver os alimentos ou <b>repetir a de ontem</b>.</li><li>A <b>busca</b> aceita as palavras em qualquer ordem.</li></ul>`},
   {tab:'evolucao',ic:'evolucao',t:'Sua evolução',h:`<ul><li><b>Resumo</b> compara sua semana com a anterior.</li><li><b>Corpo</b>: medidas (cintura, braço…) e <b>fotos de antes e depois</b>, guardadas numa pasta privada da sua conta (até 20).</li><li><b>Peso</b>, <b>Força</b>, <b>Corrida</b> e <b>Calorias</b> com gráficos.</li></ul>`},
   {tab:'perfil',ic:'target',t:'Nível e medalhas',h:`<ul><li>Cada treino, corrida e dia ativo dá <b>XP</b>. Suba de <b>Bronze</b> até <b>Lenda</b>.</li><li>Complete os <b>desafios do mês</b> e ganhe <b>medalhas</b>, que aparecem no seu Perfil.</li></ul>`},
   {tab:'social',ic:'social',t:'Treine com amigos',h:`<ul><li>Ache amigos pelo <b>nome</b> ou pelo <b>ID</b>. O seu fica em Social → Eu.</li><li>No topo do feed, as <b>bolinhas</b> mostram quem treinou hoje. O ponto verde é quem está <b>online</b>.</li><li><b>Dois toques</b> na foto ou no mapa para curtir.</li><li><b>Compartilhar</b> gera um card bonito para os stories do Instagram e do WhatsApp.</li><li>Na aba <b>Desafios</b>: ranking e medalhas do mês.</li></ul>`},
@@ -3074,8 +3079,8 @@ function tourSteps(){const and=!!NATIVE;return[
   {tab:'hoje',ic:'go',t:'Tudo pronto!',h:`<p>Seus dados ficam salvos na sua conta, em qualquer aparelho. Para rever este tutorial: <b>⚙ Configurações → Ajuda</b>.</p><p>Bora configurar suas metas e começar?</p>`,last:true}]}
 /* ---------- novidades de cada versão (para quem já usa o app) ----------
    Ao lançar mudança visível: troque NEWS_V e os passos de newsSteps(), e atualize tourSteps(). */
-const NEWS_V='2.5.15';
-const NEWS_ORDER=['2.2','2.2.1','2.3','2.4','2.4.1','2.5','2.5.1','2.5.2','2.5.3','2.5.7','2.5.8','2.5.11','2.5.12','2.5.13','2.5.14','2.5.15'];
+const NEWS_V='2.5.16';
+const NEWS_ORDER=['2.2','2.2.1','2.3','2.4','2.4.1','2.5','2.5.1','2.5.2','2.5.3','2.5.7','2.5.8','2.5.11','2.5.12','2.5.13','2.5.14','2.5.15','2.5.16'];
 /* passos de cada versão; quem pulou versões vê tudo o que perdeu */
 function newsByVer(v){
   if(v==='2.2')return news22().slice(1);
@@ -3086,6 +3091,7 @@ function newsByVer(v){
   if(v==='2.5')return[{tab:'hoje',ic:'star',t:'Coach ATHOS',h:`<ul><li>Seu <b>treinador com IA</b> é a <b>bolinha dourada</b> com o capacete que flutua na tela. Toque nela para perguntar; <b>segure e arraste</b> para mudar de lugar.</li><li>Ele conhece seus <b>treinos, cargas, dieta e metas</b>: pergunte “o que eu treino hoje?”, “por que minha carga travou?” ou “quanto falta de proteína?”.</li><li>Pediu um treino? Toque em <b>💾 Salvar como ficha</b> e ele vai para a aba Treino.</li><li>Escolha o <b>jeito dele falar</b>: Motivador, Técnico, Parceiro, Linha dura ou Zoeiro (dá para trocar em ⚙ Configurações).</li></ul>`}];
   if(v==='2.5.1')return[{tab:'hoje',ic:'star',t:'Coach sempre à mão',h:`<ul><li>O <b>Coach ATHOS</b> agora é uma <b>bolinha flutuante</b> com o capacete do ATHOS, em todas as telas.</li><li><b>Toque</b> para abrir as perguntas.</li><li><b>Segure e arraste</b> para colocar onde preferir: ela gruda na borda e lembra o lugar.</li></ul>`}];
   if(v==='2.5.2')return[{tab:'hoje',ic:'go',t:'IA muito mais rápida',h:`<ul><li>O <b>Coach</b>, <b>montar treino</b>, <b>foto do prato</b> e <b>foto da ficha</b> agora respondem em poucos segundos.</li><li>As fotos ficaram mais leves para enviar, sem perder a leitura.</li></ul>`}];
+  if(v==='2.5.16')return[{tab:'dieta',ic:'dieta',t:'Dieta mais certinha',h:`<ul><li>🔎 A <b>busca</b> acha o alimento com as palavras em qualquer ordem: “frango peito” encontra “Peito de frango”.</li><li>🥗 Ao adicionar o <b>plano</b> num dia que já tem comida, o app <b>pergunta</b> antes de somar de novo.</li><li>🎯 A meta automática nunca fica abaixo de <b>1.200 kcal</b>, e idade ou peso impossíveis não geram meta.</li><li>📷 No <b>código de barras</b>, cadastros com valores errados são avisados, e a porção da embalagem fica salva em “Meus alimentos”.</li><li>🌅 Se o app ficar aberto de um dia para o outro, a Dieta passa sozinha para <b>Hoje</b>.</li><li>A creatina saiu da lista de alimentos: use o cartão <b>Suplementos</b>.</li></ul>`}];
   if(v==='2.5.15')return[{tab:'treino',ic:'treino',t:'Recorde de verdade',h:`<ul><li>🏆 O <b>recorde</b> agora só aparece quando você <b>supera uma carga que já tinha feito</b>.</li><li>A <b>primeira vez</b> em um exercício novo não conta como recorde nem dá XP extra: ela vira a sua marca para bater.</li></ul>`}];
   if(v==='2.5.14')return[{tab:'treino',ic:'treino',t:'Treino mais certinho',h:`<ul><li>Esqueceu o treino aberto? As <b>calorias e a duração</b> contam só até a <b>última série marcada</b>, e não o dia inteiro.</li><li><b>Barra fixa, flexão e outros de peso do corpo</b>: o relatório agora mostra as <b>repetições</b> e compara com o último treino.</li><li>Voltou depois de mais de <b>8 semanas</b> parado? A <b>sugestão de carga</b> não manda subir.</li><li>Fechou o app no meio do descanso? A <b>contagem continua</b> quando você volta.</li></ul>`}];
   if(v==='2.5.13')return[{tab:'hoje',ic:'star',t:'Coach ATHOS mais seguro',h:`<ul><li>Se a internet ou a IA travar, o <b>Coach</b> avisa e libera a conversa, em vez de ficar “pensando” para sempre.</li><li>Os avisos de erro ficaram claros: sem internet, IA ocupada ou usos do dia acabaram.</li><li>O Coach não indica <b>dose de suplemento</b> nem dá diagnóstico: para isso, procure médico ou nutricionista.</li><li>Ao <b>sair da conta</b>, a conversa com o Coach é apagada deste aparelho.</li></ul>`}];
