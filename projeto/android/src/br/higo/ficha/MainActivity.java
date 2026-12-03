@@ -17,10 +17,12 @@ import android.os.Bundle;
 import android.os.Vibrator;
 import android.provider.Settings;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -118,6 +120,16 @@ public class MainActivity extends Activity {
                     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
                 }
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                // o Chromium morreu (falta de memória): sem isto o Android fecha o app e a corrida junto (auditoria 5b, A1).
+                // Recria a tela; o RunService segue no mesmo processo e a página reabre a gravação sozinha.
+                try { ((ViewGroup) v.getParent()).removeView(v); } catch (Exception e) { }
+                try { v.destroy(); } catch (Exception e) { }
+                if (v == web) { web = null; recreate(); }
+                return true;
+            }
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -187,11 +199,12 @@ public class MainActivity extends Activity {
     }
 
     void js(final String code) {
-        runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(code, null); } });
+        runOnUiThread(new Runnable() { public void run() { if (web != null) web.evaluateJavascript(code, null); } });
     }
 
     @Override
     public void onBackPressed() {
+        if (web == null) { moveTaskToBack(true); return; }
         web.evaluateJavascript("(window.androidBack&&window.androidBack())?'1':'0'", new ValueCallback<String>() {
             @Override
             public void onReceiveValue(String v) {
@@ -375,7 +388,7 @@ public class MainActivity extends Activity {
                     try { startActivityForResult(i, REQ_SAVE); }
                     catch (ActivityNotFoundException e) {
                         pendingSave = null;
-                        web.evaluateJavascript("window.androidSaved&&window.androidSaved(false)", null);
+                        if (web != null) web.evaluateJavascript("window.androidSaved&&window.androidSaved(false)", null);
                     }
                 }
             });
@@ -429,7 +442,7 @@ public class MainActivity extends Activity {
                     if (Build.VERSION.SDK_INT >= 29 && !granted(Manifest.permission.ACTIVITY_RECOGNITION)) need.add(Manifest.permission.ACTIVITY_RECOGNITION);
                     if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) need.add(Manifest.permission.POST_NOTIFICATIONS);
                     if (need.isEmpty()) {
-                        web.evaluateJavascript("window.androidPermDone&&window.androidPermDone(" + JSONObject.quote(id) + "," + permState() + ")", null);
+                        if (web != null) web.evaluateJavascript("window.androidPermDone&&window.androidPermDone(" + JSONObject.quote(id) + "," + permState() + ")", null);
                         return;
                     }
                     pendingPerm = id;
@@ -543,7 +556,7 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() { public void run() {
                 if (Build.VERSION.SDK_INT >= 29 && !granted(Manifest.permission.ACTIVITY_RECOGNITION)) {
                     try { requestPermissions(new String[]{Manifest.permission.ACTIVITY_RECOGNITION}, 4420); } catch (Exception e) { }
-                } else web.evaluateJavascript("window.stepsPermDone&&window.stepsPermDone()", null);
+                } else if (web != null) web.evaluateJavascript("window.stepsPermDone&&window.stepsPermDone()", null);
             } });
         }
         @JavascriptInterface
@@ -638,7 +651,7 @@ public class MainActivity extends Activity {
                         ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         startActivity(ch);
                     } catch (Exception e) {
-                        web.evaluateJavascript("toast&&0", null);
+                        if (web != null) web.evaluateJavascript("toast&&0", null);
                     }
                 }
             });
@@ -658,7 +671,7 @@ public class MainActivity extends Activity {
                     Window w = getWindow();
                     w.setStatusBarColor(bg);
                     w.setNavigationBarColor(bg);
-                    web.setBackgroundColor(bg);
+                    if (web != null) web.setBackgroundColor(bg);
                     View decor = w.getDecorView();
                     int f = decor.getSystemUiVisibility();
                     if (d) {
@@ -800,7 +813,7 @@ public class MainActivity extends Activity {
                         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
                         startActivity(i);
                     } catch (Exception e) {
-                        web.evaluateJavascript("window.androidUpd&&window.androidUpd('error','instalador indisponível')", null);
+                        if (web != null) web.evaluateJavascript("window.androidUpd&&window.androidUpd('error','instalador indisponível')", null);
                     }
                 }
             });
