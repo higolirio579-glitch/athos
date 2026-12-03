@@ -227,3 +227,32 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 - **Ideias em espera:**
   - **Relógio:** o Watch X MINI (MActivePro) hoje só manda dados para o Google Fit, que está sendo desligado, então não vale integrar. Só faria sentido se o MActivePro mandar para o Health Connect. O celular do Higo é Android 13, onde isso exige a biblioteca Jetpack, ou seja, Gradle ou Android Studio no PC.
   - Integração com Spotify, registro no INPI e assinatura paga.
+
+## Plano de auditorias (9 sessões)
+**A numeração é a desta tabela. Não renumere e não invente "N/9" por conta própria.** Antes de começar uma sessão, confirme a linha com o Higo. Cada relatório vai em `auditoria/NN-assunto.md` com o número da linha; trabalho extra que não é da tabela usa sufixo (ex.: `05b-`) e diz isso no título.
+
+| # | Sessão | Seções | Modelo e esforço | Estado |
+|---|---|---|---|---|
+| 1 | Sync, perda de dados, backup, recuperação de fichas e sessões interrompidas | 1 | Opus alto | **Feita** (`01-confiabilidade.md`, branch `claude/auditoria-confiabilidade-sync-*`). Correções P0 ainda não aplicadas |
+| 2 | Segurança e LGPD: RLS, RPC, SECURITY DEFINER, buckets, Edge Functions, abuso da IA, exclusão e exportação de dados | 1 | Opus alto, com `claude-security` e `strix` | **Feita** (`02-seguranca-lgpd.md`, branch `claude/auditoria-seguranca-lgpd-*`). Correções e SQL ainda não aplicados |
+| 3 | Coach ATHOS: memória, contexto cruzado, streaming, custo, provedores, anti-alucinação | 4 | Opus médio | **Falta** |
+| 4 | Treino: evolução física, recuperação e descanso, calendário inteligente | 2, 3, 5 | Sonnet alto | **Falta** |
+| 5 | Dieta: lista de compras, planejamento semanal, precisão do registro | 6 | Sonnet médio | **Falta** |
+| 6 | Corrida e dispositivos: parciais, altimetria, GPS e Health Connect (viabilidade sem Gradle) | 7, 8 | Sonnet alto | **Falta.** Já existe base em `05-android-nativo.md` e `05b-medicao-emulador.md` (serviço de GPS, relógio da corrida, build sem Gradle). Não cobre parciais, altimetria nem Health Connect |
+| 7 | Social e gamificação: feed, desafios, clubes, vários moderadores, antispam, XP e medalhas | 9, 12 | Sonnet médio | **Falta** |
+| 8 | UX, design e recursos profissionais: contagem de toques, tutorial, offline, recuperação de senha, suporte, métricas | 10, 11 | Sonnet alto, com `frontend-design` e Playwright | **Falta.** Ponto já levantado: o portão de atualização bloqueia o app sem internet (decisão do Higo) |
+| 9 | Consolidação: monetização, custos de IA, P0 a P3, roadmap e relatório final de 18 partes | 13 a 16 | Opus alto, **rodar por último** | **Falta** |
+
+**Fora da tabela, já feito:** `03-desempenho-escala.md` e `04-qualidade-manutencao.md` (sessões anteriores) e `05-android-nativo.md` e `05b-medicao-emulador.md` (Android nativo, ponte e atualização do APK). A sessão 9 deve juntar tudo isso no relatório final.
+
+**Falta fazer, em ordem sugerida:** 3, 4, 5, 6, 7, 8 e por último 9.
+
+### Regra das sessões de auditoria: achou erro, corrige
+Vale para as sessões 3 a 9 (as 1, 2 e 5 foram só leitura; as correções delas entram na sessão 9 ou numa sessão de correção, a critério do Higo). A sessão **audita, mede, corrige o que achou e prova a correção**.
+- **Corrija sozinha:** bugs claros (P0, P1 e P2 óbvios) no código do app, nos `.sql`, nos `.ts` e nos scripts. Propostas grandes, mudança de produto, de custo ou de modelo de dados vão para o relatório como proposta, com a pergunta ao Higo.
+- **Uma branch por sessão** (`claude/NN-assunto`), a partir da `main`, commits pequenos com mensagem clara. **Nunca commitar na `main`, nunca fazer push para o GitHub Pages.** Dois arquivos que outra sessão também mexe: avise no relatório para o Higo mesclar na ordem.
+- **Antes e depois:** rode a bateria de testes (`auditoria/04-qualidade-manutencao.md`, Apêndice A) e o teste novo que a sessão escrever; o relatório mostra o resultado antes e depois. Sem prova, não vale como corrigido.
+- **Pode fazer sem pedir:** `python build_html.py` e `python build_web.py` (arquivos gerados), APK de **teste** em pasta temporária com chave de debug (receita em `auditoria/05b-medicao-emulador.md`, Apêndice A) e rodar no emulador.
+- **Continua proibido sem o OK do Higo:** publicar (app, site, GitHub, Supabase), aplicar SQL (escreva o `.sql` e o passo a passo), publicar Edge Function, usar a `ficha.jks`, pedir ou digitar chave e senha, chamar provedor de IA de verdade.
+- **Mudança visível:** atualizar `tour_block.js` (novidades e tutorial), usar a skill `frontend-design` e **mostrar imagens antes de qualquer APK para o Higo**.
+- **No fim:** atualizar a linha da tabela acima (Estado: Feita, arquivo, branch, o que foi corrigido e o que ficou pendente do Higo).
