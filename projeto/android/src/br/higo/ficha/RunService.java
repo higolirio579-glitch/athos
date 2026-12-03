@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -39,8 +40,9 @@ public class RunService extends Service implements LocationListener, SensorEvent
 
     String type = "run";
     boolean voice = true, paused = false, autoP = false, hasFix = false, hasSteps = false, ttsOk = false;
-    long start, lastFixT, lastMoveMs, lastNotif, lastSave;
-    double elapsed, moving, dist, elev, speed, altRef;
+    long start, lastFixT, lastMoveMs, lastNotif, lastSave, lastTickR;
+    double elapsed, moving, dist, elev, speed, altRef, gapT, lastPtMoving;
+    static double EL_A = 0.1, EL_H = 5; // altitude do GPS tem ruído de metros: suaviza e só conta degraus de 5 m (auditoria 6)
     Double altSm = null;
     float acc = 999;
     Location last;
@@ -58,6 +60,8 @@ public class RunService extends Service implements LocationListener, SensorEvent
     static File activeFile(android.content.Context c) { return new File(c.getFilesDir(), "run_active.json"); }
 
     double thr() { return "bike".equals(type) ? 1.5 : 0.6; }
+    /** passo mínimo entre pontos: abaixo disso a tremida do GPS vira distância falsa (auditoria 6: +4,7% numa reta) */
+    double minStep() { return "bike".equals(type) ? 15 : 8; }
     double vmax() { return "bike".equals(type) ? 25 : ("walk".equals(type) ? 4 : 9); }
     String label() { return "bike".equals(type) ? "Pedal" : ("walk".equals(type) ? "Caminhada" : "Corrida"); }
 
@@ -71,6 +75,7 @@ public class RunService extends Service implements LocationListener, SensorEvent
             if (i != null && i.getStringExtra("type") != null) type = i.getStringExtra("type");
             voice = i == null || i.getBooleanExtra("voice", true);
             start = System.currentTimeMillis();
+            lastTickR = SystemClock.elapsedRealtime();
             h = new Handler(Looper.getMainLooper());
             nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
             if (Build.VERSION.SDK_INT >= 26) {
@@ -104,11 +109,15 @@ public class RunService extends Service implements LocationListener, SensorEvent
     final Runnable tick = new Runnable() {
         public void run() {
             synchronized (RunService.this) {
-                long now = System.currentTimeMillis();
+                long now = System.currentTimeMillis(), r = SystemClock.elapsedRealtime();
+                // tempo pelo relógio: cada volta do Handler leva mais de 1 s (auditoria 5b: 0,7% a menos)
+                double dt = Math.max(0, (r - lastTickR) / 1000.0);
+                lastTickR = r;
                 if (!paused) {
-                    elapsed += 1;
+                    elapsed += dt;
                     autoP = !hasFix || (now - lastMoveMs > 6000);
-                    if (!autoP) moving += 1;
+                    if (!autoP) moving += dt;
+                    else if (hasFix && now - lastFixT > 3000) gapT += dt; // sem sinal: o próximo ponto diz se estava andando
                 }
                 if (now - lastFixT > 8000) speed = 0;
                 if (now - lastNotif > 5000) { try { nm.notify(NID, notif()); } catch (Exception e) { } lastNotif = now; }
@@ -124,34 +133,50 @@ public class RunService extends Service implements LocationListener, SensorEvent
         acc = l.hasAccuracy() ? l.getAccuracy() : 50;
         lastFixT = now;
         hasFix = true;
-        if (l.hasAltitude() && acc <= 30) {
-            double a = l.getAltitude();
-            if (altSm == null) { altSm = a; altRef = a; }
-            else {
-                altSm = altSm * 0.8 + a * 0.2;
-                if (paused) altRef = altSm;
-                else if (altSm - altRef > 3) { elev += altSm - altRef; altRef = altSm; }
-                else if (altRef - altSm > 3) altRef = altSm;
-            }
-        }
         if (acc > 30) return;
-        if (last == null) { last = l; if (!paused) addPt(l); return; }
+        if (last == null) { last = l; lastPtMoving = moving; gapT = 0; if (!paused) addPt(l); return; }
         double d = last.distanceTo(l);
         double dt = Math.max(0.5, (l.getTime() - last.getTime()) / 1000.0);
-        if (d / dt > vmax() * 1.6 && d > 30) { if (++rej < 3) return; }
-        rej = 0;
         double sp = l.hasSpeed() ? l.getSpeed() : d / dt;
+        if (d / dt > vmax() * 1.6 && d > 30) {
+            if (++rej < 3) return;
+            // 3 pontos seguidos longe demais: o sinal pulou de lugar. Recomeça dali e soma só o que a velocidade explica.
+            rej = 0;
+            if (!paused && l.hasSpeed()) { double gd = Math.min(d, l.getSpeed() * dt); if (gd > 0) addDist(l, gd); }
+            last = l;
+            return;
+        }
+        rej = 0;
         speed = sp;
         if (sp >= thr()) lastMoveMs = now;
         if (paused) { last = l; return; }
-        if (d < Math.max(3, acc * 0.5)) return;
-        dist += d;
+        if (l.hasSpeed() && sp < thr()) return;   // parado pela velocidade do GPS: a tremida não vira distância
+        if (d < Math.max(minStep(), acc)) return;
+        if (gapT > 0) { if (d / dt >= thr()) moving += gapT; gapT = 0; } // túnel: andou sem sinal
+        addDist(l, d);
         last = l;
+    }
+
+    /** soma a distância, a subida e as parciais (o km é cruzado entre o ponto anterior e este) */
+    void addDist(Location l, double d) {
+        double d0 = dist, t0 = lastPtMoving;
+        dist += d;
+        lastPtMoving = moving;
+        if (l.hasAltitude() && !(Build.VERSION.SDK_INT >= 26 && l.hasVerticalAccuracy() && l.getVerticalAccuracyMeters() > 25)) {
+            double a = l.getAltitude();
+            if (altSm == null) { altSm = a; altRef = a; }
+            else {
+                altSm = altSm * (1 - EL_A) + a * EL_A;
+                if (altSm - altRef > EL_H) { elev += altSm - altRef; altRef = altSm; }
+                else if (altRef - altSm > EL_H) altRef = altSm;
+            }
+        }
         addPt(l);
         while (dist >= nextKm * 1000.0) {
+            double tk = t0 + (nextKm * 1000.0 - d0) / d * (moving - t0);
             double prevT = splits.isEmpty() ? 0 : splits.get(splits.size() - 1)[1];
-            splits.add(new double[]{nextKm, moving, steps, elev});
-            announce(nextKm, moving - prevT);
+            splits.add(new double[]{nextKm, tk, steps, elev});
+            announce(nextKm, tk - prevT);
             nextKm++;
         }
     }
