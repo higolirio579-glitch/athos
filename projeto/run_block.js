@@ -111,6 +111,7 @@ function runCountdown(type){return new Promise(res=>{
 async function runBegin(type){
   if(RUN.on){openRun();return}
   if(S.active){toast('Finalize o treino de academia em andamento primeiro');return}
+  {let rec=null;try{const t=NATIVE.runRecovered();rec=t?JSON.parse(t):null}catch(e){}if(rec){runRecoverCheck(false,true);return}} // começar de novo apagaria a atividade interrompida
   const p=await askPerms();
   if(!p.loc){openSheet('Permissão de localização',`<p>Sem acesso à localização o app não consegue desenhar o percurso nem medir a distância.</p><p class="hint">Abra as configurações do Android › Apps › ATHOS › Permissões › Localização e escolha “Permitir durante o uso do app”.</p><button class="btn primary block" data-close>Entendi</button>`);return}
   if(!NATIVE.gpsOn()){openSheet('Ligue a localização',`<p>O GPS do celular está desligado. Ligue a localização para gravar o percurso.</p><div class="btns"><button class="btn" data-close>Cancelar</button><button class="btn primary" data-s="go">Abrir configurações</button></div>`,(b,el)=>{b.querySelector('[data-s=go]').onclick=()=>{closeSheet(el);NATIVE.openLocationSettings()}});return}
@@ -176,7 +177,7 @@ function finishRun(save){
   let fin=null;try{const t=NATIVE.runStop();fin=t?JSON.parse(t):null}catch(e){}
   RUN.on=false;clearInterval(RUN.poll);const el=$('#run');if(el){el.hidden=true;el.innerHTML=''}if(RUN.map){try{RUN.map.remove()}catch(e){}RUN.map=null}
   document.body.classList.remove('locked');
-  if(save&&fin)saveRun(fin);else{try{NATIVE.runClear()}catch(e){}render();toast('Atividade descartada')}
+  if(save&&fin)saveRun(fin);else if(save){render();toast('Não consegui ler a gravação. Ela fica guardada: abra o app de novo para recuperar.')}else{try{NATIVE.runClear()}catch(e){}render();toast('Atividade descartada')}
 }
 function bestEffort(full,D){let best=Infinity,i=0;for(let j=0;j<full.length;j++){while(i+1<j&&full[j][4]-full[i+1][4]>=D)i++;if(full[j][4]-full[i][4]>=D)best=Math.min(best,full[j][3]-full[i][3])}return isFinite(best)&&best>0?Math.round(best):null}
 function saveRun(f){
@@ -201,11 +202,11 @@ function saveRun(f){
   S.sessions[s.id]=s;store.mark(s.id,0);flushLocal();try{NATIVE.runClear()}catch(e){}
   render();runDetail(s,true);
 }
-function runRecoverCheck(died){
+function runRecoverCheck(died,starting){
   let f=null;try{const t=NATIVE.runRecovered();f=t?JSON.parse(t):null}catch(e){}
   if(!f){if(died)toast('A gravação foi interrompida.');return}
   const nm=(RUN_T[f.type]||'Atividade').toLowerCase();
-  openSheet('Atividade interrompida',`<p>Uma ${esc(nm)} de ${km2(f.dist||0)} km foi interrompida antes de ser salva (o Android pode ter fechado o app).</p><div class="btns"><button class="btn danger" data-s="no">Descartar</button><button class="btn primary" data-s="yes">Salvar</button></div>`,(b,el)=>{
+  openSheet('Atividade interrompida',`<p>Uma ${esc(nm)} de ${km2(f.dist||0)} km foi interrompida antes de ser salva (o Android pode ter fechado o app).${starting?' Salve ou descarte esta antes de começar outra.':''}</p><div class="btns"><button class="btn danger" data-s="no">Descartar</button><button class="btn primary" data-s="yes">Salvar</button></div>`,(b,el)=>{
     b.onclick=e=>{const x=e.target.closest('[data-s]');if(!x)return;closeSheet(el);if(x.dataset.s==='yes')saveRun(f);else{try{NATIVE.runClear()}catch(err){}}}});
 }
 window.mountRouteMap=function(box,pts){
