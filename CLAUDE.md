@@ -221,7 +221,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 - O app usa a chave pública (anon). Segredos como `GEMINI_KEY` e `GROQ_KEY` ficam só no Supabase.
 
 ## Estado atual
-- **Versão no ar:** 2.5.15 (versionCode 52; a 2.5.16 com as correções da dieta está só na branch `claude/05-dieta`), publicada em 2026-12-03: recorde só com carga anterior para superar. A 2.5.14 trouxe as correções do treino (auditoria 4/9); a 2.5.13, o Coach mais seguro.
+- **Versão no ar:** 2.5.16 (versionCode 53), publicada em 2026-12-03: dieta mais certinha (auditoria 5: busca em qualquer ordem, plano da IA pergunta antes de somar, meta mínima de 1.200 kcal, código de barras sem NaN, virada do dia). A 2.5.15 trouxe o recorde de verdade; a 2.5.14, as correções do treino (auditoria 4/9); a 2.5.13, o Coach mais seguro.
 - **SQL já aplicado:** `moderacao.sql`. A conta do Higo é moderadora.
 - **SQL escrito mas NÃO aplicado:**
   - `db_limites.sql`, com tempos-limite do banco. O Higo preferiu deixar para depois.
