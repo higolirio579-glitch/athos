@@ -2033,6 +2033,7 @@ function runCountdown(type){return new Promise(res=>{
 async function runBegin(type){
   if(RUN.on){openRun();return}
   if(S.active){toast('Finalize o treino de academia em andamento primeiro');return}
+  {let rec=null;try{const t=NATIVE.runRecovered();rec=t?JSON.parse(t):null}catch(e){}if(rec){runRecoverCheck(false,true);return}} // começar de novo apagaria a atividade interrompida
   const p=await askPerms();
   if(!p.loc){openSheet('Permissão de localização',`<p>Sem acesso à localização o app não consegue desenhar o percurso nem medir a distância.</p><p class="hint">Abra as configurações do Android › Apps › ATHOS › Permissões › Localização e escolha “Permitir durante o uso do app”.</p><button class="btn primary block" data-close>Entendi</button>`);return}
   if(!NATIVE.gpsOn()){openSheet('Ligue a localização',`<p>O GPS do celular está desligado. Ligue a localização para gravar o percurso.</p><div class="btns"><button class="btn" data-close>Cancelar</button><button class="btn primary" data-s="go">Abrir configurações</button></div>`,(b,el)=>{b.querySelector('[data-s=go]').onclick=()=>{closeSheet(el);NATIVE.openLocationSettings()}});return}
@@ -2098,7 +2099,7 @@ function finishRun(save){
   let fin=null;try{const t=NATIVE.runStop();fin=t?JSON.parse(t):null}catch(e){}
   RUN.on=false;clearInterval(RUN.poll);const el=$('#run');if(el){el.hidden=true;el.innerHTML=''}if(RUN.map){try{RUN.map.remove()}catch(e){}RUN.map=null}
   document.body.classList.remove('locked');
-  if(save&&fin)saveRun(fin);else{try{NATIVE.runClear()}catch(e){}render();toast('Atividade descartada')}
+  if(save&&fin)saveRun(fin);else if(save){render();toast('Não consegui ler a gravação. Ela fica guardada: abra o app de novo para recuperar.')}else{try{NATIVE.runClear()}catch(e){}render();toast('Atividade descartada')}
 }
 function bestEffort(full,D){let best=Infinity,i=0;for(let j=0;j<full.length;j++){while(i+1<j&&full[j][4]-full[i+1][4]>=D)i++;if(full[j][4]-full[i][4]>=D)best=Math.min(best,full[j][3]-full[i][3])}return isFinite(best)&&best>0?Math.round(best):null}
 function saveRun(f){
@@ -2123,11 +2124,11 @@ function saveRun(f){
   S.sessions[s.id]=s;store.mark(s.id,0);flushLocal();try{NATIVE.runClear()}catch(e){}
   render();runDetail(s,true);
 }
-function runRecoverCheck(died){
+function runRecoverCheck(died,starting){
   let f=null;try{const t=NATIVE.runRecovered();f=t?JSON.parse(t):null}catch(e){}
   if(!f){if(died)toast('A gravação foi interrompida.');return}
   const nm=(RUN_T[f.type]||'Atividade').toLowerCase();
-  openSheet('Atividade interrompida',`<p>Uma ${esc(nm)} de ${km2(f.dist||0)} km foi interrompida antes de ser salva (o Android pode ter fechado o app).</p><div class="btns"><button class="btn danger" data-s="no">Descartar</button><button class="btn primary" data-s="yes">Salvar</button></div>`,(b,el)=>{
+  openSheet('Atividade interrompida',`<p>Uma ${esc(nm)} de ${km2(f.dist||0)} km foi interrompida antes de ser salva (o Android pode ter fechado o app).${starting?' Salve ou descarte esta antes de começar outra.':''}</p><div class="btns"><button class="btn danger" data-s="no">Descartar</button><button class="btn primary" data-s="yes">Salvar</button></div>`,(b,el)=>{
     b.onclick=e=>{const x=e.target.closest('[data-s]');if(!x)return;closeSheet(el);if(x.dataset.s==='yes')saveRun(f);else{try{NATIVE.runClear()}catch(err){}}}});
 }
 window.mountRouteMap=function(box,pts){
@@ -3079,8 +3080,8 @@ function tourSteps(){const and=!!NATIVE;return[
   {tab:'hoje',ic:'go',t:'Tudo pronto!',h:`<p>Seus dados ficam salvos na sua conta, em qualquer aparelho. Para rever este tutorial: <b>⚙ Configurações → Ajuda</b>.</p><p>Bora configurar suas metas e começar?</p>`,last:true}]}
 /* ---------- novidades de cada versão (para quem já usa o app) ----------
    Ao lançar mudança visível: troque NEWS_V e os passos de newsSteps(), e atualize tourSteps(). */
-const NEWS_V='2.5.16';
-const NEWS_ORDER=['2.2','2.2.1','2.3','2.4','2.4.1','2.5','2.5.1','2.5.2','2.5.3','2.5.7','2.5.8','2.5.11','2.5.12','2.5.13','2.5.14','2.5.15','2.5.16'];
+const NEWS_V='2.5.17';
+const NEWS_ORDER=['2.2','2.2.1','2.3','2.4','2.4.1','2.5','2.5.1','2.5.2','2.5.3','2.5.7','2.5.8','2.5.11','2.5.12','2.5.13','2.5.14','2.5.15','2.5.16','2.5.17'];
 /* passos de cada versão; quem pulou versões vê tudo o que perdeu */
 function newsByVer(v){
   if(v==='2.2')return news22().slice(1);
@@ -3091,6 +3092,7 @@ function newsByVer(v){
   if(v==='2.5')return[{tab:'hoje',ic:'star',t:'Coach ATHOS',h:`<ul><li>Seu <b>treinador com IA</b> é a <b>bolinha dourada</b> com o capacete que flutua na tela. Toque nela para perguntar; <b>segure e arraste</b> para mudar de lugar.</li><li>Ele conhece seus <b>treinos, cargas, dieta e metas</b>: pergunte “o que eu treino hoje?”, “por que minha carga travou?” ou “quanto falta de proteína?”.</li><li>Pediu um treino? Toque em <b>💾 Salvar como ficha</b> e ele vai para a aba Treino.</li><li>Escolha o <b>jeito dele falar</b>: Motivador, Técnico, Parceiro, Linha dura ou Zoeiro (dá para trocar em ⚙ Configurações).</li></ul>`}];
   if(v==='2.5.1')return[{tab:'hoje',ic:'star',t:'Coach sempre à mão',h:`<ul><li>O <b>Coach ATHOS</b> agora é uma <b>bolinha flutuante</b> com o capacete do ATHOS, em todas as telas.</li><li><b>Toque</b> para abrir as perguntas.</li><li><b>Segure e arraste</b> para colocar onde preferir: ela gruda na borda e lembra o lugar.</li></ul>`}];
   if(v==='2.5.2')return[{tab:'hoje',ic:'go',t:'IA muito mais rápida',h:`<ul><li>O <b>Coach</b>, <b>montar treino</b>, <b>foto do prato</b> e <b>foto da ficha</b> agora respondem em poucos segundos.</li><li>As fotos ficaram mais leves para enviar, sem perder a leitura.</li></ul>`}];
+  if(v==='2.5.17')return[{tab:'treino',ic:'treino',t:'Corrida mais certinha',h:`<ul><li>📏 A <b>distância</b> ficou mais fiel: a tremida do GPS e o tempo parado no semáforo não viram mais metros a mais.</li><li>⏱️ O <b>tempo</b> segue o relógio de verdade, mesmo com a tela bloqueada, e as <b>parciais por km</b> ficaram mais precisas.</li><li>🚇 Passou por um <b>túnel</b> sem sinal? O tempo em que você continuou correndo entra na conta.</li><li>⛰️ A <b>subida</b> não soma mais a oscilação do GPS quando você está parado ou no plano.</li><li>💾 Se uma atividade foi <b>interrompida</b>, o app pergunta o que fazer com ela antes de começar outra. E, se a tela do app fechar sozinha no meio, a gravação continua.</li></ul>`}];
   if(v==='2.5.16')return[{tab:'dieta',ic:'dieta',t:'Dieta mais certinha',h:`<ul><li>🔎 A <b>busca</b> acha o alimento com as palavras em qualquer ordem: “frango peito” encontra “Peito de frango”.</li><li>🥗 Ao adicionar o <b>plano</b> num dia que já tem comida, o app <b>pergunta</b> antes de somar de novo.</li><li>🎯 A meta automática nunca fica abaixo de <b>1.200 kcal</b>, e idade ou peso impossíveis não geram meta.</li><li>📷 No <b>código de barras</b>, cadastros com valores errados são avisados, e a porção da embalagem fica salva em “Meus alimentos”.</li><li>🌅 Se o app ficar aberto de um dia para o outro, a Dieta passa sozinha para <b>Hoje</b>.</li><li>A creatina saiu da lista de alimentos: use o cartão <b>Suplementos</b>.</li></ul>`}];
   if(v==='2.5.15')return[{tab:'treino',ic:'treino',t:'Recorde de verdade',h:`<ul><li>🏆 O <b>recorde</b> agora só aparece quando você <b>supera uma carga que já tinha feito</b>.</li><li>A <b>primeira vez</b> em um exercício novo não conta como recorde nem dá XP extra: ela vira a sua marca para bater.</li></ul>`}];
   if(v==='2.5.14')return[{tab:'treino',ic:'treino',t:'Treino mais certinho',h:`<ul><li>Esqueceu o treino aberto? As <b>calorias e a duração</b> contam só até a <b>última série marcada</b>, e não o dia inteiro.</li><li><b>Barra fixa, flexão e outros de peso do corpo</b>: o relatório agora mostra as <b>repetições</b> e compara com o último treino.</li><li>Voltou depois de mais de <b>8 semanas</b> parado? A <b>sugestão de carga</b> não manda subir.</li><li>Fechou o app no meio do descanso? A <b>contagem continua</b> quando você volta.</li></ul>`}];
