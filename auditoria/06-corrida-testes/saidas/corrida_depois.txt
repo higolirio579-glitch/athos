@@ -1,0 +1,6 @@
+PASSA R1 Começar corrida com outra interrompida pendente não apaga a pendente (pergunta antes) :: runStart chamado: false; folha: Atividade interrompida | Uma corrida de 2,11 km foi interrompida antes de ser sa
+PASSA R2 Salvar com leitura da gravação falhando não apaga o arquivo :: runClear chamado: false; aviso: Não consegui ler a gravação. Ela fica guardada: abra o app de novo para recuperar.
+PASSA R3 Gravação com tempo fracionado (relógio novo) salva certinho: tempo, parciais, kcal, ritmo :: moving 700, elapsed 713, splits [[1,332,1090,5],[2,668,2180,10]], kcal 147 (peso 70), parcial 1 "5'32\"" na tela: true, erros 0
+PASSA R4 Tela da corrida mostra a parcial do último km com o tempo fracionado :: {"s":"Km 2 em 5'37\" · média 5'33\"/km","tm":"11:40"} erros 0
+
+4 de 4

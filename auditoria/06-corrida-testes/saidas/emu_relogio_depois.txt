@@ -1,0 +1,3 @@
+runStart true
+tela apagada
+{"DUR":600,"wall_s":600,"end_menos_start_s":602.761,"elapsed":601.91,"moving":597.83,"dist_app_m":1785,"dist_real_m":1800,"pts":190,"splits":[[1,331.43237878405404,0,0]],"deriva_s":0.85}

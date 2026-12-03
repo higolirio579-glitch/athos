@@ -1,0 +1,3 @@
+runStart true
+pid antes 6867 | depois ERR Command failed: C:/Users/higol/AppData/Local/Android/Sdk/platform-tools/adb.exe shell pidof br.higo.ficha | RunService vivo false
+12-03 16:39:18.217   676   978 I ActivityManager: Process br.higo.ficha (pid 6867) has died: fg  TOP 

@@ -1,0 +1,4 @@
+runStart true
+pid antes 6209 | depois 6209 | RunService vivo true
+12-03 16:28:07.232   676  1919 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 6247) has died: fg BTOP
+depois da recriação: {"runActive":true,"telaDaCorridaAberta":true,"dist":87,"moving":32}

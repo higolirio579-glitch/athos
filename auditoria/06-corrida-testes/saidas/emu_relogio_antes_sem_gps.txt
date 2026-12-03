@@ -1,0 +1,1 @@
+{"DUR":600,"wall_s":600,"end_menos_start_s":602.739,"elapsed":595,"moving":0,"dist_app_m":0,"dist_real_m":1800,"pts":1,"splits":[],"deriva_s":7.74}  # rodada com NMEA: o GPS não chegou (só 1 ponto); vale só pelo relógio
