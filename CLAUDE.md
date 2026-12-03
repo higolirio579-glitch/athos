@@ -22,7 +22,7 @@ App de treino, dieta, corrida e rede social do Higo. Ele é o dono, fala portugu
 - **Chave de assinatura do APK** (`.jks`, alias `ficha`): fica com o Higo e **nunca vai para o repositório**. Use sempre a mesma chave, porque sem ela o Android recusa a atualização.
   - Onde está neste PC: `C:\Users\higol\.claude\uploads\dc0eeb7a-7d88-40a9-897e-0a343cf211b3\fc51477e-ficha.jks` (enviada em 2026-12-03). A pasta `uploads` pode ser limpa; o Higo guarda uma cópia própria.
   - Impressão SHA-256 do certificado no ar: `767ae12c6662e7afd03d42896ed89cb48916c3987b2592799a83dccdb94aebef`. Confira com `apksigner verify --print-certs` antes de publicar.
-  - **A senha quem digita é o Higo**, no terminal dele. O Claude monta o APK alinhado e passa o comando `apksigner sign --ks <ficha.jks> --ks-key-alias ficha --out ATHOS.apk aligned.apk`.
+  - **A senha nunca vai para arquivo do repositório nem para o chat.** Ela fica na variável de ambiente `ATHOS_KS_PASS` do Windows do Higo, que ele grava uma vez no terminal dele. Para assinar, use `apksigner sign --ks <ficha.jks> --ks-pass env:ATHOS_KS_PASS --ks-key-alias ficha --out ATHOS.apk aligned.apk`. Se a variável não existir, o Higo digita a senha no terminal (o Claude não digita).
   - Ferramentas no PC: `C:\Users\higol\AppData\Local\Android\Sdk\build-tools\36.0.0` (aapt, d8, zipalign, apksigner), `platforms\android-37.0\android.jar` e o `javac` do Android Studio (`jbr\bin`). A receita completa está em `auditoria/05b-medicao-emulador.md`, Apêndice A (trocar a chave de debug pela `ficha.jks`).
 
 ## Como o projeto é montado
