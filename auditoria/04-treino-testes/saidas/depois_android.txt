@@ -1,0 +1,27 @@
+PASSOU    F1 1RM estimado (Epley, teto de 12 reps) | [103.3,116.7,140,140,0,0]
+PASSOU    F2 cardio na esteira/bike contra ACSM e Compêndio (±10%) | 5km/h=3.4MET 9,7=10.2 10=10.5(381kcal/30min,80kg) 11,3=11.8 5km/h+10%=7.7 ritmo6:30=9.2km/h bike100W=5.9
+PASSOU    F2b tabela de MET (bike/elíptico/escada/remo/corda/natação) bate com o Compêndio | bike, remo, corda, escada e elíptico dentro de 10%
+PASSOU    F3 entradas absurdas (90 km/h, 3000 min) são recusadas | [null,null,null,null,null]
+PASSOU    F4a dupla progressão: sobe, mantém e +1 rep | topo={"kg":62.5,"reps":8,"why":"Você fez 12+ reps em todas: hora de subir a carga","up":true} abaixo={"kg":60,"reps":8,"why":"Mantenha a carga e busque 8 reps"} meio={"kg":60,"reps":11,"why":"Mesma carga, tente 1 rep a mais"} leve={"kg":11,"reps":8,"why":"Você fez 12+ reps em todas: hora de subir a carga","up":true}
+PASSOU    F4b sugestão não manda subir carga depois de 100 dias parado | 100 dias={"kg":60,"reps":8,"why":"Faz 14 semanas desde a última vez: volte com a mesma carga, sem subir"}
+PASSOU    F4c com RIR 0 não diz "tente 1 rep a mais" quando já está no topo | rir0={"kg":60,"reps":12,"why":"Chegou ao topo na falha (RIR 0): repita a carga deixando 1 ou 2 reps de reserva"}
+PASSOU    F5a próximo treino gira A, B, C e volta (também pulando dias) | ABCA
+PASSOU    F5b dois treinos no mesmo dia: sugere o feito há mais tempo | sugeriu A, esperado A
+PASSOU    F6 sequência: ontem conta, hoje soma, buraco zera | {"none":{"n":0,"on":false},"y":{"n":3,"on":false},"t":{"n":4,"on":true},"gap":{"n":2,"on":true}}
+PASSOU    F7 gráfico "1RM estimado" usa a mesma conta do relatório (40 kg x 20) | gráfico=56 relatório=56
+PASSOU    F8 peso do corpo: melhor série é a de mais reps (e depois a de mais carga extra) | melhor=12 reps; com carga extra=5 kg
+PASSOU    F9a musculação 60 min / 80 kg gasta de 200 a 450 kcal | 60min=400 kcal, 45min=300 kcal
+PASSOU    F9b treino de 20 h (esquecido aberto) não passa de 900 kcal | 20 h = 840 kcal
+PASSOU    E1 finalizar um treino que ficou aberto 20 h não conta 20 h nem milhares de kcal | duração=1.2 h kcal=233 erros=0
+PASSOU    E4 treino interrompido: sobrevive ao fechar, aparece a barra e grava com a data em que começou | barra=true data=2026-12-02 esperado=2026-12-02 ativo depois=null
+PASSOU    E3 tela Hoje sugere "Pernas completo" depois de peito e costas | achou Pernas na posição 215; erros=0
+PASSOU    E6 descanso continua depois de recarregar (só web) | n/a no android
+PASSOU    E2 relatório de barra fixa (8,10,12 contra 8,8,8) mostra 12 reps e subida | "Barra fixa | 3 séries · 30 reps | 12 reps | ▲ +4 reps"
+PASSOU    E7 com 52 semanas de supino, "Usar" preenche as séries com a sugestão | sugestão="💡 Hoje: 102,5 kg × 9 Mesma carga, tente 1 rep a mais Usar" campos=102.5,9,102.5,9
+PASSOU    E5 treino que passa da meia-noite fica no dia em que começou (10/06) | data=2026-06-10 duração=50 min
+PASSOU    R1 tocar ✓ agenda o alarme nativo no fim dos 90 s | [90097,true]
+PASSOU    R2 +15 s reagenda o alarme | [15000]
+PASSOU    R3 Pular cancela o alarme | ["alarm","alarm","cancel"]
+PASSOU    R4 finalizar o treino com descanso rodando cancela o alarme | ["cancel"]
+
+25 casos | 25 passaram | 0 quebraram | 10.9 s (android)
