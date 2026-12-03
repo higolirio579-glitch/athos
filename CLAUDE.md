@@ -22,7 +22,7 @@ App de treino, dieta, corrida e rede social do Higo. Ele é o dono, fala portugu
 - **Chave de assinatura do APK** (`.jks`, alias `ficha`): fica com o Higo e **nunca vai para o repositório**. Use sempre a mesma chave, porque sem ela o Android recusa a atualização.
   - Onde está neste PC: `C:\Users\higol\.claude\uploads\dc0eeb7a-7d88-40a9-897e-0a343cf211b3\fc51477e-ficha.jks` (enviada em 2026-12-03). A pasta `uploads` pode ser limpa; o Higo guarda uma cópia própria.
   - Impressão SHA-256 do certificado no ar: `767ae12c6662e7afd03d42896ed89cb48916c3987b2592799a83dccdb94aebef`. Confira com `apksigner verify --print-certs` antes de publicar.
-  - **A senha nunca vai para arquivo do repositório nem para o chat.** O Higo a digita uma única vez em `projeto/guardar_senha_chave.ps1`, que a guarda criptografada para o usuário dele do Windows (`%USERPROFILE%\.athos\ks.sec`) e copia a chave para `%USERPROFILE%\.athos\ficha.jks`. Daí em diante, para assinar, o Claude monta o APK alinhado e o `projeto\assinar_apk.ps1 <alinhado.apk> <saida.apk>` assina sem pedir senha (chamar com `powershell -NoProfile -ExecutionPolicy Bypass -File ...`; o Bypass vale só para essa chamada, porque o Windows do Higo bloqueia `.ps1`), rodando na aba Terminal do app. Ele, e apaga o APK se o certificado não for o `767ae12c…`. O Claude nunca lê nem digita a senha: ela só passa pelo script. O `build_apk.sh` (Linux) continua usando a variável `ATHOS_KS_PASS`.
+  - **A senha nunca vai para arquivo do repositório nem para o chat.** O Higo a digita uma única vez em `projeto/guardar_senha_chave.ps1`, que a guarda criptografada para o usuário dele do Windows (`%USERPROFILE%\.athos\ks.sec`) e copia a chave para `%USERPROFILE%\.athos\ficha.jks`. Daí em diante, para assinar, o Claude monta o APK alinhado e o `projeto\assinar_apk.ps1 <alinhado.apk> <saida.apk>` assina sem pedir senha (chamar com `powershell -NoProfile -ExecutionPolicy Bypass -File ...`; o Bypass vale só para essa chamada, porque o Windows do Higo bloqueia `.ps1`), rodando na aba Terminal do app. Ele confere o certificado e apaga o APK se o certificado não for o `767ae12c…`. O Claude nunca lê nem digita a senha: ela só passa pelo script. O `build_apk.sh` (Linux) continua usando a variável `ATHOS_KS_PASS`.
   - Ferramentas no PC: `C:\Users\higol\AppData\Local\Android\Sdk\build-tools\36.0.0` (aapt, d8, zipalign, apksigner), `platforms\android-37.0\android.jar` e o `javac` do Android Studio (`jbr\bin`). A receita completa está em `auditoria/05b-medicao-emulador.md`, Apêndice A (trocar a chave de debug pela `ficha.jks`).
 
 ## Como o projeto é montado
@@ -221,7 +221,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 - O app usa a chave pública (anon). Segredos como `GEMINI_KEY` e `GROQ_KEY` ficam só no Supabase.
 
 ## Estado atual
-- **Versão no ar:** 2.5.12 (versionCode 49), com contador de passos.
+- **Versão no ar:** 2.5.14 (versionCode 51), publicada em 2026-12-03: correções do treino (auditoria 4/9). A 2.5.13 trouxe o Coach mais seguro; a 2.5.12, o contador de passos.
 - **SQL já aplicado:** `moderacao.sql`. A conta do Higo é moderadora.
 - **SQL escrito mas NÃO aplicado:**
   - `db_limites.sql`, com tempos-limite do banco. O Higo preferiu deixar para depois.
