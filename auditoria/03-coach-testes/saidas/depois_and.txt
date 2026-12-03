@@ -1,0 +1,16 @@
+PASSOU    C1 aparelho novo baixa as fichas da nuvem | local=["Ficha A","Ficha B"]
+PASSOU    B1 abre e desenha as 5 abas sem erro de JS | erros=0 texto por aba=346,314,577,210,170
+PASSOU    C2 download falha + perfil vazio nao apaga a nuvem | nuvem=["Ficha A","Ficha B"]
+PASSOU    P1 conta nova sem nada na nuvem: as 5 abas desenham sem erro | erros=0 pushes=[["profile"]]
+CONHECIDO  C3 download falha + cria ficha nao apaga as 2 da nuvem | nuvem=["Push — Peito, ombro e tríceps"]
+CONHECIDO  C9 dado fora do formato vindo da nuvem nao quebra as telas | erros=TypeError: tp.slice(...).sort is not a function,TypeError: Cannot read properties of undefined (reading 'length')
+CONHECIDO  C8 arquivo local corrompido nao apaga as fichas da nuvem | nuvem=[]
+CONHECIDO  C5 dois aparelhos: ficha criada em A sobrevive a edicao em B | nuvem=["Ficha A","Ficha B"]
+PASSOU    T1 treino: iniciar ficha, marcar serie, finalizar grava a sessao | sessoes=1 serie={"kg":60,"reps":8,"rir":null} erros=0
+CONHECIDO  C7 mesmo dia em 2 aparelhos soma (800 ml) | agua=300
+PASSOU    D1 dieta: adicionar alimento manual grava no dia | item={"n":"Teste ovo","k":155} erros=0
+CONHECIDO  C10 envio falhando mostra erro ao usuario | chip="Sincronizando…"
+PASSOU    S1 social: feed e chat abrem e mostram a mensagem | erros no feed=0 chatMostraMensagem=true 
+CONHECIDO  S2 social: post com percurso fora do formato nao derruba o feed | erros no feed=2 chatMostraMensagem=true TypeError: pts.map is not a function
+
+14 casos | 7 passaram | 7 conhecidos (auditoria 1/9) | 0 NOVOS quebrados | 16.4 s (android, CONC=4)

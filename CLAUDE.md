@@ -235,7 +235,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 |---|---|---|---|---|
 | 1 | Sync, perda de dados, backup, recuperação de fichas e sessões interrompidas | 1 | Opus alto | **Feita** (`01-confiabilidade.md`, branch `claude/auditoria-confiabilidade-sync-*`). Correções P0 ainda não aplicadas |
 | 2 | Segurança e LGPD: RLS, RPC, SECURITY DEFINER, buckets, Edge Functions, abuso da IA, exclusão e exportação de dados | 1 | Opus alto, com `claude-security` e `strix` | **Feita** (`02-seguranca-lgpd.md`, branch `claude/auditoria-seguranca-lgpd-*`). Correções e SQL ainda não aplicados |
-| 3 | Coach ATHOS: memória, contexto cruzado, streaming, custo, provedores, anti-alucinação | 4 | Opus médio | **Falta** |
+| 3 | Coach ATHOS: memória, contexto cruzado, streaming, custo, provedores, anti-alucinação | 4 | Opus médio | **Feita** (`03-coach-atheos.md`, branch `claude/03-coach`, testes em `auditoria/03-coach-testes/`). Corrigido: biblioteca sem dose de creatina, prazo de 150 s no Coach, Edge com prazo no Gemini e JSON cortado indo ao próximo motor, ficha cortada/nula, "sem internet", regras de dose e injeção, sair da conta apaga conversa e chave, IA tolera formato errado, novidades 2.5.13. Pendente do Higo: aplicar `coach_kb.sql`, publicar a Edge `ai`, conferir cotas do Gemini/Groq, testar 7 perguntas no app, decidir streaming (C1) e memória (C2) |
 | 4 | Treino: evolução física, recuperação e descanso, calendário inteligente | 2, 3, 5 | Sonnet alto | **Falta** |
 | 5 | Dieta: lista de compras, planejamento semanal, precisão do registro | 6 | Sonnet médio | **Falta** |
 | 6 | Corrida e dispositivos: parciais, altimetria, GPS e Health Connect (viabilidade sem Gradle) | 7, 8 | Sonnet alto | **Falta.** Já existe base em `05-android-nativo.md` e `05b-medicao-emulador.md` (serviço de GPS, relógio da corrida, build sem Gradle). Não cobre parciais, altimetria nem Health Connect |
@@ -245,7 +245,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 
 **Fora da tabela, já feito:** `03-desempenho-escala.md` e `04-qualidade-manutencao.md` (sessões anteriores) e `05-android-nativo.md` e `05b-medicao-emulador.md` (Android nativo, ponte e atualização do APK). A sessão 9 deve juntar tudo isso no relatório final.
 
-**Falta fazer, em ordem sugerida:** 3, 4, 5, 6, 7, 8 e por último 9.
+**Falta fazer, em ordem sugerida:** 4, 5, 6, 7, 8 e por último 9.
 
 ### Regra das sessões de auditoria: achou erro, corrige
 Vale para as sessões 3 a 9 (as 1, 2 e 5 foram só leitura; as correções delas entram na sessão 9 ou numa sessão de correção, a critério do Higo). A sessão **audita, mede, corrige o que achou e prova a correção**.
