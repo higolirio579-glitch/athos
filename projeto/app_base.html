@@ -1404,7 +1404,7 @@ function finishSession(){
   const a=S.active;
   const ex=a.exercises.map(x=>({name:x.name,group:x.group,type:x.type,sets:x.sets.filter(s=>s.done).map(s=>({kg:num(s.kg),reps:num(s.reps),rir:s.rir===''||s.rir==null?null:+s.rir}))})).filter(x=>x.sets.length);
   if(!ex.length){confirmSheet('Nenhuma série foi concluída. Descartar este treino?','Descartar',discardActive);return}
-  const prs=[];for(const x of ex){if(x.type==='t')continue;const b=bestKg(x.name,a.id);const m=Math.max(...x.sets.map(s=>s.reps>0?s.kg:0));if(m>0&&m>b)prs.push({name:x.name,kg:m,prev:b})}
+  const prs=[];for(const x of ex){if(x.type==='t')continue;const b=bestKg(x.name,a.id);const m=Math.max(...x.sets.map(s=>s.reps>0?s.kg:0));if(b>0&&m>b)prs.push({name:x.name,kg:m,prev:b})}
   /* o fim é a última série marcada (+10 min), no máximo 5 h depois do início: treino esquecido aberto não conta o tempo parado */
   const end=Math.min(Date.now(),(a.last||Date.now())+6e5,a.start+5*36e5);
   const s={id:a.id,date:ymd(new Date(a.start)),ts:a.start,end:Math.max(end,a.start),name:a.name,templateId:a.templateId,exercises:ex,prs};

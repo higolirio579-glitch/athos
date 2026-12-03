@@ -18,7 +18,7 @@
 | T5 | **Dois treinos no mesmo dia empatam e a sugestão do "próximo treino" erra.** O empate usava só a data e caía na ordem do vetor. Feito A de manhã e B à noite, com B antes no vetor: sugeria B de novo | MEDIDO (F5b) | P3 | **Corrigido** |
 | T6 | **O descanso some se o app for fechado no meio** (a notificação nativa toca, mas ao voltar a barra não existe). Era o P3-11 da 1/9 | MEDIDO (E6) | P3 | **Corrigido** |
 | T7 | **Cardio na máquina aceitava 90 km/h e 3.000 min** (kcal e km absurdos nos registros) | MEDIDO (F3) | P3 | **Corrigido** |
-| P-A | **"Primeiro registro" conta como recorde e dá XP** (até +50 por treino: basta trocar o nome do exercício) | VERIFICADO, código | P2 | **Pergunta ao Higo** |
+| T8 (era P-A) | **"Primeiro registro" contava como recorde e dava XP** (até +50 por treino: bastava trocar o nome do exercício) | MEDIDO (E8) | P2 | **Corrigido** em 2026-12-03 (recomendação aceita: não conta). Aviso `2.5.15`; **ainda não publicado** |
 | P-B | **Não existe volume semanal por grupo nem aviso de deload**, embora a biblioteca do Coach recomende 10 a 20 séries por grupo e deload a cada 6 a 10 semanas | AUSENTE | P2 | Proposta |
 | P-C | **Descanso é um número só para tudo** (90 s), a biblioteca recomenda 2 a 3 min nos compostos e 60 a 90 s nos isoladores | VERIFICADO | P2 | Proposta |
 | P-D | **Não há calendário: dias da semana, treino perdido, lembrete** | AUSENTE | P2 | Proposta |
@@ -192,7 +192,7 @@ Não mexi no número de versão do app (`AndroidManifest.xml`, `versionCode`): i
 - **Riscos:** quem tem medalha de "recordes" pode ganhar mais devagar. Não muda o que já foi para a nuvem.
 - **Exige SQL?** Não. **Android nativo?** Não. **Site/PWA?** Sim (mesmo código).
 - **Como testar:** treino com exercício novo: `prs` vazio e XP 50; segundo treino com mais carga: `prs` de 1 e XP 60.
-- **Prioridade:** P2. **Estado:** **não feito, depende da decisão.** Pergunta: o primeiro registro deve contar como recorde?
+- **Prioridade:** P2. **Estado:** **feito.** `app_base.html` (`finishSession`): `b>0&&m>b`. Teste E8 (falhava com `["Supino","Rosca nova"]`, passa com só o Supino). Novidade `2.5.15` em `tour_block.js`. Web 23/23, Android 26/26, bateria da 4/9 igual.
 
 ### P-B: Cartão "Séries da semana por grupo" e aviso de deload, **P2**
 - **Problema que resolve:** a pessoa não vê se treina pouco ou muito cada músculo, nem sabe quando fazer a semana leve.
@@ -259,7 +259,7 @@ Não mexi no número de versão do app (`AndroidManifest.xml`, `versionCode`): i
 
 ## 9. Pendências que dependem do Higo
 
-1. **P-A:** o primeiro registro de um exercício deve contar como recorde (XP e 🏆)? Hoje conta.
+1. ~~P-A~~ decidido: primeiro registro não conta como recorde (feito, T8). Falta só publicar a `2.5.15` quando você quiser.
 2. **Número da versão do aviso:** o `2.5.14` é provisório; confirmar o número real quando for publicar.
 3. **Testar no celular (só o aparelho mostra):** o toque do descanso com a tela bloqueada e no modo economia de bateria; abrir o app no dia seguinte com um treino esquecido aberto e finalizar.
 4. **Mesclar** na ordem da seção 7 e gerar o APK só depois de aprovar as imagens (já enviadas: relatório da barra fixa antes e depois e o aviso de novidades). **Não publiquei nada.**

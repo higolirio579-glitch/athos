@@ -135,6 +135,12 @@ const TESTS = {
     await p.click('#session [data-act=sDone] >> nth=1'); await p.click('#session [data-act=sDone] >> nth=1'); await p.waitForTimeout(1000); await p.evaluate(() => { window.__calls.length = 0 }); // desmarca e marca de novo: recomeça o descanso
     await act(p, 'finish'); await p.waitForTimeout(1200); c = await p.evaluate(() => window.__calls);
     report('R4', 'finalizar o treino com descanso rodando cancela o alarme', c.some(x => x[0] === 'cancel'), JSON.stringify(c.map(x => x[0]))); await p.context().close() },
+  async E8(br) { // recorde só quando supera uma carga anterior: exercício novo não conta
+    const cloud = mkCloud(); cloud.put('profile', profT()); cloud.put('s_old', sess('s_old', 5, 'Treino A', 't1', [ex('Supino reto (barra)', 'w', [[60, 10]])]));
+    const mk = (n, kg) => ({ name: n, group: 'Peito', type: 'w', target: '8-12', sets: [{ kg: String(kg), reps: '10', rir: '', done: true }] });
+    const p = await device(br, cloud, { 'ficha.active': activeOf({ exercises: [mk('Supino reto (barra)', 62.5), mk('Rosca direta (barra)', 20)] }) });
+    await act(p, 'finish'); await until(async () => (await stored(p)).some(s => s.id === 'sA1'), 4000); const s = (await stored(p)).find(x => x.id === 'sA1') || {}; const prs = (s.prs || []).map(x => x.name);
+    report('E8', 'recorde só com carga anterior para superar (Supino 62,5 conta; Rosca nova não)', prs.length === 1 && prs[0] === 'Supino reto (barra)', `recordes=${JSON.stringify(prs)}`); await p.context().close() },
   async E6(br) { // fechar o app no meio do descanso e voltar
     if (ANDROID) { report('E6', 'descanso continua depois de recarregar (só web)', true, 'n/a no android'); return }
     const cloud = mkCloud(); cloud.put('profile', profT()); const p = await device(br, cloud, { 'ficha.active': activeOf({}) });
