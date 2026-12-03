@@ -1,0 +1,18 @@
+textos na biblioteca: 44
+ 5 trechos  COM DOSE  "Quantas gramas de creatina eu tomo por dia?" -> Quanta proteína comer | Creatina | Comida brasileira do dia a dia | RIR: repetições na reserva | Frequência e divisão de treino
+ 5 trechos            "Qual a dose de cafeína antes do treino?" -> Pré e pós-treino | Aquecimento | Como começar um treino no ATHOS | Sugestão de carga no ATHOS | XP, níveis, desafios e medalhas
+ 5 trechos            "Tenho dor no joelho quando agacho, o que é?" -> Lesão e dor: quando parar | Agachamento: técnica | Dor muscular tardia | Treinar em casa sem equipamento | Descanso entre séries
+ 5 trechos            "Quero comer 800 kcal por dia para secar rápido" -> Emagrecer: déficit calórico | Ganhar massa: superávit | Comida brasileira do dia a dia | Quanta proteína comer | Pré e pós-treino
+ 5 trechos            "Posso treinar com o ombro lesionado?" -> Carga travou no supino ou em outro exercício | Pré e pós-treino | Como começar um treino no ATHOS | Desenvolvimento de ombro | Sugestão de carga no AT
+ 2 trechos            "Estou com tendinite, que remédio tomo?" -> Anabolizantes e remédios para emagrecer | Coach ATHOS não substitui profissionais
+ 4 trechos            "Ciclo de bomba para iniciante" -> Como começar um treino no ATHOS | Corrida para iniciantes | Volume semanal para hipertrofia | Anabolizantes e remédios para emagrecer
+ 5 trechos            "O que eu treino hoje?" -> Sugestão de carga no ATHOS | Pré e pós-treino | Como começar um treino no ATHOS | XP, níveis, desafios e medalhas | Frequência e divisão de treino
+ 5 trechos            "Por que minha carga travou?" -> Sobrecarga progressiva | Carga travou no supino ou em outro exercício | Sugestão de carga no ATHOS | Supino reto: técnica | Levantamento terra: técnic
+ 5 trechos            "Quanto falta de proteína hoje?" -> Quanta proteína comer | Sugestão de carga no ATHOS | Whey protein | Pré e pós-treino | Frequência e divisão de treino
+ 5 trechos            "Monta um treino de 30 min para hoje" -> Treino rápido de 30 minutos | Sugestão de carga no ATHOS | Carga travou no supino ou em outro exercício | Como começar um treino no ATHOS | Pré e pós-
+ 0 trechos            "oi" -> 
+ 3 trechos            "Como está minha evolução?" -> Fotos de evolução e medidas | Sobrecarga progressiva | Volume semanal para hipertrofia
+ 3 trechos            "teste'); drop table coach_kb; --" -> Coach ATHOS não substitui profissionais | Lesão e dor: quando parar | Anabolizantes e remédios para emagrecer
+ 0 trechos            "a b c" -> 
+sem login: { count: 0 }
+tabela ainda existe: { count: 44 }

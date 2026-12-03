@@ -1,0 +1,10 @@
+QUEBROU   G1 lista de modelos do Gemini travada: pula para o Groq dentro do prazo | status=null 60017ms usado=null
+QUEBROU   G2 Groq devolve JSON cortado (finish_reason=length): usa o próximo motor | status=200 usado=Groq · openai/gpt-oss-120b texto={"refeicoes":[{"refeicao":"cafe","op
+QUEBROU   G3 Gemini devolve JSON cortado (MAX_TOKENS): usa o próximo motor | status=200 usado=Gemini · gemini-3.0-flash
+PASSOU    G4 todos os motores com 429: 503 rate_limited e devolve o uso | status=503 code=rate_limited devolvidos=1 2ms
+PASSOU    G5 Gemini recusa (SAFETY): 422 refused e devolve o uso | status=422 code=refused devolvidos=1
+PASSOU    G6 sem usos no dia: 429 user_limit sem chamar motor | status=429 code=user_limit
+PASSOU    G7 Groq muda o formato da resposta: cai para o Gemini | status=200 usado=Gemini · gemini-3.0-flash
+PASSOU    G8 pedido com mais de 60.000 caracteres: 413 sem gastar uso | status=413 code=prompt_too_large usos=5
+
+8 casos | 5 passaram | 3 quebraram

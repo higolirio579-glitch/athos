@@ -20,6 +20,10 @@ App de treino, dieta, corrida e rede social do Higo. Ele é o dono, fala portugu
   
   Se uma skill não se aplica, não force.
 - **Chave de assinatura do APK** (`.jks`, alias `ficha`): fica com o Higo e **nunca vai para o repositório**. Use sempre a mesma chave, porque sem ela o Android recusa a atualização.
+  - Onde está neste PC: `C:\Users\higol\.claude\uploads\dc0eeb7a-7d88-40a9-897e-0a343cf211b3\fc51477e-ficha.jks` (enviada em 2026-12-03). A pasta `uploads` pode ser limpa; o Higo guarda uma cópia própria.
+  - Impressão SHA-256 do certificado no ar: `767ae12c6662e7afd03d42896ed89cb48916c3987b2592799a83dccdb94aebef`. Confira com `apksigner verify --print-certs` antes de publicar.
+  - **A senha quem digita é o Higo**, no terminal dele. O Claude monta o APK alinhado e passa o comando `apksigner sign --ks <ficha.jks> --ks-key-alias ficha --out ATHOS.apk aligned.apk`.
+  - Ferramentas no PC: `C:\Users\higol\AppData\Local\Android\Sdk\build-tools\36.0.0` (aapt, d8, zipalign, apksigner), `platforms\android-37.0\android.jar` e o `javac` do Android Studio (`jbr\bin`). A receita completa está em `auditoria/05b-medicao-emulador.md`, Apêndice A (trocar a chave de debug pela `ficha.jks`).
 
 ## Como o projeto é montado
 - O código fica em `projeto/`. O app é um HTML único: `app_base.html` mais os blocos `*_block.js`.
@@ -235,7 +239,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 |---|---|---|---|---|
 | 1 | Sync, perda de dados, backup, recuperação de fichas e sessões interrompidas | 1 | Opus alto | **Feita** (`01-confiabilidade.md`, branch `claude/auditoria-confiabilidade-sync-*`). Correções P0 ainda não aplicadas |
 | 2 | Segurança e LGPD: RLS, RPC, SECURITY DEFINER, buckets, Edge Functions, abuso da IA, exclusão e exportação de dados | 1 | Opus alto, com `claude-security` e `strix` | **Feita** (`02-seguranca-lgpd.md`, branch `claude/auditoria-seguranca-lgpd-*`). Correções e SQL ainda não aplicados |
-| 3 | Coach ATHOS: memória, contexto cruzado, streaming, custo, provedores, anti-alucinação | 4 | Opus médio | **Falta** |
+| 3 | Coach ATHOS: memória, contexto cruzado, streaming, custo, provedores, anti-alucinação | 4 | Opus médio | **Feita** (`03-coach-atheos.md`, branch `claude/03-coach`, testes em `auditoria/03-coach-testes/`). Corrigido: biblioteca sem dose de creatina, prazo de 150 s no Coach, Edge com prazo no Gemini e JSON cortado indo ao próximo motor, ficha cortada/nula, "sem internet", regras de dose e injeção, sair da conta apaga conversa e chave, IA tolera formato errado, novidades 2.5.13. Pendente do Higo: aplicar `coach_kb.sql`, publicar a Edge `ai`, conferir cotas do Gemini/Groq, testar 7 perguntas no app, decidir streaming (C1) e memória (C2) |
 | 4 | Treino: evolução física, recuperação e descanso, calendário inteligente | 2, 3, 5 | Sonnet alto | **Feita** (`04-treino.md`, branch `claude/04-treino`, testes em `auditoria/04-treino-testes/`). Corrigidos com teste: treino esquecido aberto (duração e kcal), peso do corpo no relatório, 1RM do gráfico, sugestão de carga após pausa longa, empate do próximo treino, descanso que some ao reabrir, cardio com entrada absurda. Pendente do Higo: decidir P-A (primeiro registro conta como recorde?), número real do aviso (`2.5.14` é provisório), mesclar depois da `claude/03-coach` (conflito em `tour_block.js`), testar no celular. Propostas P-B a P-I (volume por grupo e deload, descanso por tipo, calendário) |
 | 5 | Dieta: lista de compras, planejamento semanal, precisão do registro | 6 | Sonnet médio | **Falta** |
 | 6 | Corrida e dispositivos: parciais, altimetria, GPS e Health Connect (viabilidade sem Gradle) | 7, 8 | Sonnet alto | **Falta.** Já existe base em `05-android-nativo.md` e `05b-medicao-emulador.md` (serviço de GPS, relógio da corrida, build sem Gradle). Não cobre parciais, altimetria nem Health Connect |
@@ -245,7 +249,7 @@ O app procura atualização primeiro em `athos-app.github.io` e usa o endereço 
 
 **Fora da tabela, já feito:** `03-desempenho-escala.md` e `04-qualidade-manutencao.md` (sessões anteriores) e `05-android-nativo.md` e `05b-medicao-emulador.md` (Android nativo, ponte e atualização do APK). A sessão 9 deve juntar tudo isso no relatório final.
 
-**Falta fazer, em ordem sugerida:** 3, 4, 5, 6, 7, 8 e por último 9.
+**Falta fazer, em ordem sugerida:** 5, 6, 7, 8 e por último 9.
 
 ### Regra das sessões de auditoria: achou erro, corrige
 Vale para as sessões 3 a 9 (as 1, 2 e 5 foram só leitura; as correções delas entram na sessão 9 ou numa sessão de correção, a critério do Higo). A sessão **audita, mede, corrige o que achou e prova a correção**.
