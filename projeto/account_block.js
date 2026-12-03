@@ -105,7 +105,9 @@ async function pullAll(full){
   }catch(e){}
   SYNC.pulling=false;
 }
-function wipeLocal(){S.profile=clone(DEF_PROFILE);S.days={};S.sessions={};S.active=null;saveActive();flushLocal();SYNC.meta={uid:null,pend:{},last:null};saveMeta()}
+function wipeLocal(){S.profile=clone(DEF_PROFILE);S.days={};S.sessions={};S.active=null;saveActive();flushLocal();SYNC.meta={uid:null,pend:{},last:null};saveMeta();
+  // conversa do Coach (fala de saúde) e chaves de IA não ficam para quem entrar depois neste aparelho
+  try{Object.keys(localStorage).filter(k=>/^athos\.coach\./.test(k)).forEach(k=>localStorage.removeItem(k));COACH.hist=null;lsSet('ficha.ai',{});AI={};aiActivate()}catch(e){}}
 async function onAccount(u){
   if(!u){$('#sync').classList.remove('on','wait');$('#sync span').textContent='Neste aparelho';return}
   if(SYNC.meta.uid&&SYNC.meta.uid!==u.id){S.profile=clone(DEF_PROFILE);S.days={};S.sessions={};S.active=null;saveActive();flushLocal();SYNC.meta={uid:u.id,pend:{},last:null}}
