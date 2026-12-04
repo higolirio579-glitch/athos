@@ -1,7 +1,7 @@
 /* ---------- competição: nível (XP), desafios do mês, medalhas e recordes ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .lvl{display:inline-flex;align-items:center;gap:3px;font:800 11px/1 var(--body);padding:3px 6px;border-radius:7px;background:var(--lc,var(--accent));color:#000;vertical-align:2px;margin-left:5px;letter-spacing:.02em}
-.lvcard{background:var(--ink);color:#fff;border-color:transparent;gap:14px}
+.card.lvcard{background:var(--ink);color:#fff;border-color:transparent;gap:14px}
 :root:not([data-theme="light"]) .lvcard{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 .lvtop{display:flex;align-items:center;gap:14px}
 .lvbadge{width:64px;height:64px;flex:none;display:grid;place-items:center;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:var(--lc,var(--accent));color:#000}

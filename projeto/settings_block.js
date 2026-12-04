@@ -43,6 +43,10 @@ function cfgLook(){const t=cfgTheme();const o=[['auto','Automático'],['dark','E
   return`<div class="card"><h3>Tema</h3><div class="seg" role="group" aria-label="Tema">${o.map(([k,l])=>`<button data-act="cfgTheme" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div><p class="hint">Automático segue o modo escuro do celular.</p></div>`}
 function cfgAbout(){const v=NATIVE&&NATIVE.appVersionName?NATIVE.appVersionName():'';
   return`<div class="card"><div class="cfg-row"><span class="t"><b>ATHOS ${esc(v||'')}</b><small>${NATIVE?'App para Android':'Versão web: atualiza sozinha'}</small></span>${NATIVE&&NATIVE.updateDownload?`<button class="btn sm" data-act="cfgUpdate">Procurar atualização</button>`:''}</div></div>`}
+/* suporte: abre o app de e-mail já com a versão e o aparelho (sem dado pessoal) */
+function cfgSupport(){if(typeof LEGAL_EMAIL==='undefined'||!LEGAL_EMAIL)return'';const v=NATIVE&&NATIVE.appVersionName?NATIVE.appVersionName():'';
+  const body=`Versão do ATHOS: ${v||'web'}\nAparelho: ${NATIVE?'Android':'navegador'}\n\nO que aconteceu (conte com suas palavras):\n`;
+  return`<a class="btn block" style="margin-top:8px" href="mailto:${LEGAL_EMAIL}?subject=${encodeURIComponent('ATHOS: preciso de ajuda')}&body=${encodeURIComponent(body)}">Falar com o suporte</a><p class="hint">Dúvida, erro ou sugestão: a resposta vai para o seu e-mail.</p>`}
 function cfgHtml(){let h='<div class="cfg view" style="padding:0;gap:12px">';
   if(SOC&&SOC.user&&typeof accCard==='function')h+=`<p class="cfg-h">Conta</p>${accCard()}`;
   if(SOC&&SOC.user){const me=SOC.me||{};const dm=me.dm_policy||'all';
@@ -56,7 +60,7 @@ function cfgHtml(){let h='<div class="cfg view" style="padding:0;gap:12px">';
   h+=`<p class="cfg-h">Treino</p>${cfgTraining()}`;
   h+=`<p class="cfg-h">Aparência</p>${cfgLook()}`;
   if(typeof AIHOST!=='undefined'&&AIHOST&&typeof aiCard==='function')h+=`<p class="cfg-h">Inteligência artificial</p>${aiCard()}`;
-  h+=`<p class="cfg-h">Ajuda</p><div class="card"><button class="btn block" data-act="cfgTour">Ver o tutorial de novo</button><button class="btn block" data-act="newsAgain" style="margin-top:8px">Ver as novidades da versão</button><button class="btn block" data-act="legalOpen" data-k="termos" style="margin-top:8px">Termos de uso</button><button class="btn block" data-act="legalOpen" data-k="privacidade" style="margin-top:8px">Política de privacidade</button></div>`;
+  h+=`<p class="cfg-h">Ajuda</p><div class="card"><button class="btn block" data-act="cfgTour">Ver o tutorial de novo</button><button class="btn block" data-act="newsAgain" style="margin-top:8px">Ver as novidades da versão</button><button class="btn block" data-act="legalOpen" data-k="termos" style="margin-top:8px">Termos de uso</button><button class="btn block" data-act="legalOpen" data-k="privacidade" style="margin-top:8px">Política de privacidade</button>${cfgSupport()}</div>`;
   h+=`<p class="cfg-h">Sobre</p>${cfgAbout()}<p class="hint" style="text-align:center">Estimativas de calorias e macros são aproximadas e não substituem nutricionista ou médico.</p></div>`;
   return h}
 function cfgDraw(){if(!CFG.el||!CFG.el.isConnected)return;const b=CFG.el.querySelector('.sheet-b');if(!b)return;const y=b.scrollTop;b.innerHTML=cfgHtml();b.scrollTop=y}

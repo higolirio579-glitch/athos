@@ -59,7 +59,7 @@ function sbErr(e){const m=String((e&&(e.message||e.error_description))||e||'');
   if(/rate limit/i.test(m))return'Muitas tentativas. Espere alguns minutos.';if(/Failed to fetch|NetworkError|network/i.test(m))return'Sem conexão com a internet.';
   if(/limite_/i.test(m))return'Calma! Você está fazendo isso rápido demais. Tente de novo daqui a pouco.';if(/dono_nao_sai/i.test(m))return'O criador não pode sair do clube. Apague o clube ou passe-o para outra pessoa.';if(/conta_suspensa/i.test(m))return'Sua conta está suspensa pela moderação.';if(/bloqueado/i.test(m))return'Não é possível falar com essa pessoa.';if(/so_seguindo/i.test(m))return'Essa pessoa só recebe mensagens de quem ela segue.';if(/row-level security/i.test(m))return'Você não tem permissão para fazer isso.';if(/username/i.test(m))return'Nome de usuário inválido ou já em uso (3 a 24 letras minúsculas, números, _ ou .).';
   return'Algo deu errado: '+m.slice(0,120)}
-const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 45% 45%)`};
+const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 45% 32%)`};/* 32%: texto branco com contraste de 4,5:1 em qualquer cor (com 45% era 2,6:1 nos verdes e amarelos) */
 function avatar(p,cls=''){p=p||{};const n=(p.name||'?').trim();const ini=n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   return`<span class="av ${cls}" style="background:${avColor(p.id||n)}">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" loading="lazy">`:esc(ini)}</span>`}
 function ago(ts){const s=(Date.now()-new Date(ts).getTime())/1000;if(s<60)return'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<7*86400)return Math.floor(s/86400)+' d';return new Date(ts).toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}
@@ -164,6 +164,7 @@ function socLoginHtml(){const c=SOC.authMode==='criar';
 function socFeedHtml(){
   let h=`<div class="chips"><button class="chip" data-act="socFeedMode" data-k="seguindo" aria-pressed="${SOC.feedMode==='seguindo'}">Seguindo</button><button class="chip" data-act="socFeedMode" data-k="descobrir" aria-pressed="${SOC.feedMode==='descobrir'}">Descobrir</button><button class="chip" data-act="socReload">Atualizar</button></div>`;
   if(SOC.loading&&!SOC.feed)return h+thinking('Carregando o feed…');
+  if(SOC.err&&(!SOC.feed||!SOC.feed.length))return h+`<div class="empty"><b>Não consegui carregar o feed</b><span>Confira a internet e toque em Atualizar.</span><button class="btn primary" data-act="socReload">Tentar de novo</button></div>`;
   if(!SOC.feed||!SOC.feed.length)return h+`<div class="empty"><b>${SOC.feedMode==='seguindo'?'Seu feed está vazio':'Nenhum post público ainda'}</b><span>${SOC.feedMode==='seguindo'?'Siga pessoas na aba Pessoas ou poste sua primeira atividade.':'Seja o primeiro a postar em público.'}</span><button class="btn primary" data-act="socNewPost">Postar uma atividade</button></div>`;
   return h+socStories()+SOC.feed.map(p=>safeCard(p)).join('')+(SOC.feedMore?`<button class="btn block" data-act="socMore">${SOC.loading?'Carregando…':'Ver mais'}</button>`:'');
 }

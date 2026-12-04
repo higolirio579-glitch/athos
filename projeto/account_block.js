@@ -117,7 +117,7 @@ async function onAccount(u){
   if(!S.profile.name){S.profile.name=(u.user_metadata&&u.user_metadata.name)||(SOC.me&&SOC.me.name)||'';if(S.profile.name)store.mark('profile')}
   pushPending();render();
 }
-{const _mark=store.mark.bind(store);store.mark=function(key,delay){_mark(key,delay);if(SOC.user){SYNC.meta.pend[key]=Date.now();saveMeta();schedulePush()}}}
+{const _mark=store.mark.bind(store);store.mark=function(key,delay){_mark(key,delay);if(SOC.user||ACC.localOpen){SYNC.meta.pend[key]=Date.now();saveMeta();schedulePush()}}}
 window.addEventListener('online',()=>schedulePush(0));
 document.addEventListener('visibilitychange',()=>{if(!SOC.user)return;if(document.visibilityState==='visible'){pullAll(false);schedulePush(0)}else{if(Object.keys(SYNC.meta.pend).length)pushPending()}});
 
@@ -164,7 +164,7 @@ function drawGate(){
 }
 function keepDraw(){const g=$('#authGate');const vals={};if(g)g.querySelectorAll('input').forEach(i=>{if(i.id)vals[i.id]=i.type==='checkbox'?i.checked:i.value});drawGate();for(const id in vals){const i=$('#'+id);if(i){if(i.type==='checkbox')i.checked=vals[id];else i.value=vals[id]}}}
 function hideGate(){if(window.splashOff)window.splashOff();const g=$('#authGate');if(g)g.hidden=true;if(!sheets.length&&$('#session').hidden&&(!$('#run')||$('#run').hidden))document.body.classList.remove('locked')}
-function setView(v){ACC.view=v;ACC.err='';ACC.ok='';drawGate();const f=$('#authGate input');if(f&&!/verify|reset/.test(v))setTimeout(()=>{try{f.focus()}catch(e){}},50);if(/verify|reset/.test(v))setTimeout(()=>{const c=$('#gCode');if(c)c.focus()},50)}
+function setView(v){ACC.view=v;ACC.err='';ACC.ok='';if(v!=='reset')ACC.recovered=false;drawGate();const f=$('#authGate input');if(f&&!/verify|reset/.test(v))setTimeout(()=>{try{f.focus()}catch(e){}},50);if(/verify|reset/.test(v))setTimeout(()=>{const c=$('#gCode');if(c)c.focus()},50)}
 let coolT=null;function startCool(){ACC.cool=60;clearInterval(coolT);coolT=setInterval(()=>{ACC.cool--;const b=$('#authGate [data-g=resend]');if(b){b.disabled=ACC.cool>0;b.textContent=ACC.cool>0?`Reenviar código em ${ACC.cool}s`:'Reenviar código'}if(ACC.cool<=0)clearInterval(coolT)},1000)}
 function pwScore(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/i.test(p)&&/\d/.test(p))s++;if(/[^a-z0-9]/i.test(p))s++;return s}
 function gateInput(e){if(e.target.id==='gPass'&&$('#gMeter')){const s=pwScore(e.target.value);const c=['var(--red)','var(--red)','var(--warn)','var(--green)','var(--green)'][s];$('#gMeter').style.cssText=`width:${s*25}%;background:${c}`;$('#gMeterL').textContent=['Muito curta','Fraca','Razoável','Boa','Forte'][s]}
@@ -175,7 +175,7 @@ function gateClick(e){const b=e.target.closest('[data-g]');if(!b)return;const k=
   else if(k==='retry')boot()
   else if(k==='resend')resend()}
 async function resend(){if(ACC.cool>0)return;ACC.err='';ACC.ok='';
-  try{const r=ACC.view==='reset'?await SOC.sb.auth.resetPasswordForEmail(ACC.email):await SOC.sb.auth.resend({type:'signup',email:ACC.email});if(r.error)throw r.error;ACC.ok='Código reenviado.';startCool()}
+  try{const r=ACC.view==='reset'?await SOC.sb.auth.resetPasswordForEmail(ACC.email):await SOC.sb.auth.resend({type:'signup',email:ACC.email});if(r.error)throw r.error;ACC.ok='Código reenviado.';ACC.recovered=false;startCool()}
   catch(e){ACC.err=accErr(e)}drawGate()}
 async function gateSubmit(){
   if(ACC.busy)return;const v=ACC.view;const val=id=>{const x=$('#'+id);return x?x.value:''};ACC.err='';ACC.ok='';
@@ -198,8 +198,10 @@ async function gateSubmit(){
   if(v==='forgot'){if(!/^\S+@\S+\.\S+$/.test(email))return fail('Digite um e-mail válido.');ACC.busy=true;keepDraw();const r=await SOC.sb.auth.resetPasswordForEmail(email);ACC.busy=false;
     if(r.error)return fail(accErr(r.error));ACC.view='reset';ACC.ok='Se existir uma conta com esse e-mail, o código chega em instantes.';startCool();return drawGate()}
   if(v==='reset'){const t=code,p=pass;if(t.length<6)return fail('Digite o código do e-mail.');if(p.length<8)return fail('A senha precisa ter pelo menos 8 caracteres.');if(p!==pass2)return fail('As senhas não são iguais.');
-    ACC.busy=true;keepDraw();ACC.resetting=true;const r=await SOC.sb.auth.verifyOtp({email:ACC.email,token:t,type:'recovery'});if(r.error){ACC.resetting=false;return fail(accErr(r.error))}
-    const u=await SOC.sb.auth.updateUser({password:p});ACC.busy=false;ACC.resetting=false;if(u.error)return fail(accErr(u.error));toast('Senha alterada!');hideGate();const usr=u.data&&u.data.user;if(usr&&SYNC.meta.uid!==usr.id){ACC.ready=true;onAccount(usr)}return}
+    ACC.busy=true;keepDraw();ACC.resetting=true;
+    // o código só vale uma vez: se o servidor recusar a senha (fraca, igual à antiga), a nova tentativa não pode conferir o código de novo
+    if(!ACC.recovered){const r=await SOC.sb.auth.verifyOtp({email:ACC.email,token:t,type:'recovery'});if(r.error){ACC.resetting=false;return fail(accErr(r.error))}ACC.recovered=true}
+    const u=await SOC.sb.auth.updateUser({password:p});ACC.busy=false;ACC.resetting=false;if(u.error)return fail(accErr(u.error));ACC.recovered=false;toast('Senha alterada!');hideGate();const usr=u.data&&u.data.user;if(usr&&SYNC.meta.uid!==usr.id){ACC.ready=true;onAccount(usr)}return}
 }
 async function accountLogout(){
   if(Object.keys(SYNC.meta.pend).length){toast('Enviando seus dados…');await pushPending()}
@@ -218,8 +220,13 @@ function accCard(){if(!SOC.user)return'';const n=Object.keys(SYNC.meta.pend).len
 function boot(){
   if(!SOC.sb){if(window.supabase&&window.supabase.createClient)sbInit();if(!SOC.sb){ACC.view='offline';drawGate();return}}
   ACC.view='loading';drawGate();
+  // sem rede e com o token vencido, o login fica tentando renovar por muito tempo: depois de 7 s abre com os dados salvos no aparelho
+  setTimeout(()=>{if(ACC.view!=='loading'||ACC.ready)return;let s=false;try{s=Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k))}catch(e){}
+    if(!s){ACC.view='offline';drawGate();return}
+    ACC.localOpen=true;hideGate();const sy=$('#sync');if(sy){sy.classList.remove('on');sy.classList.add('wait');sy.querySelector('span').textContent='Sem conexão'}toast('Sem conexão: abri seus dados salvos neste aparelho')},7000);
   SOC.sb.auth.onAuthStateChange((ev,sess)=>{const u=sess?sess.user:null;
     if(ev==='PASSWORD_RECOVERY')return;
+    if(u)ACC.localOpen=false;
     if(u&&!ACC.resetting){hideGate();if(SYNC.meta.uid!==u.id||!ACC.ready){ACC.ready=true;setTimeout(()=>onAccount(u),0)}}
     else if(!u){const first=!ACC.ready;ACC.ready=true;const g=$('#authGate');if(ev==='SIGNED_OUT'||ACC.view==='loading'){ACC.view='login';ACC.err='';ACC.ok='';drawGate()}else if(!g||g.hidden)drawGate();if(first||ev==='SIGNED_OUT')onAccount(null)}});
 }

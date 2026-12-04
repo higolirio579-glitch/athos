@@ -29,7 +29,7 @@
   --bg:#EEEFF1; --surface:#FFFFFF; --surface2:#E7E8EB; --line:#DDDFE3; --cardline:transparent;
   --fg:#111214; --muted:#636975;
   --accent:#DDA623; --accent-ink:#000000; --accent-soft:#F7EDD2; --accent-tx:#8A6100;
-  --water:#2F7FE0; --ink:#000000; --ink2:#1E1F23;
+  --water:#2F7FE0; --ink:#000000; --ink2:#1E1F23; --water-tx:#1F63B8; --green-tx:#136B3C;
   --red:#C9372C; --yellow:#C08A00; --green:#1B8A50; --warn:#B0560B;
   --done:#E3F3EA; --scrim:rgb(0 0 0 / .5);
   --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
@@ -40,7 +40,7 @@
   --bg:#000000; --surface:#121315; --surface2:#1D1F23; --line:#26282D; --cardline:#1F2125;
   --fg:#F2F2F0; --muted:#9298A3;
   --accent:#E9B640; --accent-ink:#000000; --accent-soft:#2B2310; --accent-tx:#F0C45E;
-  --water:#5AA2FF; --ink:#141416; --ink2:#232428;
+  --water:#5AA2FF; --ink:#141416; --ink2:#232428; --water-tx:#5AA2FF; --green-tx:#40C983;
   --red:#FF6656; --yellow:#F0BC2E; --green:#40C983; --warn:#F09A4A;
   --done:#12261B; --scrim:rgb(0 0 0 / .66);
   color-scheme:dark}}
@@ -48,7 +48,7 @@
   --bg:#000000; --surface:#121315; --surface2:#1D1F23; --line:#26282D; --cardline:#1F2125;
   --fg:#F2F2F0; --muted:#9298A3;
   --accent:#E9B640; --accent-ink:#000000; --accent-soft:#2B2310; --accent-tx:#F0C45E;
-  --water:#5AA2FF; --ink:#141416; --ink2:#232428;
+  --water:#5AA2FF; --ink:#141416; --ink2:#232428; --water-tx:#5AA2FF; --green-tx:#40C983;
   --red:#FF6656; --yellow:#F0BC2E; --green:#40C983; --warn:#F09A4A;
   --done:#12261B; --scrim:rgb(0 0 0 / .66);
   color-scheme:dark}
@@ -128,7 +128,7 @@ button.li{background:none;border-left:0;border-right:0;border-bottom:0;text-alig
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--surface2);font-size:13px;font-weight:600;border:1px solid transparent}
 button.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.chip.ok{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.chip.ok{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green-tx)}
 .chip.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
 .chip.pr{background:color-mix(in srgb,var(--yellow) 18%,transparent);color:var(--yellow)}
 .seg{display:flex;background:var(--surface2);border-radius:11px;padding:3px;gap:3px}
@@ -326,7 +326,7 @@ input,select,textarea{border-radius:12px;background:var(--surface)}
 .streakb .num{font-size:24px;line-height:1}
 .streakb small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.1}
 .streakb.off svg{fill:var(--line)}
-.cups~.btns .btn.soft{background:color-mix(in srgb,var(--water) 14%,transparent);color:var(--water)}
+.cups~.btns .btn.soft{background:color-mix(in srgb,var(--water) 14%,transparent);color:var(--water-tx)}
 
 /* Barra de abas flutuante */
 .tabbar{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:440px;margin:0 auto;
@@ -408,7 +408,7 @@ button.card{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer
 .bignum{font:800 30px/1 var(--display);font-variant-numeric:tabular-nums}.bignum small{font-size:15px;color:var(--muted);font-weight:700}
 .trend{font:700 12.5px var(--body);color:var(--green)}.trend.up2{color:var(--warn)}
 .spark{width:100%;height:34px;display:block}
-.pill2{display:flex;gap:6px}.pill2 button{flex:1;border:0;border-radius:10px;background:color-mix(in srgb,var(--water) 16%,transparent);color:var(--water);font:700 13px var(--body);padding:8px 0}
+.pill2{display:flex;gap:6px}.pill2 button{flex:1;border:0;border-radius:10px;background:color-mix(in srgb,var(--water) 16%,transparent);color:var(--water-tx);font:700 13px var(--body);padding:8px 0}
 .pill2 button.mn{flex:0 0 34px;background:var(--surface2);color:var(--muted)}
 .daysw{display:flex;align-items:center;gap:2px;background:var(--surface2);border-radius:13px;padding:3px;flex:none}
 .daysw button{border:0;background:none;color:var(--fg);width:34px;height:34px;border-radius:10px;font:700 18px var(--body)}.daysw button:disabled{opacity:.3}
@@ -431,10 +431,17 @@ button.card{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer
 .items button.copy{color:var(--accent-tx);font-weight:700;justify-content:flex-start}
 .items small{padding-top:2px}
 .card.wrow{flex-direction:row;align-items:center;gap:10px;padding:12px 14px}
-.wbtn{background:color-mix(in srgb,var(--water) 16%,transparent)!important;color:var(--water)!important}
+.wbtn{background:color-mix(in srgb,var(--water) 16%,transparent)!important;color:var(--water-tx)!important}
 .segs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}.segs::-webkit-scrollbar{display:none}
 .segs button{flex:none;border:0;border-radius:99px;padding:8px 14px;background:var(--surface2);color:var(--muted);font:700 13.5px var(--body)}
 .segs button.on{background:var(--fg);color:var(--bg)}
+/* alvos de toque de 44 px nos controles do dia a dia (auditoria 8) */
+.sheet:focus{outline:none}
+.btn,.btn.sm,.seg button,.segs button,button.chip,.pill2 button,.qa button,.wk button,.cx-chip{min-height:44px}.btn.sm{min-width:44px}
+.fld input,.fld select,input[type=search]{min-height:44px}
+.pill2 button.mn{flex-basis:44px}
+.icon-btn,.top .gear,.top .bell,.daysw button{width:44px;height:44px}.thumb .icon-btn{width:30px;height:30px}
+.mrow .plus{width:44px;height:44px}
 .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .cmp div{display:flex;flex-direction:column;gap:2px;min-width:0}.cmp b{font:800 25px/1 var(--display);white-space:nowrap}.cmp small{color:var(--muted);font-size:12.5px}
 .up{color:var(--green);font:700 12.5px var(--body)}.down{color:var(--red);font:700 12.5px var(--body)}
@@ -537,7 +544,11 @@ const fmtDur=ms=>{const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3
 const fmtN=n=>Math.round(n).toLocaleString('pt-BR');
 const fmtD=n=>(Math.round(n*10)/10).toLocaleString('pt-BR');
 const pct=(a,b)=>b>0?Math.min(100,a/b*100):0;
-function toast(msg){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function toast(msg){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('aria-hidden','true');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
+  /* leitor de tela: a região de aviso existe antes do texto, senão o TalkBack não lê */
+  let lv=document.getElementById('toastLive');if(!lv){lv=document.createElement('div');lv.id='toastLive';lv.setAttribute('aria-live','polite');lv.setAttribute('role','status');lv.style.cssText='position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';document.body.appendChild(lv)}
+  lv.textContent='';setTimeout(()=>{lv.textContent=msg},60)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheets.length&&!document.getElementById('tour'))closeSheet()});
 
 /* ---------- catálogos ---------- */
 const MEALS=[['cafe','Café da manhã'],['almoco','Almoço'],['lanche','Lanche'],['jantar','Jantar'],['ceia','Ceia']];
@@ -1160,10 +1171,13 @@ function openSheet(title,html,mount){
   const el=document.createElement('div');el.className='wrapS';
   el.innerHTML=`<div class="scrim" data-close></div><section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header class="sheet-h"><h2>${esc(title)}</h2><button class="icon-btn" data-close aria-label="Fechar">✕</button></header><div class="sheet-b">${html}</div></section>`;
   el.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet(el)});
-  $('#sheets').appendChild(el);sheets.push(el);document.body.classList.add('locked');
-  if(mount)mount(el.querySelector('.sheet-b'),el);return el;
+  el._opener=document.activeElement;$('#sheets').appendChild(el);sheets.push(el);document.body.classList.add('locked');
+  if(mount)mount(el.querySelector('.sheet-b'),el);
+  /* teclado e leitor de tela: o foco vai para a folha e volta para o botão que abriu */
+  const sec=el.querySelector('.sheet');sec.tabIndex=-1;if(!el.contains(document.activeElement))try{sec.focus({preventScroll:true})}catch(e){}
+  return el;
 }
-function closeSheet(el){const i=el?sheets.indexOf(el):sheets.length-1;if(i<0)return;const[s]=sheets.splice(i,1);s.remove();if(!sheets.length&&$('#session').hidden)document.body.classList.remove('locked')}
+function closeSheet(el){const i=el?sheets.indexOf(el):sheets.length-1;if(i<0)return;const[s]=sheets.splice(i,1);s.remove();const op=s._opener;if(op&&op.isConnected&&op!==document.body&&!sheets.length)try{op.focus({preventScroll:true})}catch(e){}if(!sheets.length&&$('#session').hidden)document.body.classList.remove('locked')}
 function confirmSheet(text,yes,onYes){openSheet('Confirmar',`<p>${esc(text)}</p><div class="btns"><button class="btn" data-close>Cancelar</button><button class="btn primary" data-s="yes" style="background:var(--red);border-color:var(--red);color:#fff">${esc(yes)}</button></div>`,(b,el)=>{b.querySelector('[data-s=yes]').onclick=()=>{closeSheet(el);onYes()}})}
 function thinking(t){return`<div class="thinking"><i></i><span>${esc(t)}</span></div>`}
 
@@ -2223,7 +2237,7 @@ function sbErr(e){const m=String((e&&(e.message||e.error_description))||e||'');
   if(/rate limit/i.test(m))return'Muitas tentativas. Espere alguns minutos.';if(/Failed to fetch|NetworkError|network/i.test(m))return'Sem conexão com a internet.';
   if(/limite_/i.test(m))return'Calma! Você está fazendo isso rápido demais. Tente de novo daqui a pouco.';if(/dono_nao_sai/i.test(m))return'O criador não pode sair do clube. Apague o clube ou passe-o para outra pessoa.';if(/conta_suspensa/i.test(m))return'Sua conta está suspensa pela moderação.';if(/bloqueado/i.test(m))return'Não é possível falar com essa pessoa.';if(/so_seguindo/i.test(m))return'Essa pessoa só recebe mensagens de quem ela segue.';if(/row-level security/i.test(m))return'Você não tem permissão para fazer isso.';if(/username/i.test(m))return'Nome de usuário inválido ou já em uso (3 a 24 letras minúsculas, números, _ ou .).';
   return'Algo deu errado: '+m.slice(0,120)}
-const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 45% 45%)`};
+const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 45% 32%)`};/* 32%: texto branco com contraste de 4,5:1 em qualquer cor (com 45% era 2,6:1 nos verdes e amarelos) */
 function avatar(p,cls=''){p=p||{};const n=(p.name||'?').trim();const ini=n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   return`<span class="av ${cls}" style="background:${avColor(p.id||n)}">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" loading="lazy">`:esc(ini)}</span>`}
 function ago(ts){const s=(Date.now()-new Date(ts).getTime())/1000;if(s<60)return'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<7*86400)return Math.floor(s/86400)+' d';return new Date(ts).toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}
@@ -2328,6 +2342,7 @@ function socLoginHtml(){const c=SOC.authMode==='criar';
 function socFeedHtml(){
   let h=`<div class="chips"><button class="chip" data-act="socFeedMode" data-k="seguindo" aria-pressed="${SOC.feedMode==='seguindo'}">Seguindo</button><button class="chip" data-act="socFeedMode" data-k="descobrir" aria-pressed="${SOC.feedMode==='descobrir'}">Descobrir</button><button class="chip" data-act="socReload">Atualizar</button></div>`;
   if(SOC.loading&&!SOC.feed)return h+thinking('Carregando o feed…');
+  if(SOC.err&&(!SOC.feed||!SOC.feed.length))return h+`<div class="empty"><b>Não consegui carregar o feed</b><span>Confira a internet e toque em Atualizar.</span><button class="btn primary" data-act="socReload">Tentar de novo</button></div>`;
   if(!SOC.feed||!SOC.feed.length)return h+`<div class="empty"><b>${SOC.feedMode==='seguindo'?'Seu feed está vazio':'Nenhum post público ainda'}</b><span>${SOC.feedMode==='seguindo'?'Siga pessoas na aba Pessoas ou poste sua primeira atividade.':'Seja o primeiro a postar em público.'}</span><button class="btn primary" data-act="socNewPost">Postar uma atividade</button></div>`;
   return h+socStories()+SOC.feed.map(p=>safeCard(p)).join('')+(SOC.feedMore?`<button class="btn block" data-act="socMore">${SOC.loading?'Carregando…':'Ver mais'}</button>`:'');
 }
@@ -2768,7 +2783,7 @@ async function onAccount(u){
   if(!S.profile.name){S.profile.name=(u.user_metadata&&u.user_metadata.name)||(SOC.me&&SOC.me.name)||'';if(S.profile.name)store.mark('profile')}
   pushPending();render();
 }
-{const _mark=store.mark.bind(store);store.mark=function(key,delay){_mark(key,delay);if(SOC.user){SYNC.meta.pend[key]=Date.now();saveMeta();schedulePush()}}}
+{const _mark=store.mark.bind(store);store.mark=function(key,delay){_mark(key,delay);if(SOC.user||ACC.localOpen){SYNC.meta.pend[key]=Date.now();saveMeta();schedulePush()}}}
 window.addEventListener('online',()=>schedulePush(0));
 document.addEventListener('visibilitychange',()=>{if(!SOC.user)return;if(document.visibilityState==='visible'){pullAll(false);schedulePush(0)}else{if(Object.keys(SYNC.meta.pend).length)pushPending()}});
 
@@ -2815,7 +2830,7 @@ function drawGate(){
 }
 function keepDraw(){const g=$('#authGate');const vals={};if(g)g.querySelectorAll('input').forEach(i=>{if(i.id)vals[i.id]=i.type==='checkbox'?i.checked:i.value});drawGate();for(const id in vals){const i=$('#'+id);if(i){if(i.type==='checkbox')i.checked=vals[id];else i.value=vals[id]}}}
 function hideGate(){if(window.splashOff)window.splashOff();const g=$('#authGate');if(g)g.hidden=true;if(!sheets.length&&$('#session').hidden&&(!$('#run')||$('#run').hidden))document.body.classList.remove('locked')}
-function setView(v){ACC.view=v;ACC.err='';ACC.ok='';drawGate();const f=$('#authGate input');if(f&&!/verify|reset/.test(v))setTimeout(()=>{try{f.focus()}catch(e){}},50);if(/verify|reset/.test(v))setTimeout(()=>{const c=$('#gCode');if(c)c.focus()},50)}
+function setView(v){ACC.view=v;ACC.err='';ACC.ok='';if(v!=='reset')ACC.recovered=false;drawGate();const f=$('#authGate input');if(f&&!/verify|reset/.test(v))setTimeout(()=>{try{f.focus()}catch(e){}},50);if(/verify|reset/.test(v))setTimeout(()=>{const c=$('#gCode');if(c)c.focus()},50)}
 let coolT=null;function startCool(){ACC.cool=60;clearInterval(coolT);coolT=setInterval(()=>{ACC.cool--;const b=$('#authGate [data-g=resend]');if(b){b.disabled=ACC.cool>0;b.textContent=ACC.cool>0?`Reenviar código em ${ACC.cool}s`:'Reenviar código'}if(ACC.cool<=0)clearInterval(coolT)},1000)}
 function pwScore(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/i.test(p)&&/\d/.test(p))s++;if(/[^a-z0-9]/i.test(p))s++;return s}
 function gateInput(e){if(e.target.id==='gPass'&&$('#gMeter')){const s=pwScore(e.target.value);const c=['var(--red)','var(--red)','var(--warn)','var(--green)','var(--green)'][s];$('#gMeter').style.cssText=`width:${s*25}%;background:${c}`;$('#gMeterL').textContent=['Muito curta','Fraca','Razoável','Boa','Forte'][s]}
@@ -2826,7 +2841,7 @@ function gateClick(e){const b=e.target.closest('[data-g]');if(!b)return;const k=
   else if(k==='retry')boot()
   else if(k==='resend')resend()}
 async function resend(){if(ACC.cool>0)return;ACC.err='';ACC.ok='';
-  try{const r=ACC.view==='reset'?await SOC.sb.auth.resetPasswordForEmail(ACC.email):await SOC.sb.auth.resend({type:'signup',email:ACC.email});if(r.error)throw r.error;ACC.ok='Código reenviado.';startCool()}
+  try{const r=ACC.view==='reset'?await SOC.sb.auth.resetPasswordForEmail(ACC.email):await SOC.sb.auth.resend({type:'signup',email:ACC.email});if(r.error)throw r.error;ACC.ok='Código reenviado.';ACC.recovered=false;startCool()}
   catch(e){ACC.err=accErr(e)}drawGate()}
 async function gateSubmit(){
   if(ACC.busy)return;const v=ACC.view;const val=id=>{const x=$('#'+id);return x?x.value:''};ACC.err='';ACC.ok='';
@@ -2849,8 +2864,10 @@ async function gateSubmit(){
   if(v==='forgot'){if(!/^\S+@\S+\.\S+$/.test(email))return fail('Digite um e-mail válido.');ACC.busy=true;keepDraw();const r=await SOC.sb.auth.resetPasswordForEmail(email);ACC.busy=false;
     if(r.error)return fail(accErr(r.error));ACC.view='reset';ACC.ok='Se existir uma conta com esse e-mail, o código chega em instantes.';startCool();return drawGate()}
   if(v==='reset'){const t=code,p=pass;if(t.length<6)return fail('Digite o código do e-mail.');if(p.length<8)return fail('A senha precisa ter pelo menos 8 caracteres.');if(p!==pass2)return fail('As senhas não são iguais.');
-    ACC.busy=true;keepDraw();ACC.resetting=true;const r=await SOC.sb.auth.verifyOtp({email:ACC.email,token:t,type:'recovery'});if(r.error){ACC.resetting=false;return fail(accErr(r.error))}
-    const u=await SOC.sb.auth.updateUser({password:p});ACC.busy=false;ACC.resetting=false;if(u.error)return fail(accErr(u.error));toast('Senha alterada!');hideGate();const usr=u.data&&u.data.user;if(usr&&SYNC.meta.uid!==usr.id){ACC.ready=true;onAccount(usr)}return}
+    ACC.busy=true;keepDraw();ACC.resetting=true;
+    // o código só vale uma vez: se o servidor recusar a senha (fraca, igual à antiga), a nova tentativa não pode conferir o código de novo
+    if(!ACC.recovered){const r=await SOC.sb.auth.verifyOtp({email:ACC.email,token:t,type:'recovery'});if(r.error){ACC.resetting=false;return fail(accErr(r.error))}ACC.recovered=true}
+    const u=await SOC.sb.auth.updateUser({password:p});ACC.busy=false;ACC.resetting=false;if(u.error)return fail(accErr(u.error));ACC.recovered=false;toast('Senha alterada!');hideGate();const usr=u.data&&u.data.user;if(usr&&SYNC.meta.uid!==usr.id){ACC.ready=true;onAccount(usr)}return}
 }
 async function accountLogout(){
   if(Object.keys(SYNC.meta.pend).length){toast('Enviando seus dados…');await pushPending()}
@@ -2869,8 +2886,13 @@ function accCard(){if(!SOC.user)return'';const n=Object.keys(SYNC.meta.pend).len
 function boot(){
   if(!SOC.sb){if(window.supabase&&window.supabase.createClient)sbInit();if(!SOC.sb){ACC.view='offline';drawGate();return}}
   ACC.view='loading';drawGate();
+  // sem rede e com o token vencido, o login fica tentando renovar por muito tempo: depois de 7 s abre com os dados salvos no aparelho
+  setTimeout(()=>{if(ACC.view!=='loading'||ACC.ready)return;let s=false;try{s=Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k))}catch(e){}
+    if(!s){ACC.view='offline';drawGate();return}
+    ACC.localOpen=true;hideGate();const sy=$('#sync');if(sy){sy.classList.remove('on');sy.classList.add('wait');sy.querySelector('span').textContent='Sem conexão'}toast('Sem conexão: abri seus dados salvos neste aparelho')},7000);
   SOC.sb.auth.onAuthStateChange((ev,sess)=>{const u=sess?sess.user:null;
     if(ev==='PASSWORD_RECOVERY')return;
+    if(u)ACC.localOpen=false;
     if(u&&!ACC.resetting){hideGate();if(SYNC.meta.uid!==u.id||!ACC.ready){ACC.ready=true;setTimeout(()=>onAccount(u),0)}}
     else if(!u){const first=!ACC.ready;ACC.ready=true;const g=$('#authGate');if(ev==='SIGNED_OUT'||ACC.view==='loading'){ACC.view='login';ACC.err='';ACC.ok='';drawGate()}else if(!g||g.hidden)drawGate();if(first||ev==='SIGNED_OUT')onAccount(null)}});
 }
@@ -3071,9 +3093,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #tour ul b{color:#fff}
 #tour .tb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 #tour .dots{display:flex;gap:5px}
+#tour .prog{flex:1;min-width:0;height:5px;border-radius:9px;background:#3A3C42;overflow:hidden}#tour .prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
 #tour .dots i{width:7px;height:7px;border-radius:9px;background:#3A3C42;transition:width .25s,background .25s}
 #tour .dots i.on{width:20px;background:var(--accent)}
-#tour .skip{border:0;background:none;color:#A3A8B2;font:600 14px var(--body);padding:10px 4px}
+#tour .skip{border:0;background:none;color:#A3A8B2;font:600 14px var(--body);padding:10px 4px;min-height:44px;min-width:44px}
+#tour .th{display:flex;align-items:center;justify-content:space-between;min-height:20px}#tour .th .skip{margin:-12px -4px -12px 0}
 #tour .next{min-width:132px}
 body.touring .tabbar{z-index:61;transform:none!important;opacity:1!important;pointer-events:none}
 body.touring .tbfab{opacity:0!important}
@@ -3097,7 +3121,7 @@ const TI={
   star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   photo:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg>'};
 function tourSteps(){const and=!!NATIVE;return[
-  {tab:'hoje',ic:'logo',t:'Bem-vindo ao ATHOS',h:`<p>Treino, dieta, corrida e seus amigos num app só. Em 2 minutos eu te mostro tudo, inclusive as novidades.</p>`},
+  {tab:'hoje',ic:'logo',t:'Bem-vindo ao ATHOS',h:`<p>Treino, dieta, corrida e seus amigos num app só. Eu te mostro tudo, inclusive as novidades. Se quiser, é só tocar em <b>Pular</b>.</p>`},
   {tab:'perfil',ic:'target',t:'Comece pelas metas',h:`<p>No <b>Perfil</b>, toque em <b>Editar</b> nas Metas diárias e coloque idade, altura, peso e objetivo.</p><p>O ATHOS calcula suas calorias, proteína, carbo, gordura e água.</p>`},
   {tab:'hoje',ic:'hoje',t:'A tela Hoje',h:`<ul><li>As <b>bolinhas da semana</b> acendem nos dias com treino ou refeição. É a sua sequência 🔥.</li><li>O <b>anel dourado</b> mostra as calorias que restam. Embaixo: <b>+ Refeição</b>, <b>+ Água</b> e <b>+ Peso</b>.</li><li><b>Treino de hoje</b> já sugere a próxima ficha.</li></ul>`},
   {tab:'treino',ic:'treino',t:'Seus treinos',h:`<ul><li><b>Começar agora</b>: Musculação, Check-in${and?', Correr, Caminhar e Pedalar':''} com um toque.</li><li><b>+ Criar</b> monta sua ficha do zero, com IA, por foto ou por modelo pronto.</li><li>Cada ficha tem <b>Iniciar</b>. Pode até colar uma <b>playlist</b> nela.</li></ul>`},
@@ -3107,14 +3131,14 @@ function tourSteps(){const and=!!NATIVE;return[
   {tab:'evolucao',ic:'evolucao',t:'Sua evolução',h:`<ul><li><b>Resumo</b> compara sua semana com a anterior.</li><li><b>Corpo</b>: medidas (cintura, braço…) e <b>fotos de antes e depois</b>, guardadas numa pasta privada da sua conta (até 20).</li><li><b>Peso</b>, <b>Força</b>, <b>Corrida</b> e <b>Calorias</b> com gráficos.</li></ul>`},
   {tab:'perfil',ic:'target',t:'Nível e medalhas',h:`<ul><li>Cada treino, corrida e dia ativo dá <b>XP</b>. Suba de <b>Bronze</b> até <b>Lenda</b>.</li><li>Complete os <b>desafios do mês</b> e ganhe <b>medalhas</b>, que aparecem no seu Perfil.</li></ul>`},
   {tab:'social',ic:'social',t:'Treine com amigos',h:`<ul><li>Ache amigos pelo <b>nome</b> ou pelo <b>ID</b>. O seu fica em Social → Eu.</li><li>No topo do feed, as <b>bolinhas</b> mostram quem treinou hoje. O ponto verde é quem está <b>online</b>.</li><li><b>Dois toques</b> na foto ou no mapa para curtir.</li><li><b>Compartilhar</b> gera um card bonito para os stories do Instagram e do WhatsApp.</li><li>Na aba <b>Desafios</b>: ranking e medalhas do mês.</li><li>O feed mostra 20 posts por vez: toque em <b>Ver mais</b>. Em <b>Eu → Pessoas bloqueadas</b> você desbloqueia quem quiser.</li></ul>`},
-  {tab:'social',ic:'chat',t:'Chat e clubes',h:`<ul><li>No <b>Chat</b>: mande <b>fotos</b>, <b>áudios</b> (segure o 🎤), <b>emojis</b> e seu <b>treino</b> pelo +. Segure uma mensagem para <b>reagir</b>, <b>responder</b> ou apagar.</li><li><b>Clubes</b> têm chat, mural, ranking e <b>meta da semana</b>. Para entrar, peça e o criador aceita.</li><li>Em ⚙ → Privacidade: <b>perfil privado</b> e quem pode te mandar mensagem.</li></ul>`},
+  {tab:'social',ic:'chat',t:'Chat e clubes',h:`<ul><li>No <b>Chat</b>: mande <b>fotos</b>, <b>áudios</b> (segure o 🎤), <b>emojis</b> e seu <b>treino</b> pelo +. Segure uma mensagem para <b>reagir</b>, <b>responder</b> ou apagar.</li><li><b>Clubes</b> têm chat, mural, ranking e <b>meta da semana</b>. Para entrar, peça e o criador aceita.</li><li>Quem cria o clube pode <b>passar o clube</b> a outro membro (aba Membros).</li><li>Em ⚙ → Privacidade: <b>perfil privado</b> e quem pode te mandar mensagem.</li></ul>`},
   {tab:'hoje',ic:'star',t:'Coach ATHOS',h:`<ul><li>Seu <b>treinador com IA</b> é a <b>bolinha dourada</b> com o capacete que flutua na tela. Toque nela para perguntar; <b>segure e arraste</b> para mudar de lugar.</li><li>Ele conhece seus <b>treinos, cargas, dieta e metas</b>: pergunte “o que eu treino hoje?”, “por que minha carga travou?” ou “quanto falta de proteína?”.</li><li>Pediu um treino? Toque em <b>💾 Salvar como ficha</b> e ele vai para a aba Treino.</li><li>Escolha o <b>jeito dele falar</b>: Motivador, Técnico, Parceiro, Linha dura ou Zoeiro (dá para trocar em ⚙ Configurações).</li><li>Ele dá orientação geral: não indica dose de suplemento nem substitui médico ou nutricionista.</li></ul>`},
-  {tab:'hoje',ic:'bell',t:'Fique por dentro',h:`<ul><li>O <b>sininho</b> mostra curtidas, comentários, seguidores, mensagens e recordes dos amigos.</li><li>A <b>engrenagem ⚙</b> abre as Configurações: notificações, tema, música, privacidade e mais.</li><li>O <b>☰</b> recolhe a barra de baixo.</li></ul>`},
-  {tab:'hoje',ic:'go',t:'Tudo pronto!',h:`<p>Seus dados ficam salvos na sua conta, em qualquer aparelho. Para rever este tutorial: <b>⚙ Configurações → Ajuda</b>.</p><p>Bora configurar suas metas e começar?</p>`,last:true}]}
+  {tab:'hoje',ic:'bell',t:'Fique por dentro',h:`<ul><li>O <b>sininho</b> mostra curtidas, comentários, seguidores, mensagens e recordes dos amigos.</li><li>A <b>engrenagem ⚙</b> abre as Configurações: notificações, tema, música, privacidade e mais. Em <b>Ajuda</b> tem o <b>Falar com o suporte</b>.</li><li>O <b>☰</b> recolhe a barra de baixo.</li></ul>`},
+  {tab:'hoje',ic:'go',t:'Tudo pronto!',h:`<p>Seus dados ficam salvos na sua conta, em qualquer aparelho. Sem internet, o app abre com o que está no aparelho e envia tudo quando a conexão voltar. Para rever este tutorial: <b>⚙ Configurações → Ajuda</b>.</p><p>Bora configurar suas metas e começar?</p>`,last:true}]}
 /* ---------- novidades de cada versão (para quem já usa o app) ----------
    Ao lançar mudança visível: troque NEWS_V e os passos de newsSteps(), e atualize tourSteps(). */
-const NEWS_V='2.5.18';
-const NEWS_ORDER=['2.2','2.2.1','2.3','2.4','2.4.1','2.5','2.5.1','2.5.2','2.5.3','2.5.7','2.5.8','2.5.11','2.5.12','2.5.13','2.5.14','2.5.15','2.5.16','2.5.17','2.5.18'];
+const NEWS_V='2.5.19';
+const NEWS_ORDER=['2.2','2.2.1','2.3','2.4','2.4.1','2.5','2.5.1','2.5.2','2.5.3','2.5.7','2.5.8','2.5.11','2.5.12','2.5.13','2.5.14','2.5.15','2.5.16','2.5.17','2.5.18','2.5.19'];
 /* passos de cada versão; quem pulou versões vê tudo o que perdeu */
 function newsByVer(v){
   if(v==='2.2')return news22().slice(1);
@@ -3125,6 +3149,7 @@ function newsByVer(v){
   if(v==='2.5')return[{tab:'hoje',ic:'star',t:'Coach ATHOS',h:`<ul><li>Seu <b>treinador com IA</b> é a <b>bolinha dourada</b> com o capacete que flutua na tela. Toque nela para perguntar; <b>segure e arraste</b> para mudar de lugar.</li><li>Ele conhece seus <b>treinos, cargas, dieta e metas</b>: pergunte “o que eu treino hoje?”, “por que minha carga travou?” ou “quanto falta de proteína?”.</li><li>Pediu um treino? Toque em <b>💾 Salvar como ficha</b> e ele vai para a aba Treino.</li><li>Escolha o <b>jeito dele falar</b>: Motivador, Técnico, Parceiro, Linha dura ou Zoeiro (dá para trocar em ⚙ Configurações).</li></ul>`}];
   if(v==='2.5.1')return[{tab:'hoje',ic:'star',t:'Coach sempre à mão',h:`<ul><li>O <b>Coach ATHOS</b> agora é uma <b>bolinha flutuante</b> com o capacete do ATHOS, em todas as telas.</li><li><b>Toque</b> para abrir as perguntas.</li><li><b>Segure e arraste</b> para colocar onde preferir: ela gruda na borda e lembra o lugar.</li></ul>`}];
   if(v==='2.5.2')return[{tab:'hoje',ic:'go',t:'IA muito mais rápida',h:`<ul><li>O <b>Coach</b>, <b>montar treino</b>, <b>foto do prato</b> e <b>foto da ficha</b> agora respondem em poucos segundos.</li><li>As fotos ficaram mais leves para enviar, sem perder a leitura.</li></ul>`}];
+  if(v==='2.5.19')return[{tab:'hoje',ic:'go',t:'Mais fácil de usar',h:`<ul><li>👆 <b>Botões maiores</b>, mais fáceis de tocar, e textos mais legíveis no tema claro.</li><li>⏭️ No tutorial, o <b>Pular</b> aparece em todos os passos.</li><li>📴 Abriu o app <b>sem internet</b>? Ele abre com seus dados salvos e envia tudo quando a conexão voltar.</li><li>🔑 Se a <b>senha nova</b> for recusada ao recuperar a conta, dá para tentar outra com o mesmo código.</li><li>💬 Em <b>⚙ → Ajuda</b> tem o <b>Falar com o suporte</b>.</li><li>👑 O criador do clube pode <b>passar o clube</b> a outro membro, em Membros.</li></ul>`}];
   if(v==='2.5.18')return[{tab:'social',ic:'social',t:'Social mais certinho',h:`<ul><li>📜 O <b>feed</b> carrega 20 posts por vez, com o botão <b>Ver mais</b>, e um post com defeito não derruba mais a tela.</li><li>♥ <b>Curtir</b> com toque rápido não dá mais erro nem curte em dobro.</li><li>🏁 O <b>ranking do clube</b> agora é igual para todos os membros e só conta atividades registradas. No ranking dos amigos, a mesma corrida postada duas vezes conta uma só, e uma corrida antiga não entra na semana.</li><li>🚫 Em <b>Eu → Pessoas bloqueadas</b> dá para <b>desbloquear</b>. Quem você bloqueia deixa de te seguir e de te mandar mensagem.</li><li>⏳ Para evitar spam, há um <b>limite</b> de posts, comentários, mensagens e pedidos por período. Se passar, o app avisa para tentar daqui a pouco.</li><li>👑 O <b>criador</b> do clube não sai do próprio clube (pode apagá-lo).</li></ul>`}];
   if(v==='2.5.17')return[{tab:'treino',ic:'treino',t:'Corrida mais certinha',h:`<ul><li>📏 A <b>distância</b> ficou mais fiel: a tremida do GPS e o tempo parado no semáforo não viram mais metros a mais.</li><li>⏱️ O <b>tempo</b> segue o relógio de verdade, mesmo com a tela bloqueada, e as <b>parciais por km</b> ficaram mais precisas.</li><li>🚇 Passou por um <b>túnel</b> sem sinal? O tempo em que você continuou correndo entra na conta.</li><li>⛰️ A <b>subida</b> não soma mais a oscilação do GPS quando você está parado ou no plano.</li><li>💾 Se uma atividade foi <b>interrompida</b>, o app pergunta o que fazer com ela antes de começar outra. E, se a tela do app fechar sozinha no meio, a gravação continua.</li></ul>`}];
   if(v==='2.5.16')return[{tab:'dieta',ic:'dieta',t:'Dieta mais certinha',h:`<ul><li>🔎 A <b>busca</b> acha o alimento com as palavras em qualquer ordem: “frango peito” encontra “Peito de frango”.</li><li>🥗 Ao adicionar o <b>plano</b> num dia que já tem comida, o app <b>pergunta</b> antes de somar de novo.</li><li>🎯 A meta automática nunca fica abaixo de <b>1.200 kcal</b>, e idade ou peso impossíveis não geram meta.</li><li>📷 No <b>código de barras</b>, cadastros com valores errados são avisados, e a porção da embalagem fica salva em “Meus alimentos”.</li><li>🌅 Se o app ficar aberto de um dia para o outro, a Dieta passa sozinha para <b>Hoje</b>.</li><li>A creatina saiu da lista de alimentos: use o cartão <b>Suplementos</b>.</li></ul>`}];
@@ -3158,8 +3183,8 @@ function tourDraw(){const s=TOUR.steps[TOUR.i],n=TOUR.steps.length;let el=$('#to
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('spot',t.dataset.tab===s.tab&&TOUR.i>0));
   const ic=typeof TI[s.ic]==='function'?TI[s.ic]():TI[s.ic];
   el.setAttribute('aria-label',s.t);
-  el.innerHTML=`<div class="tscrim"></div><div class="tc"><div class="ti">${ic}</div><span class="ts">Passo ${TOUR.i+1} de ${n}</span><h2>${esc(s.t)}</h2>${s.h}
-   <div class="tb">${TOUR.i?`<button class="skip" data-t="back">Voltar</button>`:`<button class="skip" data-t="skip">Pular</button>`}<span class="dots">${TOUR.steps.map((_,j)=>`<i class="${j===TOUR.i?'on':''}"></i>`).join('')}</span>
+  el.innerHTML=`<div class="tscrim"></div><div class="tc"><div class="ti">${ic}</div><div class="th"><span class="ts">Passo ${TOUR.i+1} de ${n}</span>${TOUR.i&&!s.last?`<button class="skip" data-t="skip">Pular</button>`:''}</div><h2>${esc(s.t)}</h2>${s.h}
+   <div class="tb">${TOUR.i?`<button class="skip" data-t="back">Voltar</button>`:`<button class="skip" data-t="skip">Pular</button>`}${n>8?`<span class="prog" role="img" aria-label="Passo ${TOUR.i+1} de ${n}"><i style="width:${Math.round((TOUR.i+1)/n*100)}%"></i></span>`:`<span class="dots">${TOUR.steps.map((_,j)=>`<i class="${j===TOUR.i?'on':''}"></i>`).join('')}</span>`}
    <button class="btn primary next" data-t="next">${s.last?(TOUR.news?'Entendi!':'Configurar metas'):TOUR.i?'Próximo':'Começar'}</button></div></div>`;
   el.querySelector('.next').focus()}
 function tourStart(){TOUR.news=false;TOUR.steps=tourSteps();TOUR.i=0;tourDraw()}
@@ -3348,6 +3373,10 @@ function cfgLook(){const t=cfgTheme();const o=[['auto','Automático'],['dark','E
   return`<div class="card"><h3>Tema</h3><div class="seg" role="group" aria-label="Tema">${o.map(([k,l])=>`<button data-act="cfgTheme" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div><p class="hint">Automático segue o modo escuro do celular.</p></div>`}
 function cfgAbout(){const v=NATIVE&&NATIVE.appVersionName?NATIVE.appVersionName():'';
   return`<div class="card"><div class="cfg-row"><span class="t"><b>ATHOS ${esc(v||'')}</b><small>${NATIVE?'App para Android':'Versão web: atualiza sozinha'}</small></span>${NATIVE&&NATIVE.updateDownload?`<button class="btn sm" data-act="cfgUpdate">Procurar atualização</button>`:''}</div></div>`}
+/* suporte: abre o app de e-mail já com a versão e o aparelho (sem dado pessoal) */
+function cfgSupport(){if(typeof LEGAL_EMAIL==='undefined'||!LEGAL_EMAIL)return'';const v=NATIVE&&NATIVE.appVersionName?NATIVE.appVersionName():'';
+  const body=`Versão do ATHOS: ${v||'web'}\nAparelho: ${NATIVE?'Android':'navegador'}\n\nO que aconteceu (conte com suas palavras):\n`;
+  return`<a class="btn block" style="margin-top:8px" href="mailto:${LEGAL_EMAIL}?subject=${encodeURIComponent('ATHOS: preciso de ajuda')}&body=${encodeURIComponent(body)}">Falar com o suporte</a><p class="hint">Dúvida, erro ou sugestão: a resposta vai para o seu e-mail.</p>`}
 function cfgHtml(){let h='<div class="cfg view" style="padding:0;gap:12px">';
   if(SOC&&SOC.user&&typeof accCard==='function')h+=`<p class="cfg-h">Conta</p>${accCard()}`;
   if(SOC&&SOC.user){const me=SOC.me||{};const dm=me.dm_policy||'all';
@@ -3361,7 +3390,7 @@ function cfgHtml(){let h='<div class="cfg view" style="padding:0;gap:12px">';
   h+=`<p class="cfg-h">Treino</p>${cfgTraining()}`;
   h+=`<p class="cfg-h">Aparência</p>${cfgLook()}`;
   if(typeof AIHOST!=='undefined'&&AIHOST&&typeof aiCard==='function')h+=`<p class="cfg-h">Inteligência artificial</p>${aiCard()}`;
-  h+=`<p class="cfg-h">Ajuda</p><div class="card"><button class="btn block" data-act="cfgTour">Ver o tutorial de novo</button><button class="btn block" data-act="newsAgain" style="margin-top:8px">Ver as novidades da versão</button><button class="btn block" data-act="legalOpen" data-k="termos" style="margin-top:8px">Termos de uso</button><button class="btn block" data-act="legalOpen" data-k="privacidade" style="margin-top:8px">Política de privacidade</button></div>`;
+  h+=`<p class="cfg-h">Ajuda</p><div class="card"><button class="btn block" data-act="cfgTour">Ver o tutorial de novo</button><button class="btn block" data-act="newsAgain" style="margin-top:8px">Ver as novidades da versão</button><button class="btn block" data-act="legalOpen" data-k="termos" style="margin-top:8px">Termos de uso</button><button class="btn block" data-act="legalOpen" data-k="privacidade" style="margin-top:8px">Política de privacidade</button>${cfgSupport()}</div>`;
   h+=`<p class="cfg-h">Sobre</p>${cfgAbout()}<p class="hint" style="text-align:center">Estimativas de calorias e macros são aproximadas e não substituem nutricionista ou médico.</p></div>`;
   return h}
 function cfgDraw(){if(!CFG.el||!CFG.el.isConnected)return;const b=CFG.el.querySelector('.sheet-b');if(!b)return;const y=b.scrollTop;b.innerHTML=cfgHtml();b.scrollTop=y}
@@ -3385,7 +3414,7 @@ Object.assign(ACT,{
 /* ---------- competição: nível (XP), desafios do mês, medalhas e recordes ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .lvl{display:inline-flex;align-items:center;gap:3px;font:800 11px/1 var(--body);padding:3px 6px;border-radius:7px;background:var(--lc,var(--accent));color:#000;vertical-align:2px;margin-left:5px;letter-spacing:.02em}
-.lvcard{background:var(--ink);color:#fff;border-color:transparent;gap:14px}
+.card.lvcard{background:var(--ink);color:#fff;border-color:transparent;gap:14px}
 :root:not([data-theme="light"]) .lvcard{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 .lvtop{display:flex;align-items:center;gap:14px}
 .lvbadge{width:64px;height:64px;flex:none;display:grid;place-items:center;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:var(--lc,var(--accent));color:#000}
@@ -3814,6 +3843,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .cltabs button{flex:1;border:0;background:none;color:var(--muted);font:700 13.5px var(--body);padding:9px 4px;border-radius:10px}
 .cltabs button[aria-selected=true]{background:var(--fg);color:var(--bg)}
 .mbr{display:flex;align-items:center;gap:10px;padding:10px 0}.mbr+.mbr{border-top:1px solid var(--line)}
+.mbb{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
 .mbr .t{flex:1;min-width:0}.mbr .t b{display:block}.mbr .t small{color:var(--muted);font-size:12.5px}
 .crown{font-size:11px;background:var(--accent);color:#000;border-radius:99px;padding:1px 7px;font-weight:800;margin-left:6px;vertical-align:2px}
 .pick{display:flex;flex-wrap:wrap;gap:6px}.pick button{width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:var(--surface);font-size:22px}
@@ -4056,7 +4086,7 @@ socClubsHtml=function(){
   const card=c=>{const own=c.owner===SOC.user.id,pend=own&&c.pend&&c.pend.length,req=SOC.clubReq&&SOC.clubReq.has(c.id);const kd=clKind(c.kind);
     return`<button class="clc" data-act="socClub" data-id="${c.id}" data-name="${esc((c.name+' '+(c.city||'')+' '+kd[1]).toLowerCase())}"><span class="bn" style="${clBanner(c)}">${clTile(c)}${pend?`<span class="tag hot">${pend} pedido${pend>1?'s':''}</span>`:own?'<span class="tag">Criador</span>':req?'<span class="tag">Pedido enviado</span>':''}</span>
       <span class="bd"><b>${esc(c.name)}</b><small>${esc(kd[1])}${c.city?' · '+esc(c.city):''}</small><small>👥 ${c.n} membro${c.n===1?'':'s'}</small></span></button>`};
-  return`<div class="cx-top"><div class="row" style="gap:8px;flex-wrap:nowrap"><label class="cx-search" style="flex:1">${SVG_SEARCH}<input id="clubQ" type="search" placeholder="Buscar clube ou cidade" autocomplete="off"></label><button class="btn primary" data-act="socNewClub" style="flex:none">+ Criar</button></div>
+  return`<div class="cx-top"><div class="row" style="gap:8px;flex-wrap:nowrap"><label class="cx-search" style="flex:1">${SVG_SEARCH}<input id="clubQ" type="search" placeholder="Buscar clube ou cidade" aria-label="Buscar clube ou cidade" autocomplete="off"></label><button class="btn primary" data-act="socNewClub" style="flex:none">+ Criar</button></div>
     <div class="cx-chips"><button class="cx-chip" data-act="clubK" data-k="" aria-pressed="${!k}">Todos</button>${CL_KINDS.map(([id,l,i])=>`<button class="cx-chip" data-act="clubK" data-k="${id}" aria-pressed="${k===id}">${i} ${l}</button>`).join('')}</div></div>
     ${mine.length?`<p class="clsec">Meus clubes</p><div class="clg">${mine.map(card).join('')}</div>`:''}
     ${other.length?`<p class="clsec">Descobrir</p><div class="clg">${other.map(card).join('')}</div>`:''}
@@ -4120,7 +4150,7 @@ socClubSheet=function(id,tab){const c=(SOC.clubs||[]).find(x=>x.id===id);if(!c)r
           <div class="btns">${inC&&!own?'<button class="btn" data-s="leave">Sair do clube</button>':''}${!own?'<button class="btn sm" data-s="report">🚩 Denunciar clube</button>':''}${own?'<button class="btn danger" data-s="del">Apagar clube</button>':''}</div>`}
       if(t==='ranking'){const r=await getRank();body.innerHTML=`<div class="card"><h3>🏆 Ranking da semana</h3>${rankHtml(r||[])}</div>`}
       if(t==='membros'){const L=(c.mem||[]).slice().sort((a,b)=>(b===c.owner)-(a===c.owner)||pName(a).localeCompare(pName(b)));
-        body.innerHTML=`<div class="card">${L.map(u=>{const p=SOC.prof[u]||{id:u,name:'Atleta'};const t=presTxt(p);return`<div class="mbr"><button class="row" data-act="socProfile" data-id="${u}" style="border:0;background:none;padding:0;flex:1;min-width:0;flex-wrap:nowrap;text-align:left;color:inherit">${avatar(p,'sm')}<span class="t"><b>${esc(p.name||'Atleta')}${u===c.owner?'<span class="crown">CRIADOR</span>':''}</b><small>${u===SOC.user.id?'Você':t?esc(t):p.public_id?'ID '+esc(fmtId(p.public_id)):''}</small></span></button>${own&&u!==SOC.user.id?`<button class="btn sm" data-s="ckick" data-u="${u}">Remover</button>`:''}</div>`}).join('')}</div>`}
+        body.innerHTML=`<div class="card">${L.map(u=>{const p=SOC.prof[u]||{id:u,name:'Atleta'};const t=presTxt(p);return`<div class="mbr"><button class="row" data-act="socProfile" data-id="${u}" style="border:0;background:none;padding:0;flex:1;min-width:0;flex-wrap:nowrap;text-align:left;color:inherit">${avatar(p,'sm')}<span class="t"><b>${esc(p.name||'Atleta')}${u===c.owner?'<span class="crown">CRIADOR</span>':''}</b><small>${u===SOC.user.id?'Você':t?esc(t):p.public_id?'ID '+esc(fmtId(p.public_id)):''}</small></span></button>${own&&u!==SOC.user.id?`<span class="mbb"><button class="btn sm" data-s="cpass" data-u="${u}">Passar o clube</button><button class="btn sm" data-s="ckick" data-u="${u}">Remover</button></span>`:''}</div>`}).join('')}</div>`}
       if(t==='mural'){try{const mem=(c.mem||[]);const posts=mem.length?await sbq(SOC.sb.from('posts').select('*').in('user_id',mem).order('created_at',{ascending:false}).limit(25)):[];
           await loadProfiles(posts.map(q=>q.user_id));await countsFor(posts);for(const q of posts)socPostCache[q.id]=q;
           body.innerHTML=posts.length?posts.map(q=>postCard(q)).join(''):`<div class="empty"><b>O mural está vazio</b><span>Os treinos e corridas que os membros postam aparecem aqui.</span></div>`}
@@ -4134,6 +4164,7 @@ socClubSheet=function(id,tab){const c=(SOC.clubs||[]).find(x=>x.id===id);if(!c)r
         if(s==='cok'){x.disabled=true;await sbq(SOC.sb.rpc('approve_club_member',{p_club:id,p_user:x.dataset.u}));loadConvs();await again('Pessoa aceita no clube',tab)}
         if(s==='cno'){x.disabled=true;await sbq(SOC.sb.from('club_requests').delete().eq('club_id',id).eq('user_id',x.dataset.u));await again('Pedido recusado',tab)}
         if(s==='ckick'){const u=x.dataset.u;confirmSheet(`Remover ${pName(u)} do clube?`,'Remover',async()=>{try{await sbq(SOC.sb.from('club_members').delete().eq('club_id',id).eq('user_id',u));await again('Removido do clube','membros')}catch(err){toast(sbErr(err))}})}
+        if(s==='cpass'){const u=x.dataset.u;confirmSheet(`Passar o clube “${c.name}” para ${pName(u)}? Essa pessoa vira o criador e você deixa de poder aceitar pedidos, editar e apagar o clube. Você continua como membro.`,'Passar o clube',async()=>{try{await sbq(SOC.sb.rpc('transfer_club',{p_club:id,p_to:u}));await again(pName(u)+' agora é o criador do clube','membros')}catch(err){toast(/Could not find|does not exist|PGRST202/i.test(String(err&&err.message))?'Ainda não ativado no banco (rode o social_2.sql).':sbErr(err))}})}
         if(s==='leave')confirmSheet(`Sair do clube “${c.name}”? Para voltar, vai precisar pedir de novo.`,'Sair',async()=>{try{await sbq(SOC.sb.from('club_members').delete().eq('club_id',id).eq('user_id',SOC.user.id));closeSheet(el);SOC.clubs=null;loadClubs();loadConvs();toast('Você saiu do clube')}catch(err){toast(sbErr(err))}});
         if(s==='del')confirmSheet(`Apagar o clube “${c.name}” e o chat dele? Não dá para desfazer.`,'Apagar',async()=>{try{await sbq(SOC.sb.from('clubs').delete().eq('id',id));closeSheet(el);SOC.clubs=null;loadClubs();loadConvs();toast('Clube apagado')}catch(err){toast(sbErr(err))}});
         if(s==='edit')socNewClub(c);
@@ -4386,17 +4417,20 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .m-stats b{display:block;font:800 40px/1 var(--display)}.m-stats small{color:var(--muted);font-size:13.5px}
 .m-bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding-top:8px}
 .m-bars i{flex:1;background:var(--accent);border-radius:5px 5px 2px 2px;min-height:3px}
+.m-mem{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}.m-mem+.m-mem{border-top:1px solid var(--line)}.m-mem .m-who{flex:1;min-width:0}
+.m-log{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.m-log small{color:var(--muted)}
+.m-team summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .m-empty{text-align:center;color:var(--muted);padding:40px 10px}
 .m-empty b{display:block;font:800 30px/1.1 var(--display);color:var(--fg);margin-bottom:6px}
 </style>`);
 
-const MOD={is:false,checked:null,open:0,tab:'den',st:'aberta',busy:false};
+const MOD={is:false,checked:null,open:0,tab:'den',st:'aberta',busy:false,role:null,addRole:'mod'};
 const MOD_KIND={post:'Post',comment:'Comentário',message:'Mensagem',club:'Clube',user:'Perfil'};
 async function modCheck(){
   if(!SOC.sb||!SOC.user){MOD.is=false;MOD.checked=null;return}
   if(MOD.checked===SOC.user.id)return;MOD.checked=SOC.user.id;
   try{const r=await SOC.sb.rpc('is_mod');MOD.is=r.data===true}catch(e){MOD.is=false}
-  if(MOD.is){modCount();render()}
+  if(MOD.is){try{const r=await SOC.sb.rpc('mod_role');MOD.role=r.error?null:r.data}catch(e){MOD.role=null}modCount();render()}
 }
 async function modCount(){try{const r=await SOC.sb.rpc('mod_stats');if(!r.error&&r.data){MOD.open=r.data.denuncias_abertas||0;MOD.stats=r.data}}catch(e){}}
 setInterval(modCheck,3000);
@@ -4406,6 +4440,9 @@ function modCard(){if(!MOD.is)return'';return`<button class="card modcard" data-
 function modErr(e){const m=String((e&&(e.message||e.code))||e||'');
   if(/sem_permissao/.test(m))return'Sua conta não é moderadora.';
   if(/nao_pode_suspender_moderador/.test(m))return'Não dá para suspender um moderador.';
+  if(/so_admin_suspende_mais_de_7_dias/.test(m))return'Moderador suspende de 1 a 7 dias. Para mais tempo, chame um administrador.';
+  if(/pessoa_nao_encontrada/.test(m))return'Não achei ninguém com esse ID.';
+  if(/ultimo_admin/.test(m))return'Não dá para remover o último administrador.';
   if(/function .* does not exist|Could not find the function|PGRST202/i.test(m))return'O painel ainda não foi ativado no banco. Rode o arquivo moderacao.sql no Supabase.';
   if(/Failed to fetch|network/i.test(m))return'Sem internet.';
   return'Não deu certo: '+m.slice(0,120)}
@@ -4420,7 +4457,7 @@ function modOpen(){
 function modClose(){const el=$('#mod');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('locked');modCount().then(render)}
 function modDraw(body){
   const el=$('#mod');if(!el)return;
-  const tabs=[['den','Denúncias'],['sus','Suspensos'],['num','Números']];
+  const tabs=[['den','Denúncias'],['sus','Suspensos'],['num','Números']];if(MOD.role==='admin')tabs.push(['eq','Equipe']);
   el.innerHTML=`<header class="m-h"><button class="icon-btn" data-m="close" aria-label="Voltar">‹</button><h2>Moderação</h2><button class="icon-btn" data-m="reload" aria-label="Atualizar">↻</button></header>
   <div class="m-b"><div class="m-hero"><span class="big${MOD.open?'':' zero'}">${fmtN(MOD.open)}</span><span>${MOD.open===1?'denúncia esperando você':'denúncias esperando você'}</span></div>
   <div class="m-tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" data-m="tab" data-k="${k}" aria-pressed="${MOD.tab===k}">${n}</button>`).join('')}</div>
@@ -4446,13 +4483,24 @@ async function modLoad(){
       modDraw(MOD.list.length?MOD.list.map(modRepHtml).join(''):`<div class="m-empty"><b>Tudo limpo</b>${MOD.st==='aberta'?'Nenhuma denúncia esperando. Quando alguém denunciar, aparece aqui.':'Nada nesta lista.'}</div>`)}
     else if(MOD.tab==='sus'){const L=await modRpc('mod_banned');
       modDraw(L&&L.length?L.map(u=>`<article class="m-rep"><div class="m-who"><b>${esc(u.name||'Atleta')}</b><small class="muted">ID ${esc(String(u.public_id||'').replace(/^(\d{3})(\d{4})$/,'$1 $2'))}</small><span class="m-flag">${esc(modUntil(u.banned_until))}</span></div>${u.ban_reason?`<p class="m-why"><small>Motivo:</small> ${esc(u.ban_reason)}</p>`:''}<div class="m-act"><button class="btn" data-m="unban" data-u="${u.id}" data-n="${esc(u.name||'')}">Tirar suspensão</button></div></article>`).join(''):`<div class="m-empty"><b>Ninguém suspenso</b>Contas que você suspender aparecem aqui.</div>`)}
+    else if(MOD.tab==='eq'){const [T,G]=await Promise.all([modRpc('mod_team'),modRpc('mod_log_list',{p_limit:30})]);modDraw(modTeamHtml(T||[],G||[]))}
     else{const s=await modRpc('mod_stats');MOD.stats=s;MOD.open=s.denuncias_abertas||0;const days=s.novos_por_dia||[],mx=Math.max(1,...days.map(d=>d.n));
+      let u=null;try{u=await modRpc('mod_stats2')}catch(e){}/* uso do app (metricas.sql): só contagens; sem o .sql no banco, a aba fica como era */
+      const ad=(u&&u.ativos_por_dia)||[],amx=Math.max(1,...ad.map(d=>d.n));
+      const useHtml=u?`<h3 class="cfg-h" style="margin:4px 2px -4px">Uso do app</h3><div class="m-stats"><div><b>${fmtN(u.ativos_hoje)}</b><small>pessoas ativas hoje</small></div><div><b>${fmtN(u.ativos_7d)}</b><small>ativas em 7 dias (${fmtN(u.ativos_30d)} em 30)</small></div><div><b>${fmtN(u.treinos_7d)}</b><small>treinos em 7 dias (${fmtN(u.corridas_7d)} corridas)</small></div><div><b>${fmtN(u.ia_usos_7d)}</b><small>usos da IA em 7 dias</small></div><div><b>${u.volta_7d_pct==null?'-':u.volta_7d_pct+'%'}</b><small>das contas de 8 a 14 dias atrás voltaram esta semana${u.volta_7d_base?` (${fmtN(u.volta_7d_base)} contas)`:''}</small></div></div><div class="card"><h3>Pessoas ativas por dia</h3><div class="m-bars" role="img" aria-label="Pessoas ativas nos últimos 14 dias">${ad.map(d=>`<i style="height:${Math.round(d.n/amx*100)}%" title="${esc(d.d)}: ${d.n}"></i>`).join('')||'<p class="hint">Sem atividade nos últimos 14 dias.</p>'}</div><p class="hint">Conta quem gravou algo (treino, refeição, água, peso). Só números, nenhum dado pessoal.</p></div>`:'';
       modDraw(`<div class="m-stats"><div><b>${fmtN(s.usuarios)}</b><small>contas no total</small></div><div><b>${fmtN(s.novos_7d)}</b><small>novas em 7 dias (${fmtN(s.novos_hoje)} hoje)</small></div><div><b>${fmtN(s.posts_7d)}</b><small>posts em 7 dias</small></div><div><b>${fmtN(s.mensagens_7d)}</b><small>mensagens em 7 dias</small></div><div><b>${fmtN(s.clubes)}</b><small>clubes</small></div><div><b>${fmtN(s.suspensos)}</b><small>contas suspensas</small></div></div>
-      <div class="card"><h3>Contas novas por dia</h3><div class="m-bars" role="img" aria-label="Contas novas nos últimos 14 dias">${days.map(d=>`<i style="height:${Math.round(d.n/mx*100)}%" title="${esc(d.d)}: ${d.n}"></i>`).join('')||'<p class="hint">Sem contas novas nos últimos 14 dias.</p>'}</div><p class="hint">Últimos 14 dias.</p></div>`)}
+      <div class="card"><h3>Contas novas por dia</h3><div class="m-bars" role="img" aria-label="Contas novas nos últimos 14 dias">${days.map(d=>`<i style="height:${Math.round(d.n/mx*100)}%" title="${esc(d.d)}: ${d.n}"></i>`).join('')||'<p class="hint">Sem contas novas nos últimos 14 dias.</p>'}</div><p class="hint">Últimos 14 dias.</p></div>${useHtml}`)}
   }catch(e){if(box())box().innerHTML=`<div class="m-empty"><b>Não carregou</b>${esc(modErr(e))}</div>`}
 }
+const MOD_ACT={suspendeu:'suspendeu uma conta',tirou_suspensao:'tirou uma suspensão',descartou:'descartou uma denúncia','apagou conteúdo':'apagou um conteúdo',resolveu:'resolveu uma denúncia',adicionou_moderador:'adicionou à equipe',removeu_moderador:'tirou da equipe'};
+function modTeamHtml(T,G){const me=SOC.user&&SOC.user.id,idf=v=>String(v||'').replace(/^(\d{3})(\d{4})$/,'$1 $2');
+  return`<div class="card"><h3>Equipe de moderação</h3>${T.map(u=>`<div class="m-mem"><div class="m-who"><b>${esc(u.name||'Atleta')}</b><small class="muted">ID ${esc(idf(u.public_id))}</small><span class="m-flag" style="background:var(--surface2);color:var(--fg)">${u.role==='admin'?'Administrador':'Moderador'}</span>${u.user_id===me?'<small class="muted">Você</small>':''}</div>${u.user_id!==me?`<button class="btn sm danger" data-m="mrem" data-u="${u.user_id}" data-n="${esc(u.name||'')}">Tirar da equipe</button>`:''}</div>`).join('')}</div>
+  <div class="card"><h3>Adicionar à equipe</h3><label class="fld"><span>ID público da pessoa (Social → Eu)</span><input id="mtId" inputmode="numeric" maxlength="9" placeholder="Ex.: 123 4567" autocomplete="off"></label>
+  <div class="chips" id="mtR" role="group" aria-label="Papel">${[['mod','Moderador'],['admin','Administrador']].map(([k,l])=>`<button class="chip" data-m="trole" data-k="${k}" aria-pressed="${MOD.addRole===k}">${l}</button>`).join('')}</div>
+  <p class="hint">Moderador resolve denúncias e suspende de 1 a 7 dias. Administrador também suspende por mais tempo e cuida da equipe.</p><button class="btn primary block" data-m="madd">Adicionar</button></div>
+  <details class="card m-team"><summary>Registro de ações (últimas ${G.length})</summary>${G.length?G.map(l=>`<p class="m-log"><b>${esc(l.mod_name||'Alguém')}</b> ${esc(MOD_ACT[l.action]||l.action)}${l.detail&&/^(suspendeu|resolveu|adicionou)/.test(l.action)?` <small>(${esc(String(l.detail).slice(0,60))})</small>`:''} <small>· ${modWhen(l.at)}</small></p>`).join(''):'<p class="hint">Nada registrado ainda.</p>'}</details>`}
 function modBanSheet(uid,name){
-  const opts=[[1,'1 dia'],[7,'7 dias'],[30,'30 dias'],[-1,'Para sempre']];let days=7;
+  const opts=[[1,'1 dia'],[7,'7 dias'],[30,'30 dias'],[-1,'Para sempre']].filter(o=>MOD.role!=='mod'||o[0]<=7);let days=7;
   openSheet('Suspender '+(name||'conta'),`<p class="hint">A conta continua entrando no app, mas não consegue postar, comentar, mandar mensagem nem criar clube.</p><div class="chips" id="mbD">${opts.map(([d,l])=>`<button class="chip" data-d="${d}" aria-pressed="${d===days}">${l}</button>`).join('')}</div><label class="fld"><span>Motivo (só moderadores veem)</span><input id="mbR" maxlength="300" placeholder="Ex.: spam, ofensas"></label><button class="btn danger block" data-s="go">Suspender conta</button>`,(b,el)=>{
     b.onclick=async e=>{const c=e.target.closest('[data-d]');if(c){days=+c.dataset.d;b.querySelectorAll('#mbD .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));return}
       if(e.target.closest('[data-s=go]')){try{await modRpc('mod_suspend',{p_user:uid,p_days:days,p_reason:b.querySelector('#mbR').value.trim()||null});closeSheet(el);document.body.classList.add('locked');toast('Conta suspensa');modLoad()}catch(err){toast(modErr(err))}}}});
@@ -4463,6 +4511,9 @@ async function modClick(e){
   if(m==='reload'){modDraw();return modLoad()}
   if(m==='tab'){MOD.tab=b.dataset.k;modDraw();return modLoad()}
   if(m==='st'){MOD.st=b.dataset.k;modDraw();return modLoad()}
+  if(m==='trole'){MOD.addRole=b.dataset.k;$('#mtR').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(m==='madd'){const id=($('#mtId').value||'').replace(/\D/g,'');if(id.length<7)return toast('Digite o ID de 7 números');MOD.busy=true;try{await modRpc('mod_add',{p_public_id:id,p_role:MOD.addRole});toast('Pessoa adicionada à equipe');document.body.classList.add('locked');await modLoad()}catch(err){toast(modErr(err))}MOD.busy=false;return}
+  if(m==='mrem')return confirmSheet(`Tirar ${b.dataset.n||'esta pessoa'} da equipe de moderação?`,'Tirar da equipe',async()=>{try{await modRpc('mod_remove',{p_user:b.dataset.u});document.body.classList.add('locked');toast('Pessoa saiu da equipe');modLoad()}catch(err){toast(modErr(err))}});
   if(m==='ban')return modBanSheet(b.dataset.u,b.dataset.n);
   if(m==='unban')return confirmSheet(`Tirar a suspensão de ${b.dataset.n||'esta conta'}?`,'Tirar suspensão',async()=>{try{await modRpc('mod_suspend',{p_user:b.dataset.u,p_days:0});document.body.classList.add('locked');toast('Suspensão retirada');modLoad()}catch(err){toast(modErr(err))}});
   if(m==='del'||m==='ok'){const act=m==='del'?'apagar':'descartar';
