@@ -1,0 +1,8 @@
+OK    F1 | feed: 6 posts, 5 com formato errado (percurso objeto/texto, stats texto, ex texto) → abre e mostra os 6 (caso S2 do smoke.js) | cartões=6 erros=0 
+OK    F2 | curtir: dois toques rápidos → 1 pedido só, fica curtido com 1 | pedidos=POST pressed=true texto="♥ 1"
+OK    F3 | curtir: o servidor falha → o coração volta ao que era (não fica curtido) | pressed=false texto="♥ 0"
+OK    F4 | feed: 45 posts → 20, "Ver mais" → 40, → 45 e o botão some, sem repetir | páginas=20,40,45 botão=1/0
+OK    F5 | Eu → Pessoas bloqueadas: lista e desbloqueia | botão=1 lista=true DELETE=blocker=eq.11111111-1111-4111-8111-111111111111&blocked=eq.u1
+OK    F6 | postar corrida de 1.200 pontos: o post leva ≤300 pontos, com ref e date da atividade | pontos=300 ref=sx date=2026-12-02 erros=0
+
+6 ok, 0 falhas

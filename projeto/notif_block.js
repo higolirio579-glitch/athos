@@ -77,7 +77,7 @@ async function nGoto(kind,post,conv,actor,club){
   if(kind==='message'&&conv){go('social');socChatSheet(conv);return}
   if(kind==='request'){go('social');reqSheet();return}
   if((kind==='follow'||kind==='accepted')&&actor){if(kind==='accepted'){SOC.following.add(actor);SOC.requested&&SOC.requested.delete(actor)}go('social');socProfileSheet(actor);return}
-  if(post){go('social');if(!findPost(post)){try{const p=await sbq(SOC.sb.from('posts').select('*').eq('id',post).single());socPostCache[post]=p;await loadProfiles([p.user_id])}catch(e){toast('Esse post não está mais disponível');return}}socOpenPost(post)}
+  if(post){go('social');if(!findPost(post)){try{const p=await sbq(SOC.sb.from('posts').select('*').eq('id',post).single());socPostCache[post]=socSane(p)||p;await loadProfiles([p.user_id])}catch(e){toast('Esse post não está mais disponível');return}}socOpenPost(post)}
 }
 window.androidOpen=function(o){if(!o)return;
   if(o.startsWith('chat:')){const id=o.slice(5);const t=()=>{if(SOC&&SOC.user){go('social');socChatSheet(id)}else setTimeout(t,800)};t();return}

@@ -57,7 +57,7 @@ function sbErr(e){const m=String((e&&(e.message||e.error_description))||e||'');
   if(/Invalid login/i.test(m))return'E-mail ou senha incorretos.';if(/already registered|already exists/i.test(m))return'Já existe uma conta com esse e-mail. Use “Entrar”.';
   if(/Password should be/i.test(m))return'A senha precisa ter pelo menos 6 caracteres.';if(/valid email|invalid format/i.test(m))return'Esse e-mail não parece válido.';
   if(/rate limit/i.test(m))return'Muitas tentativas. Espere alguns minutos.';if(/Failed to fetch|NetworkError|network/i.test(m))return'Sem conexão com a internet.';
-  if(/bloqueado/i.test(m))return'Não é possível falar com essa pessoa.';if(/so_seguindo/i.test(m))return'Essa pessoa só recebe mensagens de quem ela segue.';if(/row-level security/i.test(m))return'Você não tem permissão para fazer isso.';if(/username/i.test(m))return'Nome de usuário inválido ou já em uso (3 a 24 letras minúsculas, números, _ ou .).';
+  if(/limite_/i.test(m))return'Calma! Você está fazendo isso rápido demais. Tente de novo daqui a pouco.';if(/dono_nao_sai/i.test(m))return'O criador não pode sair do clube. Apague o clube ou passe-o para outra pessoa.';if(/conta_suspensa/i.test(m))return'Sua conta está suspensa pela moderação.';if(/bloqueado/i.test(m))return'Não é possível falar com essa pessoa.';if(/so_seguindo/i.test(m))return'Essa pessoa só recebe mensagens de quem ela segue.';if(/row-level security/i.test(m))return'Você não tem permissão para fazer isso.';if(/username/i.test(m))return'Nome de usuário inválido ou já em uso (3 a 24 letras minúsculas, números, _ ou .).';
   return'Algo deu errado: '+m.slice(0,120)}
 const avColor=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 45% 45%)`};
 function avatar(p,cls=''){p=p||{};const n=(p.name||'?').trim();const ini=n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -87,13 +87,31 @@ async function socBoot(){
 }
 
 /* ----- feed ----- */
-async function loadFeed(){
-  if(!SOC.user)return;SOC.loading=true;schedule();
-  try{let qy=SOC.sb.from('posts').select('*').order('created_at',{ascending:false}).limit(40);
+const FEED_N=20;
+async function loadFeed(more){
+  if(!SOC.user)return;const tk=SOC.feedTk=(SOC.feedTk||0)+1;SOC.loading=true;schedule();
+  try{let qy=SOC.sb.from('posts').select('*').order('created_at',{ascending:false}).limit(FEED_N+1);
     qy=SOC.feedMode==='seguindo'?qy.in('user_id',[SOC.user.id,...SOC.following]):qy.eq('visibility','public');
-    const posts=await sbq(qy);await countsFor(posts);await loadProfiles(posts.map(p=>p.user_id));SOC.feed=posts;SOC.err=''}
-  catch(e){SOC.err=sbErr(e)}SOC.loading=false;schedule();
+    if(more&&SOC.feed&&SOC.feed.length)qy=qy.lt('created_at',SOC.feed[SOC.feed.length-1].created_at);
+    const raw=await sbq(qy);if(tk!==SOC.feedTk)return;/* resposta antiga (troca de aba ou de modo) */
+    const hasMore=raw.length>FEED_N;const posts=raw.slice(0,FEED_N).map(socSane).filter(Boolean);
+    await countsFor(posts);await loadProfiles(posts.map(p=>p.user_id));if(tk!==SOC.feedTk)return;
+    SOC.feedMore=hasMore;
+    if(more&&SOC.feed){const have=new Set(SOC.feed.map(p=>p.id));SOC.feed=SOC.feed.concat(posts.filter(p=>!have.has(p.id)))}else SOC.feed=posts;
+    SOC.err=''}
+  catch(e){if(tk===SOC.feedTk)SOC.err=sbErr(e)}
+  if(tk===SOC.feedTk){SOC.loading=false;schedule()}
 }
+/* o post vindo do servidor pode ter formato errado (percurso objeto, stats texto…): conserta antes de desenhar */
+function socSane(p){if(!p||typeof p!=='object')return null;const o=Object.assign({},p);
+  const st=o.stats&&typeof o.stats==='object'&&!Array.isArray(o.stats)?Object.assign({},o.stats):{};
+  for(const k of['dist','moving','sets','vol','dur','steps'])if(st[k]!=null)st[k]=Number.isFinite(+st[k])?+st[k]:0;
+  st.ex=Array.isArray(st.ex)?st.ex.filter(e=>e&&typeof e==='object').slice(0,8):[];
+  st.prs=Array.isArray(st.prs)?st.prs.filter(x=>typeof x==='string').slice(0,5):[];
+  o.stats=st;
+  o.route=Array.isArray(o.route)&&o.route.length>1&&o.route.length<=5000&&o.route.every(q=>Array.isArray(q)&&Number.isFinite(+q[0])&&Number.isFinite(+q[1]))?o.route:null;
+  return o}
+const safeCard=(p,full)=>{try{return postCard(p,full)}catch(e){return''}};
 async function countsFor(posts){const ids=posts.map(p=>p.id);if(!ids.length)return;
   const lk=await sbq(SOC.sb.from('likes').select('post_id,user_id').in('post_id',ids));const cm=await sbq(SOC.sb.from('comments').select('post_id').in('post_id',ids));
   for(const id of ids){SOC.likeN[id]=0;SOC.cmtN[id]=0}for(const l of lk){SOC.likeN[l.post_id]++;if(l.user_id===SOC.user.id)SOC.myLikes.add(l.post_id)}for(const c of cm)SOC.cmtN[c.post_id]++}
@@ -147,7 +165,7 @@ function socFeedHtml(){
   let h=`<div class="chips"><button class="chip" data-act="socFeedMode" data-k="seguindo" aria-pressed="${SOC.feedMode==='seguindo'}">Seguindo</button><button class="chip" data-act="socFeedMode" data-k="descobrir" aria-pressed="${SOC.feedMode==='descobrir'}">Descobrir</button><button class="chip" data-act="socReload">Atualizar</button></div>`;
   if(SOC.loading&&!SOC.feed)return h+thinking('Carregando o feed…');
   if(!SOC.feed||!SOC.feed.length)return h+`<div class="empty"><b>${SOC.feedMode==='seguindo'?'Seu feed está vazio':'Nenhum post público ainda'}</b><span>${SOC.feedMode==='seguindo'?'Siga pessoas na aba Pessoas ou poste sua primeira atividade.':'Seja o primeiro a postar em público.'}</span><button class="btn primary" data-act="socNewPost">Postar uma atividade</button></div>`;
-  return h+socStories()+SOC.feed.map(p=>postCard(p)).join('');
+  return h+socStories()+SOC.feed.map(p=>safeCard(p)).join('')+(SOC.feedMore?`<button class="btn block" data-act="socMore">${SOC.loading?'Carregando…':'Ver mais'}</button>`:'');
 }
 function socMsgsHtml(){
   if(!SOC.convs)return thinking('Carregando conversas…');
@@ -175,7 +193,7 @@ function socMeHtml(){const m=SOC.me||{};
    <div class="grid3"><div class="stat"><span class="num">${SOC.following.size}</span><small>seguindo</small></div><div class="stat"><span class="num">${SOC.followers}</span><small>seguidores</small></div></div>
    <div class="btns"><button class="btn" data-act="socEditMe">Editar perfil</button><button class="btn" data-act="socProfile" data-id="${m.id}">Meus posts</button></div></div>
    <div class="card"><h3>Ranking da semana</h3><p class="hint">Você e quem você segue, desde segunda.</p>${rankHtml(SOC.rank)}</div>
-   <div class="card"><p class="hint">Conectado como ${esc(SOC.user.email||'')}.</p><button class="btn danger" data-act="socLogout">Sair da conta</button></div>`;
+   <div class="card"><button class="btn block" data-act="socBlocked">Pessoas bloqueadas</button><p class="hint">Conectado como ${esc(SOC.user.email||'')}.</p><button class="btn danger" data-act="socLogout">Sair da conta</button></div>`;
 }
 function rankHtml(r){if(!r)return thinking('Calculando…');if(!r.length)return'<p class="hint">Ninguém postou atividades nesta semana ainda.</p>';
   return`<div class="list">${r.map((x,i)=>`<div class="li"><span class="row" style="flex-wrap:nowrap;min-width:0"><b class="num" style="width:22px">${i+1}</b>${avatar(SOC.prof[x.user_id],'sm')}<span class="t"><b>${esc(pName(x.user_id))}</b><small>${x.atividades} corrida(s) · ${x.treinos} treino(s)</small></span></span><b class="num" style="font-size:19px">${fmtD(+x.km)} km</b></div>`).join('')}</div>`}
@@ -208,20 +226,30 @@ async function socProfileSheet(id){
       if(x.dataset.s==='block')confirmSheet(`Bloquear ${p.name}? Vocês deixam de se ver e de conversar.`,'Bloquear',async()=>{try{await sbq(SOC.sb.from('blocks').insert({blocker:SOC.user.id,blocked:id}));await SOC.sb.from('follows').delete().eq('follower',SOC.user.id).eq('following',id);SOC.following.delete(id);closeSheet(el);loadFeed();toast('Pessoa bloqueada')}catch(err){toast(sbErr(err))}});
       if(x.dataset.s==='report')socReport({user_id:id});
     };
-    try{const posts=await sbq(SOC.sb.from('posts').select('*').eq('user_id',id).order('created_at',{ascending:false}).limit(20));await countsFor(posts);for(const q of posts)socPostCache[q.id]=q;
-      const box=b.querySelector('#pPosts');if(box)box.innerHTML=posts.length?posts.map(q=>postCard(q)).join(''):(p.is_private&&!mine&&!SOC.following.has(id)?'<div class="empty"><b>🔒 Perfil privado</b><span>Siga e espere a pessoa aceitar para ver os treinos e corridas.</span></div>':'<p class="hint">Nenhum post que você possa ver.</p>')}
+    try{const posts=(await sbq(SOC.sb.from('posts').select('*').eq('user_id',id).order('created_at',{ascending:false}).limit(20))).map(socSane).filter(Boolean);await countsFor(posts);for(const q of posts)socPostCache[q.id]=q;
+      const box=b.querySelector('#pPosts');if(box)box.innerHTML=posts.length?posts.map(q=>safeCard(q)).join(''):(p.is_private&&!mine&&!SOC.following.has(id)?'<div class="empty"><b>🔒 Perfil privado</b><span>Siga e espere a pessoa aceitar para ver os treinos e corridas.</span></div>':'<p class="hint">Nenhum post que você possa ver.</p>')}
     catch(err){const box=b.querySelector('#pPosts');if(box)box.innerHTML=`<p class="hint">${esc(sbErr(err))}</p>`}
   });
 }
 const socPostCache={};
+async function socBlockedSheet(){openSheet('Pessoas bloqueadas',`<div id="blL">${thinking('Carregando…')}</div>`,async(b,el)=>{const box=b.querySelector('#blL');
+  const draw=async()=>{try{const rows=await sbq(SOC.sb.from('blocks').select('blocked,created_at').eq('blocker',SOC.user.id).order('created_at',{ascending:false}));await loadProfiles(rows.map(r=>r.blocked)).catch(()=>{});
+    box.innerHTML=rows.length?rows.map(r=>{const p=SOC.prof[r.blocked]||{id:r.blocked,name:'Atleta'};return`<div class="li" style="gap:10px"><span class="row" style="flex:1;min-width:0;flex-wrap:nowrap">${avatar(p,'sm')}<span class="t"><b>${esc(p.name||'Atleta')}</b><small>${p.public_id?'ID '+esc(fmtId(p.public_id)):''}</small></span></span><button class="btn sm" data-un="${r.blocked}">Desbloquear</button></div>`}).join(''):'<div class="empty"><b>Ninguém bloqueado</b><span>Quem você bloquear aparece aqui, e você pode desbloquear quando quiser.</span></div>'}
+    catch(e){box.innerHTML=`<p class="hint">${esc(sbErr(e))}</p>`}};
+  box.onclick=async e=>{const u=e.target.closest('[data-un]');if(!u)return;u.disabled=true;try{await sbq(SOC.sb.from('blocks').delete().eq('blocker',SOC.user.id).eq('blocked',u.dataset.un));toast('Pessoa desbloqueada');SOC.feed=null;loadFeed();await draw()}catch(err){u.disabled=false;toast(sbErr(err))}};
+  await draw()})}
 function findPost(id){return(SOC.feed||[]).find(p=>p.id===id)||socPostCache[id]}
 function socReport(target){openSheet('Denunciar',`<label class="fld"><span>O que aconteceu?</span><textarea id="rpR" placeholder="Ex.: conteúdo ofensivo, spam, perfil falso"></textarea></label><button class="btn primary block" data-s="send">Enviar denúncia</button>`,(b,el)=>{b.querySelector('[data-s=send]').onclick=async()=>{try{await sbq(SOC.sb.from('reports').insert({...target,reporter:SOC.user.id,reason:b.querySelector('#rpR').value.trim().slice(0,500)}));closeSheet(el);toast('Denúncia enviada')}catch(e){toast(sbErr(e))}}})}
 
 /* ----- post: detalhe, curtir, comentar ----- */
-async function socLike(id,btn){const on=SOC.myLikes.has(id);
-  if(on){SOC.myLikes.delete(id);SOC.likeN[id]=Math.max(0,(SOC.likeN[id]||1)-1)}else{SOC.myLikes.add(id);SOC.likeN[id]=(SOC.likeN[id]||0)+1}
-  document.querySelectorAll(`[data-act=socLike][data-id="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',!on);b.textContent='♥ '+SOC.likeN[id]});
-  try{if(on)await sbq(SOC.sb.from('likes').delete().eq('post_id',id).eq('user_id',SOC.user.id));else await sbq(SOC.sb.from('likes').insert({post_id:id,user_id:SOC.user.id}))}catch(e){toast(sbErr(e))}}
+const likeBusy=new Set();
+async function socLike(id){if(likeBusy.has(id))return;likeBusy.add(id);const on=SOC.myLikes.has(id);
+  const paint=()=>document.querySelectorAll(`[data-act=socLike][data-id="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',SOC.myLikes.has(id));b.textContent='♥ '+(SOC.likeN[id]||0)});
+  if(on){SOC.myLikes.delete(id);SOC.likeN[id]=Math.max(0,(SOC.likeN[id]||1)-1)}else{SOC.myLikes.add(id);SOC.likeN[id]=(SOC.likeN[id]||0)+1}paint();
+  try{if(on)await sbq(SOC.sb.from('likes').delete().eq('post_id',id).eq('user_id',SOC.user.id));else await sbq(SOC.sb.from('likes').insert({post_id:id,user_id:SOC.user.id}))}
+  catch(e){if(!on&&/duplicate|23505/i.test(String(e&&(e.message||e.code))))return;/* já estava curtido no servidor */
+    if(on){SOC.myLikes.add(id);SOC.likeN[id]=(SOC.likeN[id]||0)+1}else{SOC.myLikes.delete(id);SOC.likeN[id]=Math.max(0,(SOC.likeN[id]||1)-1)}paint();toast(sbErr(e))}
+  finally{likeBusy.delete(id)}}
 function socOpenPost(id){const p=findPost(id);if(!p)return;
   openSheet('Post',`${postCard(p,true)}<h3>Comentários</h3><div id="cmts" style="display:flex;flex-direction:column;gap:8px">${thinking('Carregando…')}</div>
    <div class="sendbar"><textarea id="cmtIn" placeholder="Escreva um comentário" maxlength="1000"></textarea><button class="btn primary" data-s="send">Enviar</button></div>`,async(b,el)=>{
@@ -245,6 +273,8 @@ function socPostMenu(id){const p=findPost(id);if(!p)return;const mine=p.user_id=
 
 /* ----- postar ----- */
 function hav(a,b){const R=6371000,toR=Math.PI/180,dLa=(b[0]-a[0])*toR,dLo=(b[1]-a[1])*toR;const x=Math.sin(dLa/2)**2+Math.cos(a[0]*toR)*Math.cos(b[0]*toR)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+/* no máximo `max` pontos, espaçados pela distância (não pelo índice) */
+function thinRoute(pts,max){if(!pts||pts.length<=max)return pts;const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));const step=cum[cum.length-1]/(max-1)||1;const out=[pts[0]];let next=step;for(let i=1;i<pts.length-1;i++)if(cum[i]>=next){out.push(pts[i]);next+=step}out.push(pts[pts.length-1]);return out}
 function trimRoute(pts,m){if(!pts||pts.length<2)return null;if(!m)return pts;const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));const tot=cum[cum.length-1];const out=pts.filter((_,i)=>cum[i]>=m&&cum[i]<=tot-m);return out.length>1?out:null}
 /* abre a foto já reduzida (evita estourar a memória com fotos grandes de câmera) */
 async function decodePhoto(file,max){
@@ -303,7 +333,8 @@ function socNewPost(preId){
       if(x.dataset.s==='send'){const s=S.sessions[sel];const body=b.querySelector('#npB').value.trim(),title=b.querySelector('#npT').value.trim();if(!s&&!body&&!photo){toast('Escreva algo ou escolha uma atividade');return}
         x.disabled=true;x.textContent='Postando…';
         try{const base=s?sessToPost(s):{kind:'text',stats:{}};const row={user_id:SOC.user.id,kind:base.kind,title:title||null,body:body||null,stats:base.stats,visibility:b.querySelector('#npV').value,route:null,photo_url:null};
-          if(base.route){const z=b.querySelector('#npZ');row.route=trimRoute(base.route,z&&z.checked?200:0)}
+          if(s)row.stats=Object.assign({},base.stats,{ref:s.id,date:s.date});/* o ranking não conta a mesma atividade duas vezes nem uma de outra semana */
+          if(base.route){const z=b.querySelector('#npZ');row.route=thinRoute(trimRoute(base.route,z&&z.checked?200:0),300);if(row.route)row.route=row.route.map(q=>[q[0],q[1]])/* só lat/lng: altitude e hora ficam no aparelho */}
           if(photo)row.photo_url=await uploadPhoto(photo,'post');
           const p=(await sbq(SOC.sb.from('posts').insert(row).select()))[0];
           if(s){s.posted=p.id;store.mark(s.id)}SOC.likeN[p.id]=0;SOC.cmtN[p.id]=0;SOC.feed=[p,...(SOC.feed||[])];SOC.sub='feed';closeSheet(el);go('social');toast('Postado!')}
@@ -417,6 +448,8 @@ Object.assign(ACT,{
   socLogout:()=>confirmSheet('Sair da conta da rede neste aparelho? Seus treinos continuam salvos no app.','Sair',async()=>{await SOC.sb.auth.signOut();render()}),
   socFeedMode:el=>{SOC.feedMode=el.dataset.k;SOC.feed=null;loadFeed()},
   socReload:()=>{SOC.feed=null;loadFeed()},
+  socMore:()=>{if(!SOC.loading)loadFeed(true)},
+  socBlocked:()=>socBlockedSheet(),
   socNewPost:()=>socNewPost(),
   socLike:el=>socLike(el.dataset.id,el),
   socOpenPost:el=>socOpenPost(el.dataset.id),

@@ -1,0 +1,10 @@
+FALHA F2 | curtir: dois toques rápidos → 1 pedido só, fica curtido com 1 | pedidos=POST,DELETE pressed=false texto="♥ 0"
+FALHA F3 | curtir: o servidor falha → o coração volta ao que era (não fica curtido) | pressed=true texto="♥ 1"
+FALHA F4 | feed: 45 posts → 20, "Ver mais" → 40, → 45 e o botão some, sem repetir | páginas=40,40,40 botão=0/0
+FALHA F5 | Eu → Pessoas bloqueadas: lista e desbloqueia | botão=0 lista=false DELETE=
+FALHA F6 | postar corrida de 1.200 pontos: o post leva ≤300 pontos, com ref e date da atividade | pontos=1136 ref=undefined date=undefined erros=0
+
+1 ok, 5 falhas
+FALHA F1 | feed: 6 posts, 5 com formato errado (percurso objeto/texto, stats texto, ex texto) → abre e mostra os 6 (caso S2 do smoke.js) | cartões=0 erros=1 TypeError: pts.map is not a function
+
+0 ok, 1 falhas

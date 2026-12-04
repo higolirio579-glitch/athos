@@ -1,0 +1,35 @@
+MODO | depois
+A1 dono do clube sai de si mesmo (DELETE em club_members) | NEGADO (dono_nao_sai) | ainda é dono: 1 | ainda está no chat do clube: 1
+A2 entrar no clube sem pedido | NEGADO (new row violates row-level security policy for table "club_members")
+A5a ranking com 1 corrida de 10 km | 3:10.0km/1a
+A5 mesma corrida (mesmo ref) postada 3 vezes | 3:10.0km/1a
+A6 corrida de janeiro/2025 postada agora (+42 km) | 3:10.0km/1a
+A4 post com dist = 1.000.000 km | 2:100.0km/1a 3:10.0km/1a
+A3 post com dist = "abc" (texto) | 2:100.0km/2a 3:10.0km/1a
+A7 ranking do clube visto pelo dono (não segue o membro, post só p/ seguidores) | 2:10.0km
+A7 ranking do clube visto por quem segue o membro | 2:10.0km
+A8 mesma pessoa denuncia o mesmo post 5 vezes | 1 aceitas | autor aparece com 1 denúncias
+A9 depois de bloquear, quem foi bloqueado continua seguindo? | NÃO
+A10 bloqueado manda mensagem na DM antiga | NEGADO (new row violates row-level security policy for table "messages")
+A10b quem bloqueou manda mensagem na DM antiga | NEGADO (new row violates row-level security policy for table "messages")
+A11 antispam (tentativas em sequência) | posts 10/80 | comentários 20/80 | mensagens 30/150 | clubes 5/12 | denúncias 1/40
+A12 XP: 700 treinos inventados em dias passados (1 por dia) | 700 linhas aceitas → xp 70000
+A12b UPDATE direto de xp | xp depois = 70000
+A12c INSERT de perfil novo com xp=99999 | xp = 0
+A13 quem segue o suspenso lê o motivo da suspensão | null
+A14 suspenso consegue… | postar:bloq curtir:bloq seguir:bloq pedir clube:bloq mudar nome/bio:bloq
+A15 moderação: guarda QUEM resolveu / tabela de registro | resolved_by: sim | mod_log: sim
+A16 post com route=objeto e stats=texto | NEGADO (new row for relation "posts" violates check constraint "posts_format_check")
+A16b post com route=texto, stats.ex=texto | NEGADO (new row for relation "posts" violates check constraint "posts_format_check")
+A17 duas curtidas seguidas (toque duplo) | 1ª PERMITIDO | 2ª NEGADO (duplicate key value violates unique constraint "likes_pkey")
+A18 (S1) trocar conversation_id do próprio vínculo e ler a DM de outros | NEGADO (permission denied for table conversation_members) | mensagens lidas da DM alheia: 0
+A19 (S3) mudar o actor_id da própria notificação | NEGADO (permission denied for table notifications)
+A20 (S5) denunciar mensagem de DM da qual não faz parte | NEGADO (new row violates row-level security policy for table "reports")
+A21 dono apaga o clube / dono tem a conta apagada (cascata) | PERMITIDO | apagar conta: ok | clubes que sobraram: 0
+A22 passar o clube a um membro (não-dono / dono) | NEGADO / PERMITIDO | dono agora: 2
+A23 vários moderadores | admin adiciona mod: ok | addPorMod:NEGADO(sem_permissao) suspende30:NEGADO(so_admin_suspende_mais_de_7_dias) suspende3:ok suspendeMod:NEGADO(nao_pode_suspender_moderador) resolve:ok logPorMod:NEGADO(sem_permissao) logPorAdmin:ok | registros no log: 3 | resolvida por: 2 | mod_banned motivo: ofensa | painel de denúncias: abre
+A24 corrida 1 min ANTES da segunda 00:00 (SP) e 1 min DEPOIS; 4 empata com 3 | 3:5.0 4:5.0 (esperado: 3 e 4 na semana, 2 fora)
+A24b mesma consulta de novo (ordem estável?) | estável
+A25 pontos/km que o cliente manda (9999) viram | a:0km/100pts b:100km/300pts c:0km/0pts
+A25b medalha sem ter feito o desafio / de mês futuro | PERMITIDO / NEGADO (medalha fora do prazo)
+A26 bloqueado curte / comenta / segue quem bloqueou | negado / negado / negado

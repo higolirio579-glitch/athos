@@ -1,0 +1,3 @@
+FALHA F1 | feed: 6 posts, 5 com formato errado (percurso objeto/texto, stats texto, ex texto) → abre e mostra os 6 (caso S2 do smoke.js) | cartões=0 erros=1 TypeError: pts.map is not a function
+
+0 ok, 1 falhas
