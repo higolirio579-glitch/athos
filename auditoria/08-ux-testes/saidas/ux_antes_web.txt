@@ -1,0 +1,31 @@
+T1    OK    registrar água: 1 toque(s)
+T2    OK    registrar peso: 2 toques (+ digitar o número)
+T3    OK    registrar refeição (alimento da lista, porção padrão): 3 toques; entrou=1
+T4    OK    treino da ficha (2 exercícios × 3 séries) até o relatório: 8 toques (1 Iniciar + 6 ✓ + 1 Finalizar); relatório aberto=true
+T5    OK    postar texto: 3 toques (+ digitar)
+T6    OK    chegar na busca de amigos a partir do Hoje: 2 toques (Social + Pessoas), depois digitar o nome e tocar em Seguir (+2)
+T7    OK    abrir relatório de treino já feito, a partir do Hoje: 3 toques (treino do dia + Ver relatório); botão achado=true
+T8    OK    rever o tutorial: 2 toques
+U4a   FALHA botão Próximo cabe dentro do cartão do tutorial em 400 px de largura (folga -14 px)
+U4b   FALHA botão Próximo cabe dentro do cartão do tutorial em 360 px de largura (folga -54 px)
+U1    FALHA tutorial de primeira vez tem 13 passos; no Passo 5 de 13 há botão "Pular": false (antes: só no passo 1, 14 toques para sair)
+U3    OK    novidades da 2.5.17→2.5.19 (2 versões seguidas): aviso automático aparece=true; passos=2; palavras por passo=[15,141]
+R1    OK    recuperar senha (código + nova senha): tela fechou=true, chamadas verify=1 put=1
+R2    FALHA senha rejeitada pelo servidor (1ª: "Senha fraca: use pelo menos 8 caracteres, misturan"), segunda tentativa com o MESMO código: tela fechou=false, erro="Código inválido ou vencido. Confira os números ou peça um no" verify=2 put=1
+O1    OK    abrir SEM internet com a conta já entrada: tela de entrada=null, conteúdo do Hoje=297 caracteres
+O3    OK    registrar água offline: indicador mostra "Sem internet · 2 para enviar"
+O4    OK    voltou a internet: itens pendentes depois de 8,5 s = []
+      (token vencido offline: aos 4,5 s gate=loading; aos 20 s gate=loading)
+O2    FALHA abrir SEM internet com o token de acesso vencido (2 h): tela de entrada=loading (se aparecer "login", a pessoa é deslogada sem rede)
+V1    OK    abas sem nenhum dado (conta nova) mostram conteúdo: hoje=405 treino=372 dieta=577 evolucao=210 perfil=154
+V2    FALHA Social com o servidor dando erro 500 (deve dizer que não carregou, não "feed vazio"): "SOCIAL + Postar Feed Desafios Chat Clubes Pessoas Eu Algo deu errado: erro Seguindo Descobrir Atualizar Seu feed está vazio Siga pessoas na aba Pessoas ou poste sua primeira atividade. Postar uma ativ"; botão para tentar de novo=true; erros de JS=0
+M1    FALHA painel do administrador tem as abas ["Denúncias","Suspensos","Números"]
+MODERACAO FALHA EXCEÇÃO TimeoutError: page.click: Timeout 30000ms exceeded. | [2m  - waiting for locator('#mod [data-k=eq]')[22m
+C1    FALHA o criador vê "Passar o clube" ao lado de Remover em cada membro
+C3    OK    sem erro de JS: 
+A1    FALHA ao abrir uma folha (Configurações) o foco do teclado/leitor de tela vai para dentro dela
+A2    FALHA a tecla Esc fecha a folha
+A3    OK    ao fechar, o foco volta para o botão que abriu (foco em: gear)
+A4    FALHA aviso (toast) é anunciado por uma região aria-live: null
+
+28 casos, 12 falharam

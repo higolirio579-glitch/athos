@@ -1,0 +1,224 @@
+{
+ "light:hoje": {
+  "controles": 17,
+  "textos": 39,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:treino": {
+  "controles": 16,
+  "textos": 24,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:dieta": {
+  "controles": 25,
+  "textos": 44,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:evolucao": {
+  "controles": 15,
+  "textos": 38,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:perfil": {
+  "controles": 11,
+  "textos": 36,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social": {
+  "controles": 20,
+  "textos": 22,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_desafios": {
+  "controles": 21,
+  "textos": 61,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_chat": {
+  "controles": 17,
+  "textos": 19,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_clubes": {
+  "controles": 26,
+  "textos": 27,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_pessoas": {
+  "controles": 17,
+  "textos": 20,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_eu": {
+  "controles": 20,
+  "textos": 29,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:sheet_refeicao": {
+  "controles": 48,
+  "textos": 88,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:sheet_peso": {
+  "controles": 4,
+  "textos": 4,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:sheet_config": {
+  "controles": 28,
+  "textos": 67,
+  "pequenos": [
+   {
+    "el": "a",
+    "w": 158,
+    "h": 16,
+    "t": "aistudio.google.com/apik"
+   },
+   {
+    "el": "a",
+    "w": 134,
+    "h": 16,
+    "t": "console.groq.com/keys"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:hoje": {
+  "controles": 16,
+  "textos": 39,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:treino": {
+  "controles": 16,
+  "textos": 24,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:dieta": {
+  "controles": 25,
+  "textos": 44,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:evolucao": {
+  "controles": 15,
+  "textos": 38,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:perfil": {
+  "controles": 11,
+  "textos": 36,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social": {
+  "controles": 20,
+  "textos": 22,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_desafios": {
+  "controles": 21,
+  "textos": 61,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_chat": {
+  "controles": 17,
+  "textos": 19,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_clubes": {
+  "controles": 26,
+  "textos": 27,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_pessoas": {
+  "controles": 17,
+  "textos": 20,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_eu": {
+  "controles": 20,
+  "textos": 29,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:sheet_refeicao": {
+  "controles": 48,
+  "textos": 88,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:sheet_peso": {
+  "controles": 4,
+  "textos": 4,
+  "pequenos": [],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:sheet_config": {
+  "controles": 28,
+  "textos": 67,
+  "pequenos": [
+   {
+    "el": "a",
+    "w": 158,
+    "h": 16,
+    "t": "aistudio.google.com/apik"
+   },
+   {
+    "el": "a",
+    "w": 134,
+    "h": 16,
+    "t": "console.groq.com/keys"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ }
+}

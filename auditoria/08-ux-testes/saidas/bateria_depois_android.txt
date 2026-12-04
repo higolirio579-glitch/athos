@@ -1,0 +1,184 @@
+﻿
+=== 04-treino-testes/smoke.js (android)
+PASSOU    C1 aparelho novo baixa as fichas da nuvem | local=["Ficha A","Ficha B"]
+PASSOU    B1 abre e desenha as 5 abas sem erro de JS | erros=0 texto por aba=348,314,577,210,170
+PASSOU    C2 download falha + perfil vazio nao apaga a nuvem | nuvem=["Ficha A","Ficha B"]
+PASSOU    P1 conta nova sem nada na nuvem: as 5 abas desenham sem erro | erros=0 pushes=[["profile"]]
+CONHECIDO  C3 download falha + cria ficha nao apaga as 2 da nuvem | nuvem=["Push ÔÇö Peito, ombro e tr├¡ceps"]
+CONHECIDO  C9 dado fora do formato vindo da nuvem nao quebra as telas | erros=TypeError: tp.slice(...).sort is not a function,TypeError: Cannot read properties of undefined (reading 'length')
+CONHECIDO  C8 arquivo local corrompido nao apaga as fichas da nuvem | nuvem=[]
+CONHECIDO  C5 dois aparelhos: ficha criada em A sobrevive a edicao em B | nuvem=["Ficha A","Ficha B"]
+PASSOU    T1 treino: iniciar ficha, marcar serie, finalizar grava a sessao | sessoes=1 serie={"kg":60,"reps":8,"rir":null} erros=0
+PASSOU    D1 dieta: adicionar alimento manual grava no dia | item={"n":"Teste ovo","k":155} erros=0
+CONHECIDO  C7 mesmo dia em 2 aparelhos soma (800 ml) | agua=300
+CONHECIDO  C10 envio falhando mostra erro ao usuario | chip="SincronizandoÔÇª"
+PASSOU    S1 social: feed e chat abrem e mostram a mensagem | erros no feed=0 chatMostraMensagem=true 
+PASSOU    S2 social: post com percurso fora do formato nao derruba o feed | erros no feed=0 chatMostraMensagem=true 
+
+14 casos | 8 passaram | 6 conhecidos (auditoria 1/9) | 0 NOVOS quebrados | 15.5 s (android, CONC=4)
+=== 04-treino-testes/treino.js (android)
+PASSOU    F1 1RM estimado (Epley, teto de 12 reps) | [103.3,116.7,140,140,0,0]
+PASSOU    F2 cardio na esteira/bike contra ACSM e Comp├¬ndio (┬▒10%) | 5km/h=3.4MET 9,7=10.2 10=10.5(381kcal/30min,80kg) 11,3=11.8 5km/h+10%=7.7 ritmo6:30=9.2km/h bike100W=5.9
+PASSOU    F2b tabela de MET (bike/el├¡ptico/escada/remo/corda/nata├º├úo) bate com o Comp├¬ndio | bike, remo, corda, escada e el├¡ptico dentro de 10%
+PASSOU    F3 entradas absurdas (90 km/h, 3000 min) s├úo recusadas | [null,null,null,null,null]
+PASSOU    F4a dupla progress├úo: sobe, mant├®m e +1 rep | topo={"kg":62.5,"reps":8,"why":"Voc├¬ fez 12+ reps em todas: hora de subir a carga","up":true} abaixo={"kg":60,"reps":8,"why":"Mantenha a carga e busque 8 reps"} meio={"kg":60,"reps":11,"why":"Mesma carga, tente 1 rep a mais"} leve={"kg":11,"reps":8,"why":"Voc├¬ fez 12+ reps em todas: hora de subir a carga","up":true}
+PASSOU    F4b sugest├úo n├úo manda subir carga depois de 100 dias parado | 100 dias={"kg":60,"reps":8,"why":"Faz 14 semanas desde a ├║ltima vez: volte com a mesma carga, sem subir"}
+PASSOU    F4c com RIR 0 n├úo diz "tente 1 rep a mais" quando j├í est├í no topo | rir0={"kg":60,"reps":12,"why":"Chegou ao topo na falha (RIR 0): repita a carga deixando 1 ou 2 reps de reserva"}
+PASSOU    F5a pr├│ximo treino gira A, B, C e volta (tamb├®m pulando dias) | ABCA
+PASSOU    F5b dois treinos no mesmo dia: sugere o feito h├í mais tempo | sugeriu A, esperado A
+PASSOU    F6 sequ├¬ncia: ontem conta, hoje soma, buraco zera | {"none":{"n":0,"on":false},"y":{"n":3,"on":false},"t":{"n":4,"on":true},"gap":{"n":2,"on":true}}
+PASSOU    F7 gr├ífico "1RM estimado" usa a mesma conta do relat├│rio (40 kg x 20) | gr├ífico=56 relat├│rio=56
+PASSOU    F8 peso do corpo: melhor s├®rie ├® a de mais reps (e depois a de mais carga extra) | melhor=12 reps; com carga extra=5 kg
+PASSOU    F9a muscula├º├úo 60 min / 80 kg gasta de 200 a 450 kcal | 60min=400 kcal, 45min=300 kcal
+PASSOU    F9b treino de 20 h (esquecido aberto) n├úo passa de 900 kcal | 20 h = 840 kcal
+PASSOU    E1 finalizar um treino que ficou aberto 20 h n├úo conta 20 h nem milhares de kcal | dura├º├úo=1.2 h kcal=233 erros=0
+PASSOU    E3 tela Hoje sugere "Pernas completo" depois de peito e costas | achou Pernas na posi├º├úo 241; erros=0
+PASSOU    E4 treino interrompido: sobrevive ao fechar, aparece a barra e grava com a data em que come├ºou | barra=true data=2026-12-02 esperado=2026-12-02 ativo depois=null
+PASSOU    E2 relat├│rio de barra fixa (8,10,12 contra 8,8,8) mostra 12 reps e subida | "Barra fixa | 3 s├®ries ┬À 30 reps | 12 reps | Ôû▓ +4 reps"
+PASSOU    E6 descanso continua depois de recarregar (s├│ web) | n/a no android
+PASSOU    E5 treino que passa da meia-noite fica no dia em que come├ºou (10/06) | data=2026-06-10 dura├º├úo=50 min
+PASSOU    E8 recorde s├│ com carga anterior para superar (Supino 62,5 conta; Rosca nova n├úo) | recordes=["Supino reto (barra)"]
+PASSOU    E7 com 52 semanas de supino, "Usar" preenche as s├®ries com a sugest├úo | sugest├úo="­ƒÆí Hoje: 102,5 kg ├ù 9 Mesma carga, tente 1 rep a mais Usar" campos=102.5,9,102.5,9
+PASSOU    R1 tocar Ô£ô agenda o alarme nativo no fim dos 90 s | [90105,true]
+PASSOU    R2 +15 s reagenda o alarme | [15000]
+PASSOU    R3 Pular cancela o alarme | ["alarm","alarm","cancel"]
+PASSOU    R4 finalizar o treino com descanso rodando cancela o alarme | ["cancel"]
+
+26 casos | 26 passaram | 0 quebraram | 11.5 s (android)
+=== 05-dieta-testes/dieta.js (android)
+PASSOU    F1 metas: Mifflin-St Jeor, atividade, objetivo e ├ígua batem com a conta feita ├á m├úo | A=2740/1768 (2740/1768) B=1350 (1350) C=3350 (3350) ├ígua=2800
+PASSOU    F1b prote├¡na, carbo e gordura somam as calorias da meta (┬▒10 kcal) | desvios acima de 10 kcal: []
+PASSOU    F1c meta autom├ítica nunca abaixo de 1.200 kcal (mulher de 50 kg, sedent├íria, perder gordura) | kcal=1200 e 1200; carbo=89 g
+PASSOU    F1d idade 250, altura 17 cm, peso 8.000 kg e idade 3 n├úo geram meta | resultados=[null,null,null,null]
+PASSOU    F2 tabela de 69 alimentos: kcal fecha com os macros (exceto ├ílcool) | nenhum desvio acima de 20% e 25 kcal
+PASSOU    F2b a lista de alimentos n├úo traz suplemento com "dose" (creatina 3 g = recomenda├º├úo de dose) | encontrado: []
+PASSOU    F3 gramas: 150 g de arroz = 192 kcal; 40 registros de 33 g de banana: desvio de macros Ôëñ 0,05 g por item | 150g=192/3.8/42.2; 0,1g=0.1; 1kg=1280; 40x banana=1292.0 (exato 1293.6); prot 16.0 (17.2)
+PASSOU    F4 soma do dia: v├¡rgula decimal, texto, nulo, dia sem refei├º├Áes, dia que n├úo existe | {"kcal":200.75,"p":3,"c":2,"f":3,"n":2}
+PASSOU    F5 plano ajustado: kcal de cada item bate com gramas ├ù valor por 100 g (Ôëñ 2%) e a refei├º├úo fica a Ôëñ 5% do alvo | pior item=0.2% | pior refei├º├úo vs alvo=4.3%
+PASSOU    F6 IA com kcal ou macros negativos n├úo registra valor negativo | [[0,0,5,1],[0,0,0,0]]
+PASSOU    E1 busca + 150 g de arroz grava 192 kcal no almo├ºo | item={"n":"Arroz branco cozido","g":150,"k":192,"p":3.8}
+PASSOU    E3 repetir o caf├® de ontem: 2 itens copiados com ids novos, mesmas calorias, bot├úo some; sem bot├úo onde ontem n├úo tem nada | copiados=2 kcal=198 idsNovos=true
+PASSOU    E2 por├º├úo padr├úo do p├úo franc├¬s = 50 g (150 kcal); chip "100 g" troca para 300 kcal | padr├úo=50 g, depois=100 g, gravado=300 kcal
+PASSOU    E4 editar: 200 g = 256 kcal e muda para o jantar; apagar um item n├úo mexe nos outros | jantar=256 kcal/200 g, almo├ºo antes de apagar=1, jantar depois=1
+PASSOU    E6 app aberto de um dia para o outro: a aba Dieta passa a ser "Hoje" (e n├úo fica em "Ontem") | antes="Hoje" depois da virada="Hoje"
+PASSOU    E5 anel do Hoje: "kcal restam" N├âO muda com o treino (mostra as gastas ├á parte). Meta j├í tem o fator de atividade, somar de novo contaria em dobro | sem treino=2.240, com treino de 300 kcal=2.240, kcal gastas mostradas=300
+PASSOU    E8a c├│digo de barras: por├º├úo da embalagem (26 g) j├í vem preenchida; 52 g = 260 kcal gravados | por├º├úo=26 g, gravado=260 kcal/52 g
+PASSOU    E8b ao salvar em "Meus alimentos" guarda tamb├®m a por├º├úo da embalagem (n├úo volta a 100 g) | customFoods[0]={"name":"Leite em p├│ ÔÇö Marca X","kcal":500,"p":26,"c":38,"f":27,"pg":26,"pl":"1 por├º├úo da embalagem"}
+PASSOU    E7 plano inteiro duas vezes: a segunda pergunta antes de duplicar (e duplica s├│ se a pessoa confirmar) | ap├│s 2┬║ toque=2 itens, pergunta=true, ap├│s confirmar=4
+PASSOU    E9 busca "frango peito" acha "Peito de frango grelhado" (palavras em qualquer ordem, sem acento nem mai├║scula) | "frango peito"=1 resultado(s), "PEITO de frango"=1
+PASSOU    E8c s├│ kJ na base: 1.046 kJ por 100 g viram 250 kcal | texto="250 kcal ┬À P 6 g ┬À C 70 g ┬À G 10 g"
+PASSOU    E10 alimento manual com kcal "-300" n├úo grava valor negativo | kcal=0 prot=0
+PASSOU    E11 Tomei p├Áe o whey (120 kcal) na dieta uma vez; creatina sem calorias n├úo cria item; desmarcar tira | itens ao marcar=1 (120 kcal), depois de desmarcar=0
+PASSOU    E14 datas do app usam o rel├│gio local: 22:30 de 03/12 em Bras├¡lia ├® dia 03 (o ISO daria 04); nenhum toISOString().slice(0,10) no build | local=2026-12-03 iso=2026-12-04 usos de ISO como data=0
+PASSOU    E13 dia sem "meals" (hoje) e com "meals: null" (ontem) abrem a aba Dieta sem erro | erros=[]
+PASSOU    E12 ├ígua: +250 +250 +500 ÔêÆ250 ÔêÆ2000 +250 termina em 250 ml (nunca negativa) e fica salva | ├ígua=250
+PASSOU    E15 salvar a edi├º├úo de um item que j├í foi apagado n├úo apaga outro item (antes: splice(-1) levava o ├║ltimo) | almo├ºo=["e2"] total=1
+PASSOU    E8d kcal ileg├¡vel ("abc") na base: avisa em vez de mostrar NaN | msg="Produto quebrado: os valores desse cadastro parecem errados. Use o modo Manual com o r├│tulo." box=""
+PASSOU    E8e 3.200 kcal por 100 g (imposs├¡vel: gordura pura tem 900) n├úo ├® aceito sem aviso | msg="Produto absurdo: os valores desse cadastro parecem errados. Use o modo Manual com o r├│tulo." box=""
+
+29 casos | 29 passaram | 0 quebraram | 42.6 s (android)
+=== 03-coach-testes/coach.js (android)
+PASSOU    E1 429 user_limit: avisa que os usos acabaram | bolha="ÔÜá´©Å Voc├¬ j├í usou seus 20 usos de IA de hoje. Amanh├ú tem mais! Para usar al├®m disso, conecte sua pr├│pria chave no Perfil."
+PASSOU    E2 503 rate_limited (cota dos motores): mensagem certa, sem citar o Claude | bolha="ÔÜá´©Å Limite gr├ítis da IA atingido por agora. Tente mais tarde ou conecte a segunda IA no Perfil."
+PASSOU    M1 prompt com 1 ano de uso | turnos=3 json=7214 chars (~1804 tokens) sistema=6972 dados=3788 kb=1278 ida_e_volta=143ms | leva: peso=true idade=true sexo=true corrida=true passos=false suplem=true refeicoes_itens=false nome=false email=false
+--- DADOS DO USU├üRIO (1 ano) ---
+Hoje: quinta-feira, 3 de dezembro, 23:35.
+Perfil: homem, 30 anos, 178 cm, 80 kg, meta de peso 85 kg; objetivo: Ganhar massa.
+Metas do dia: 3.040 kcal, prote├¡na 160 g, carbo 438 g, gordura 72 g, ├ígua 2.800 ml.
+Comido hoje: 0 kcal, prote├¡na 0 g, carbo 0 g, gordura 0 g; ├ígua 0 ml. Faltam 3.040 kcal e 160 g de prote├¡na.
+Sequ├¬ncia: 365 dia(s).
+Nesta semana: 2 atividade(s).
+├Ültimas atividades:
+- 2026-12-02 "Treino E ÔÇö completo": 28 s├®ries, 22.092 kg de volume, 60 min, ~320 kcal; Supino reto (barra) 80,4 kg ├ù 10; Agachamento livre 80,4 kg ├ù 10; Remada curvada 80,4 kg ├ù 10; Desenvolvimento 80,4 kg ├ù 10; Rosca direta 80,4 kg ├ù 10; Tr├¡ceps corda 80,4 kg ├ù 10; Leg press 80,4 kg ├ù 10
+- 2026-11-30 corrida 5,00 km em 28 min
+- 2026-11-28 "Treino A ÔÇö completo": 28 s├®ries, 21.980 kg de volume, 60 min, ~320 kcal; Supino reto (barra) 80 kg ├ù 10; Agachamento livre 80 kg ├ù 10; Remada curvada 80 kg ├ù 10; Desenvolvimento 80 kg ├ù 10; Rosca direta 80 kg ├ù 10; Tr├¡ceps corda 80 kg ├ù 10; Leg press 80 kg ├ù 10
+- 2026-11-27 "Treino J ÔÇö completo": 28 s├®ries, 21.952 kg de volume, 60 min, ~320 kcal; Supino reto (barra) 79,9 kg ├ù 10; Agachamento livre 79,9 kg ├ù 10; Remada curvada 79,9 kg ├ù 10; Desenvolvimento 79,9 kg ├ù 10; Rosca direta 79,9 kg ├ù 10; Tr├¡ceps corda 79,9 kg ├ù 10; Leg press 79,9 kg ├ù 10
+- 2026-11-26 "Treino I ÔÇö completo": 28 s├®ries, 21.924 kg de volume, 60 min, ~320 kcal; Supino reto (barra) 79,8 kg ├ù 10; Agachamento livre 79,8 kg ├ù 10; Remada curvada 79,8 kg ├ù 10; Desenvolvimento 79,8 kg ├ù 10; Rosca direta 79,8 kg ├ù 10; Tr├¡ceps corda 79,8 kg ├ù 10; Leg press 79,8 kg ├ù 10
+- 2026-11-25 "Treino H ÔÇö completo": 28 s├®ries, 21.896 kg de volume, 60 min, ~320 kcal; Supino reto (barra) 79,7 kg ├ù 10; Agachamento livre 79,7 kg ├ù 10; Remada curvada 79,7 kg ├ù 10; Desenvolvimento 79,7 kg ├ù 10; Rosca direta 79,7 kg ├ù 10; Tr├¡ceps corda 79,7 kg ├ù 10; Leg press 79,7 kg ├ù 10
+Recordes de carga: Supino reto (barra) 80,4 kg; Agachamento livre 80,4 kg; Remada curvada 80,4 kg; Desenvolvimento 80,4 kg; Rosca direta 80,4 kg; Tr├¡ceps corda 80,4 kg; Leg press 80,4 kg.
+Fichas salvas:
+- "Treino A ÔÇö completo": Supino reto (barra) 4x8-12, Agachamento livre 4x8-12, Remada curvada 4x8-12, Desenvolvimento 4x8-12, Rosca direta 4x8-12, Tr├¡ceps corda 4x8-12, Leg press 4x8-12, Puxada frente 4x8-12
+- "Treino B ÔÇö completo": Supino reto (barra) 4x8-12, Agachamento livre 4x8-12, Remada curvada 4x8-12, Desenvolvimento 4x8-12, Rosca direta 4x8-12, Tr├¡ceps corda 4x8-12, Leg press 4x8-12, Puxada frente 4x8-12
+- "Treino C ÔÇö completo": Supino reto (barra) 4x8-12, Agachamento livre 4x8-12, Remada curvada 4x8-12, Desenvolvimento 4x8-12, Rosca direta 4x8-12, Tr├¡ceps corda 4x8-12, Leg press 4x8-12, Puxada frente 4x8-12
+- "Treino D ÔÇö completo": Supino reto (barra) 4x8-12, Agachamento livre 4x8-12, Remada curvada 4x8-12, Desenvolvimento 4x8-12, Rosca direta 4x8-12, Tr├¡ceps corda 4x8-12, Leg press 4x8-12, Puxada frente 4x8-12
+- "Treino E ÔÇö completo": Supino reto (barra) 4x8-12, Agachamento livre 4x8-12, Remada curvada 4x8-1
+---
+PASSOU    E3 503 upstream_error: pede para tentar de novo | bolha="ÔÜá´©Å A IA est├í ocupada agora. Tente de novo em instantes."
+PASSOU    E4 sem internet: diz que est├í sem internet | bolha="ÔÜá´©Å Sem conex├úo com a internet."
+PASSOU    M2 conversa longa respeita o limite da Edge (<=12 turnos, <=60.000 chars) | chamadas=10 turnos na ├║ltima=11 chars=4294 historico_local=[["athos.coach.11111111-1111-4111-8111-111111111111",20]] buscas_kb=10
+PASSOU    E5 200 com corpo fora do formato: mensagem de erro, sem travar | bolha="ÔÜá´©Å A IA est├í ocupada agora. Tente de novo em instantes." erros=0
+PASSOU    F1 Salvar como ficha (formato certo) cria a ficha | botao=1 fichas=["Ficha A","Ficha B","Peito 30 min"]
+PASSOU    E7 servidor travado: em at├® 3 min o Coach desiste e libera a conversa | ainda pensando=false bolha="ÔÜá´©Å A IA demorou demais para responder. Tente de novo."
+PASSOU    F2 resposta cortada no meio da <ficha>: n├úo mostra JSON cru para a pessoa | bolha="Monta a├¡:  Supino 3x10"
+PASSOU    K1 pergunta de dose: regra no sistema e biblioteca sem dose | regra_dose=true kb_trechos=5 kb_tem_dose=false trecho=""
+PASSOU    E6 resposta lenta (4 s) chega normal | bolha="Resposta lenta."
+PASSOU    F3 ficha com exerc├¡cio nulo/texto: salva sem erro de JS | erros= ficha=["Remada 3x8-12"]
+PASSOU    K2 nome de ficha com inje├º├úo vai como dado e h├í regra para ignorar ordens dentro dos dados | nome_no_prompt=true regra=true
+PASSOU    T1 nenhum texto fala em "Claude" na tela de IA | []
+PASSOU    P1 plano alimentar com "refeicoes" fora do formato: aviso claro, sem erro | aviso="N├úo consegui montar o plano. Tente de novo." erros=0
+PASSOU    W1 sair da conta apaga a conversa do Coach e a chave de IA | antes=["athos.coach.11111111-1111-4111-8111-111111111111","ficha.ai"] depois=[]
+INFO      A1 descrever refei├º├úo com resposta fora do formato | itens string: erros=0 tela="Adicionar alimento Ô£ò Refei├º├úo Caf├® da manh├ú Almo├ºo Lanche Jantar Ceia " || itens null: erros=0 tela="Adicionar alimento Ô£ò Refei├º├úo Caf├® da manh├ú Almo├ºo Lanche Jantar Ceia " || json cortado: erros=0 tela="N├úo consegui entender a resposta. Tente de novo."
+
+20 casos | 20 passaram | 0 quebraram | 23.5 s (android)
+=== 06-corrida-testes/corrida.js (android)
+PASSA R1 Come├ºar corrida com outra interrompida pendente n├úo apaga a pendente (pergunta antes) :: runStart chamado: false; folha: Atividade interrompida | Uma corrida de 2,11 km foi interrompida antes de ser sa
+PASSA R2 Salvar com leitura da grava├º├úo falhando n├úo apaga o arquivo :: runClear chamado: false; aviso: N├úo consegui ler a grava├º├úo. Ela fica guardada: abra o app de novo para recuperar.
+PASSA R3 Grava├º├úo com tempo fracionado (rel├│gio novo) salva certinho: tempo, parciais, kcal, ritmo :: moving 700, elapsed 713, splits [[1,332,1090,5],[2,668,2180,10]], kcal 147 (peso 70), parcial 1 "5'32\"" na tela: true, erros 0
+PASSA R4 Tela da corrida mostra a parcial do ├║ltimo km com o tempo fracionado :: {"s":"Km 2 em 5'37\" ┬À m├®dia 5'33\"/km","tm":"11:40"} erros 0
+
+4 de 4
+=== 07-social-testes/social.js (android)
+OK    F1 | feed: 6 posts, 5 com formato errado (percurso objeto/texto, stats texto, ex texto) ÔåÆ abre e mostra os 6 (caso S2 do smoke.js) | cart├Áes=6 erros=0 
+OK    F2 | curtir: dois toques r├ípidos ÔåÆ 1 pedido s├│, fica curtido com 1 | pedidos=POST pressed=true texto="ÔÖÑ 1"
+OK    F3 | curtir: o servidor falha ÔåÆ o cora├º├úo volta ao que era (n├úo fica curtido) | pressed=false texto="ÔÖÑ 0"
+OK    F4 | feed: 45 posts ÔåÆ 20, "Ver mais" ÔåÆ 40, ÔåÆ 45 e o bot├úo some, sem repetir | p├íginas=20,40,45 bot├úo=1/0
+OK    F5 | Eu ÔåÆ Pessoas bloqueadas: lista e desbloqueia | bot├úo=1 lista=true DELETE=blocker=eq.11111111-1111-4111-8111-111111111111&blocked=eq.u1
+OK    F6 | postar corrida de 1.200 pontos: o post leva Ôëñ300 pontos, com ref e date da atividade | pontos=300 ref=sx date=2026-12-02 erros=0
+
+6 ok, 0 falhas
+=== 08-ux-testes/ux.js (android)
+T1    OK    registrar ├ígua: 1 toque(s)
+T2    OK    registrar peso: 2 toques (+ digitar o n├║mero)
+T3    OK    registrar refei├º├úo (alimento da lista, por├º├úo padr├úo): 3 toques; entrou=1
+T4    OK    treino da ficha (2 exerc├¡cios ├ù 3 s├®ries) at├® o relat├│rio: 8 toques (1 Iniciar + 6 Ô£ô + 1 Finalizar); relat├│rio aberto=true
+T5    OK    postar texto: 3 toques (+ digitar)
+T6    OK    chegar na busca de amigos a partir do Hoje: 2 toques (Social + Pessoas), depois digitar o nome e tocar em Seguir (+2)
+T7    OK    abrir relat├│rio de treino j├í feito, a partir do Hoje: 3 toques (treino do dia + Ver relat├│rio); bot├úo achado=true
+T8    OK    rever o tutorial: 2 toques
+U4a   OK    bot├úo Pr├│ximo cabe dentro do cart├úo do tutorial em 400 px de largura (folga 21 px)
+U4b   OK    bot├úo Pr├│ximo cabe dentro do cart├úo do tutorial em 360 px de largura (folga 21 px)
+U1    OK    tutorial de primeira vez tem 14 passos; no Passo 5 de 14 h├í bot├úo "Pular": true (antes: s├│ no passo 1, 14 toques para sair)
+U2    OK    Pular no meio do tutorial fecha e volta ao Hoje
+U3    OK    novidades da 2.5.17ÔåÆ2.5.19 (2 vers├Áes seguidas): aviso autom├ítico aparece=true; passos=3; palavras por passo=[14,142,97]
+R1    OK    recuperar senha (c├│digo + nova senha): tela fechou=true, chamadas verify=1 put=1
+R2    OK    senha rejeitada pelo servidor (1┬¬: "Senha fraca: use pelo menos 8 caracteres, misturan"), segunda tentativa com o MESMO c├│digo: tela fechou=true verify=1 put=2
+O1    OK    abrir SEM internet com a conta j├í entrada: tela de entrada=null, conte├║do do Hoje=348 caracteres
+O3    OK    registrar ├ígua offline: indicador mostra "Sem internet ┬À 2 para enviar"
+O4    OK    voltou a internet: itens pendentes depois de 8,5 s = []
+      (token vencido offline: aos 4,5 s gate=loading; aos 20 s gate=null)
+O2    OK    abrir SEM internet com o token de acesso vencido (2 h): tela de entrada=null (se aparecer "login", a pessoa ├® deslogada sem rede)
+G1    OK    port├úo de atualiza├º├úo com vers├úo nova j├í conhecida e SEM internet: aparece=true; bot├Áes=["Atualizar agora"]
+G2    OK    depois de falhar o download sem rede: " usando o app. O que mudou Teste N├úo deu para baixar. Confira a internet e tente de novo. Atualizar agoraÔÇª"
+V1    OK    abas sem nenhum dado (conta nova) mostram conte├║do: hoje=456 treino=326 dieta=577 evolucao=210 perfil=154
+V2    OK    Social com o servidor dando erro 500 (deve dizer que n├úo carregou, n├úo "feed vazio"): "SOCIAL + Postar Feed Desafios Chat Clubes Pessoas Eu Algo deu errado: erro Seguindo Descobrir Atualizar N├úo consegui carregar o feed Confira a internet e toque em Atualizar. Tentar de novo"; bot├úo para tentar de novo=true; erros de JS=0
+M1    OK    painel do administrador tem as abas ["Den├║ncias","Suspensos","N├║meros","Equipe"]
+M2    OK    aba Equipe lista a equipe com pap├®is e o registro de a├º├Áes
+M3    OK    ID curto demais n├úo chama o servidor
+M4    OK    ID que n├úo existe mostra "N├úo achei ningu├®m com esse ID." (toast: N├úo achei ningu├®m com esse ID.)
+M5    OK    adicionar manda {"p_public_id":"5556667","p_role":"admin"}
+M6    OK    tirar da equipe pede confirma├º├úo e manda {"p_user":"u9"}; sem bot├úo para tirar a si mesmo=true
+M10   OK    aba N├║meros mostra o uso do app (ativos, treinos, IA, volta em 7 dias)
+M7    OK    sem erro de JS no painel: 
+M8    OK    moderador comum n├úo v├¬ a aba Equipe: ["Den├║ncias","Suspensos","N├║meros"]
+M11   OK    sem o metricas.sql no banco a aba N├║meros continua como era (sem "Uso do app", sem erro)
+M9    OK    sem o moderacao_2.sql no banco (mod_role n├úo existe) o painel continua com as 3 abas: ["Den├║ncias","Suspensos","N├║meros"]
+C1    OK    o criador v├¬ "Passar o clube" ao lado de Remover em cada membro
+C2    OK    confirmar manda {"p_club":"c1","p_to":"u1"}; texto do aviso: "Confirmar Ô£ò Passar o clube ÔÇ£Corre SPÔÇØ para Ana? Essa pessoa vira o criador e voc├¬ deixa de poder aceitar pedidÔÇª"
+C3    OK    sem erro de JS: 
+A1    OK    ao abrir uma folha (Configura├º├Áes) o foco do teclado/leitor de tela vai para dentro dela
+A2    OK    a tecla Esc fecha a folha
+A3    OK    ao fechar, o foco volta para o bot├úo que abriu (foco em: gear)
+A4    OK    aviso (toast) ├® anunciado por uma regi├úo aria-live: {"t":"SincronizandoÔÇª","a":"polite"}
+
+41 casos, 0 falharam
+FIM

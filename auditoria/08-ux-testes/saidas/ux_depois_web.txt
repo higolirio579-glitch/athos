@@ -1,0 +1,42 @@
+T1    OK    registrar água: 1 toque(s)
+T2    OK    registrar peso: 2 toques (+ digitar o número)
+T3    OK    registrar refeição (alimento da lista, porção padrão): 3 toques; entrou=1
+T4    OK    treino da ficha (2 exercícios × 3 séries) até o relatório: 8 toques (1 Iniciar + 6 ✓ + 1 Finalizar); relatório aberto=true
+T5    OK    postar texto: 3 toques (+ digitar)
+T6    OK    chegar na busca de amigos a partir do Hoje: 2 toques (Social + Pessoas), depois digitar o nome e tocar em Seguir (+2)
+T7    OK    abrir relatório de treino já feito, a partir do Hoje: 3 toques (treino do dia + Ver relatório); botão achado=true
+T8    OK    rever o tutorial: 2 toques
+U4a   OK    botão Próximo cabe dentro do cartão do tutorial em 400 px de largura (folga 21 px)
+U4b   OK    botão Próximo cabe dentro do cartão do tutorial em 360 px de largura (folga 21 px)
+U1    OK    tutorial de primeira vez tem 13 passos; no Passo 5 de 13 há botão "Pular": true (antes: só no passo 1, 14 toques para sair)
+U2    OK    Pular no meio do tutorial fecha e volta ao Hoje
+U3    OK    novidades da 2.5.17→2.5.19 (2 versões seguidas): aviso automático aparece=true; passos=3; palavras por passo=[14,142,97]
+R1    OK    recuperar senha (código + nova senha): tela fechou=true, chamadas verify=1 put=1
+R2    OK    senha rejeitada pelo servidor (1ª: "Senha fraca: use pelo menos 8 caracteres, misturan"), segunda tentativa com o MESMO código: tela fechou=true verify=1 put=2
+O1    OK    abrir SEM internet com a conta já entrada: tela de entrada=null, conteúdo do Hoje=297 caracteres
+O3    OK    registrar água offline: indicador mostra "Sem internet · 2 para enviar"
+O4    OK    voltou a internet: itens pendentes depois de 8,5 s = []
+      (token vencido offline: aos 4,5 s gate=loading; aos 20 s gate=null)
+O2    OK    abrir SEM internet com o token de acesso vencido (2 h): tela de entrada=null (se aparecer "login", a pessoa é deslogada sem rede)
+V1    OK    abas sem nenhum dado (conta nova) mostram conteúdo: hoje=405 treino=372 dieta=577 evolucao=210 perfil=154
+V2    OK    Social com o servidor dando erro 500 (deve dizer que não carregou, não "feed vazio"): "SOCIAL + Postar Feed Desafios Chat Clubes Pessoas Eu Algo deu errado: erro Seguindo Descobrir Atualizar Não consegui carregar o feed Confira a internet e toque em Atualizar. Tentar de novo"; botão para tentar de novo=true; erros de JS=0
+M1    OK    painel do administrador tem as abas ["Denúncias","Suspensos","Números","Equipe"]
+M2    OK    aba Equipe lista a equipe com papéis e o registro de ações
+M3    OK    ID curto demais não chama o servidor
+M4    OK    ID que não existe mostra "Não achei ninguém com esse ID." (toast: Não achei ninguém com esse ID.)
+M5    OK    adicionar manda {"p_public_id":"5556667","p_role":"admin"}
+M6    OK    tirar da equipe pede confirmação e manda {"p_user":"u9"}; sem botão para tirar a si mesmo=true
+M10   OK    aba Números mostra o uso do app (ativos, treinos, IA, volta em 7 dias)
+M7    OK    sem erro de JS no painel: 
+M8    OK    moderador comum não vê a aba Equipe: ["Denúncias","Suspensos","Números"]
+M11   OK    sem o metricas.sql no banco a aba Números continua como era (sem "Uso do app", sem erro)
+M9    OK    sem o moderacao_2.sql no banco (mod_role não existe) o painel continua com as 3 abas: ["Denúncias","Suspensos","Números"]
+C1    OK    o criador vê "Passar o clube" ao lado de Remover em cada membro
+C2    OK    confirmar manda {"p_club":"c1","p_to":"u1"}; texto do aviso: "Confirmar ✕ Passar o clube “Corre SP” para Ana? Essa pessoa vira o criador e você deixa de poder aceitar pedid…"
+C3    OK    sem erro de JS: 
+A1    OK    ao abrir uma folha (Configurações) o foco do teclado/leitor de tela vai para dentro dela
+A2    OK    a tecla Esc fecha a folha
+A3    OK    ao fechar, o foco volta para o botão que abriu (foco em: gear)
+A4    OK    aviso (toast) é anunciado por uma região aria-live: {"t":"Sincronizando…","a":"polite"}
+
+39 casos, 0 falharam

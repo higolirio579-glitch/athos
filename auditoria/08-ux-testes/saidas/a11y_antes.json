@@ -1,0 +1,2280 @@
+{
+ "light:hoje": {
+  "controles": 16,
+  "textos": 39,
+  "pequenos": [
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[quickMeal]",
+    "w": 105,
+    "h": 39,
+    "t": "+ Refeição"
+   },
+   {
+    "el": "button[water]",
+    "w": 105,
+    "h": 39,
+    "t": "+ Água"
+   },
+   {
+    "el": "button[weightSheet]",
+    "w": 105,
+    "h": 39,
+    "t": "+ Peso"
+   },
+   {
+    "el": "button[start].btn.primary",
+    "w": 61,
+    "h": 34,
+    "t": "Iniciar"
+   },
+   {
+    "el": "button[water]",
+    "w": 52,
+    "h": 32,
+    "t": "+250"
+   },
+   {
+    "el": "button[water]",
+    "w": 52,
+    "h": 32,
+    "t": "+500"
+   },
+   {
+    "el": "button[water].mn",
+    "w": 34,
+    "h": 32,
+    "t": "Tirar 250 ml"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": [
+   {
+    "el": "button[water]",
+    "ratio": 3.3,
+    "need": 4.5,
+    "px": 13,
+    "t": "+250",
+    "fg": "rgb(47, 127, 224)"
+   },
+   {
+    "el": "button[water]",
+    "ratio": 3.3,
+    "need": 4.5,
+    "px": 13,
+    "t": "+500",
+    "fg": "rgb(47, 127, 224)"
+   }
+  ]
+ },
+ "light:treino": {
+  "controles": 16,
+  "textos": 24,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[goEvo]",
+    "w": 76,
+    "h": 25,
+    "t": "Ver evolução"
+   },
+   {
+    "el": "button[createMenu].btn.sm",
+    "w": 62,
+    "h": 34,
+    "t": "+ Criar"
+   },
+   {
+    "el": "button[start].btn.sm",
+    "w": 61,
+    "h": 34,
+    "t": "Iniciar"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:dieta": {
+  "controles": 25,
+  "textos": 44,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[dietDay]",
+    "w": 34,
+    "h": 34,
+    "t": "Dia anterior"
+   },
+   {
+    "el": "button[dietDay]",
+    "w": 34,
+    "h": 34,
+    "t": "Próximo dia"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Café da man"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Almoço"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Lanche"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Jantar"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Ceia"
+   },
+   {
+    "el": "button[water].btn.sm",
+    "w": 31,
+    "h": 34,
+    "t": "Tirar 250 ml"
+   },
+   {
+    "el": "button[water].btn.sm",
+    "w": 53,
+    "h": 34,
+    "t": "+250"
+   },
+   {
+    "el": "button[suppEdit].btn.primary",
+    "w": 330,
+    "h": 42,
+    "t": "Adicionar suplemento"
+   },
+   {
+    "el": "button[aiPlan].btn.primary",
+    "w": 330,
+    "h": 42,
+    "t": "Gerar plano com IA"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": [
+   {
+    "el": "button[water].btn.sm",
+    "ratio": 3.3,
+    "need": 4.5,
+    "px": 14,
+    "t": "+250",
+    "fg": "rgb(47, 127, 224)"
+   }
+  ]
+ },
+ "light:evolucao": {
+  "controles": 15,
+  "textos": 38,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[evoTab].on",
+    "w": 76,
+    "h": 33,
+    "t": "Resumo"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 57,
+    "h": 33,
+    "t": "Peso"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 64,
+    "h": 33,
+    "t": "Corpo"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 62,
+    "h": 33,
+    "t": "Força"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 72,
+    "h": 33,
+    "t": "Corrida"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 77,
+    "h": 33,
+    "t": "Calorias"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:perfil": {
+  "controles": 11,
+  "textos": 36,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[profileSheet].btn.sm",
+    "w": 60,
+    "h": 34,
+    "t": "Editar"
+   },
+   {
+    "el": "button[cfgOpen].btn.block",
+    "w": 368,
+    "h": 42,
+    "t": "Configurações"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social": {
+  "controles": 20,
+  "textos": 22,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[socFeedMode].chip",
+    "w": 76,
+    "h": 29,
+    "t": "Seguindo"
+   },
+   {
+    "el": "button[socFeedMode].chip",
+    "w": 78,
+    "h": 29,
+    "t": "Descobrir"
+   },
+   {
+    "el": "button[socReload].chip",
+    "w": 73,
+    "h": 29,
+    "t": "Atualizar"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 166,
+    "h": 42,
+    "t": "Postar uma atividade"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_desafios": {
+  "controles": 21,
+  "textos": 61,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": [
+   {
+    "el": "small",
+    "ratio": 2.39,
+    "need": 4.5,
+    "px": 13,
+    "t": "Seu nível",
+    "fg": "rgb(163, 168, 178)"
+   },
+   {
+    "el": "strong",
+    "ratio": 1,
+    "need": 3,
+    "px": 24,
+    "t": "Nível 1 · Bronze",
+    "fg": "rgb(255, 255, 255)"
+   },
+   {
+    "el": "small",
+    "ratio": 2.39,
+    "need": 4.5,
+    "px": 13,
+    "t": "0 XP no total",
+    "fg": "rgb(163, 168, 178)"
+   },
+   {
+    "el": "span",
+    "ratio": 2.39,
+    "need": 4.5,
+    "px": 13,
+    "t": "0 / 100 XP",
+    "fg": "rgb(163, 168, 178)"
+   },
+   {
+    "el": "span",
+    "ratio": 2.39,
+    "need": 4.5,
+    "px": 13,
+    "t": "faltam 100 para o nível 2",
+    "fg": "rgb(163, 168, 178)"
+   },
+   {
+    "el": "summary",
+    "ratio": 2.2,
+    "need": 4.5,
+    "px": 14,
+    "t": "Como ganhar XP",
+    "fg": "rgb(221, 166, 35)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "Treino finalizado:",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "b",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "50 XP",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "(+10 por recorde)",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "Check-in:",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "b",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "25 XP",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "Corrida:",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "b",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "20 XP + 10 por km",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "· caminhada 6/km · pedal 4/km",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "Cada dia ativo (treino ou refeiç",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "b",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "10 XP",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "li",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "Medalha de desafio:",
+    "fg": "rgb(213, 216, 222)"
+   },
+   {
+    "el": "b",
+    "ratio": 1.43,
+    "need": 4.5,
+    "px": 14,
+    "t": "200 XP",
+    "fg": "rgb(213, 216, 222)"
+   }
+  ]
+ },
+ "light:social_chat": {
+  "controles": 17,
+  "textos": 19,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[socSub].btn.primary",
+    "w": 368,
+    "h": 42,
+    "t": "Encontrar pessoas"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_clubes": {
+  "controles": 26,
+  "textos": 27,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "input",
+    "w": 289,
+    "h": 43,
+    "t": "(só placeholder) Buscar "
+   },
+   {
+    "el": "button[socNewClub].btn.primary",
+    "w": 71,
+    "h": 42,
+    "t": "+ Criar"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 63,
+    "h": 33,
+    "t": "Todos"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 106,
+    "h": 33,
+    "t": "🏋️ Academia"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 91,
+    "h": 33,
+    "t": "🏃 Corrida"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 97,
+    "h": 33,
+    "t": "🚴 Ciclismo"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 94,
+    "h": 33,
+    "t": "🤸 Crossfit"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 75,
+    "h": 33,
+    "t": "🥊 Luta"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 104,
+    "h": 33,
+    "t": "⚡ Funcional"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 80,
+    "h": 33,
+    "t": "⭐ Outro"
+   }
+  ],
+  "semNome": [
+   {
+    "el": "input",
+    "t": "(só placeholder) Buscar clube "
+   }
+  ],
+  "contrasteBaixo": []
+ },
+ "light:social_pessoas": {
+  "controles": 17,
+  "textos": 20,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "input",
+    "w": 368,
+    "h": 43,
+    "t": "Buscar pessoas pelo nome"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:social_eu": {
+  "controles": 20,
+  "textos": 29,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[socEditMe].btn",
+    "w": 163,
+    "h": 42,
+    "t": "Editar perfil"
+   },
+   {
+    "el": "button[socProfile].btn",
+    "w": 159,
+    "h": 42,
+    "t": "Meus posts"
+   },
+   {
+    "el": "button[socBlocked].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Pessoas bloqueadas"
+   },
+   {
+    "el": "button[socLogout].btn.danger",
+    "w": 330,
+    "h": 42,
+    "t": "Sair da conta"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": [
+   {
+    "el": "span.av.lg",
+    "ratio": 2.61,
+    "need": 3,
+    "px": 26,
+    "t": "?",
+    "fg": "rgb(255, 255, 255)"
+   }
+  ]
+ },
+ "light:sheet_refeicao": {
+  "controles": 48,
+  "textos": 88,
+  "pequenos": [
+   {
+    "el": "button.icon-btn",
+    "w": 36,
+    "h": 36,
+    "t": "Fechar"
+   },
+   {
+    "el": "select",
+    "w": 368,
+    "h": 41,
+    "t": "Café da manhã\nAlmoço\nLan"
+   },
+   {
+    "el": "button.btn.block",
+    "w": 368,
+    "h": 42,
+    "t": "▮▯▮▮▯▮\nLer código de bar"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Buscar"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Descrever"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Foto"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Manual"
+   },
+   {
+    "el": "input",
+    "w": 368,
+    "h": 43,
+    "t": "Buscar alimento"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:sheet_peso": {
+  "controles": 4,
+  "textos": 4,
+  "pequenos": [
+   {
+    "el": "button.icon-btn",
+    "w": 36,
+    "h": 36,
+    "t": "Fechar"
+   },
+   {
+    "el": "input",
+    "w": 179,
+    "h": 43,
+    "t": "Peso (kg)"
+   },
+   {
+    "el": "button[ok].btn.primary",
+    "w": 368,
+    "h": 42,
+    "t": "Salvar"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "light:sheet_config": {
+  "controles": 27,
+  "textos": 65,
+  "pequenos": [
+   {
+    "el": "button.icon-btn",
+    "w": 36,
+    "h": 36,
+    "t": "Fechar"
+   },
+   {
+    "el": "button[accSync].btn",
+    "w": 175,
+    "h": 42,
+    "t": "Sincronizar agora"
+   },
+   {
+    "el": "button[socLogout].btn",
+    "w": 147,
+    "h": 42,
+    "t": "Sair da conta"
+   },
+   {
+    "el": "button[accDelete].btn.danger",
+    "w": 330,
+    "h": 42,
+    "t": "Excluir minha conta"
+   },
+   {
+    "el": "button[cfgDm]",
+    "w": 161,
+    "h": 33,
+    "t": "Todo mundo"
+   },
+   {
+    "el": "button[cfgDm]",
+    "w": 161,
+    "h": 33,
+    "t": "Só quem eu sigo"
+   },
+   {
+    "el": "button[coachPers].btn.sm",
+    "w": 61,
+    "h": 34,
+    "t": "Mudar"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 46,
+    "h": 29,
+    "t": "45 s"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 50,
+    "h": 29,
+    "t": "1 min"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 61,
+    "h": 29,
+    "t": "1,5 min"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 53,
+    "h": 29,
+    "t": "2 min"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 53,
+    "h": 29,
+    "t": "3 min"
+   },
+   {
+    "el": "button[cfgTheme]",
+    "w": 106,
+    "h": 33,
+    "t": "Automático"
+   },
+   {
+    "el": "button[cfgTheme]",
+    "w": 106,
+    "h": 33,
+    "t": "Escuro"
+   },
+   {
+    "el": "button[cfgTheme]",
+    "w": 106,
+    "h": 33,
+    "t": "Claro"
+   },
+   {
+    "el": "a",
+    "w": 158,
+    "h": 16,
+    "t": "aistudio.google.com/apik"
+   },
+   {
+    "el": "input",
+    "w": 304,
+    "h": 43,
+    "t": "Chave do Gemini"
+   },
+   {
+    "el": "button[aiSave].btn.primary",
+    "w": 304,
+    "h": 42,
+    "t": "Conectar Gemini"
+   },
+   {
+    "el": "a",
+    "w": 134,
+    "h": 16,
+    "t": "console.groq.com/keys"
+   },
+   {
+    "el": "input",
+    "w": 304,
+    "h": 43,
+    "t": "Chave do Groq"
+   },
+   {
+    "el": "button[groqSave].btn.primary",
+    "w": 304,
+    "h": 42,
+    "t": "Conectar Groq"
+   },
+   {
+    "el": "button[cfgTour].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Ver o tutorial de novo"
+   },
+   {
+    "el": "button[newsAgain].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Ver as novidades da vers"
+   },
+   {
+    "el": "button[legalOpen].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Termos de uso"
+   },
+   {
+    "el": "button[legalOpen].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Política de privacidade"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": [
+   {
+    "el": "span.chip.ok",
+    "ratio": 3.63,
+    "need": 4.5,
+    "px": 13,
+    "t": "Ativa",
+    "fg": "rgb(27, 138, 80)"
+   },
+   {
+    "el": "span.chip.ok",
+    "ratio": 3.16,
+    "need": 4.5,
+    "px": 13,
+    "t": "20 de 20 hoje",
+    "fg": "rgb(27, 138, 80)"
+   }
+  ]
+ },
+ "light:sessao": null,
+ "dark:hoje": {
+  "controles": 16,
+  "textos": 39,
+  "pequenos": [
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[quickMeal]",
+    "w": 105,
+    "h": 39,
+    "t": "+ Refeição"
+   },
+   {
+    "el": "button[water]",
+    "w": 105,
+    "h": 39,
+    "t": "+ Água"
+   },
+   {
+    "el": "button[weightSheet]",
+    "w": 105,
+    "h": 39,
+    "t": "+ Peso"
+   },
+   {
+    "el": "button[start].btn.primary",
+    "w": 61,
+    "h": 34,
+    "t": "Iniciar"
+   },
+   {
+    "el": "button[water]",
+    "w": 52,
+    "h": 32,
+    "t": "+250"
+   },
+   {
+    "el": "button[water]",
+    "w": 52,
+    "h": 32,
+    "t": "+500"
+   },
+   {
+    "el": "button[water].mn",
+    "w": 34,
+    "h": 32,
+    "t": "Tirar 250 ml"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:treino": {
+  "controles": 16,
+  "textos": 24,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[goEvo]",
+    "w": 76,
+    "h": 25,
+    "t": "Ver evolução"
+   },
+   {
+    "el": "button[createMenu].btn.sm",
+    "w": 62,
+    "h": 34,
+    "t": "+ Criar"
+   },
+   {
+    "el": "button[start].btn.sm",
+    "w": 61,
+    "h": 34,
+    "t": "Iniciar"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:dieta": {
+  "controles": 25,
+  "textos": 44,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[dietDay]",
+    "w": 34,
+    "h": 34,
+    "t": "Dia anterior"
+   },
+   {
+    "el": "button[dietDay]",
+    "w": 34,
+    "h": 34,
+    "t": "Próximo dia"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Café da man"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Almoço"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Lanche"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Jantar"
+   },
+   {
+    "el": "button[addFood].plus",
+    "w": 38,
+    "h": 38,
+    "t": "Adicionar em Ceia"
+   },
+   {
+    "el": "button[water].btn.sm",
+    "w": 31,
+    "h": 34,
+    "t": "Tirar 250 ml"
+   },
+   {
+    "el": "button[water].btn.sm",
+    "w": 53,
+    "h": 34,
+    "t": "+250"
+   },
+   {
+    "el": "button[suppEdit].btn.primary",
+    "w": 330,
+    "h": 42,
+    "t": "Adicionar suplemento"
+   },
+   {
+    "el": "button[aiPlan].btn.primary",
+    "w": 330,
+    "h": 42,
+    "t": "Gerar plano com IA"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:evolucao": {
+  "controles": 15,
+  "textos": 38,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[evoTab].on",
+    "w": 76,
+    "h": 33,
+    "t": "Resumo"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 57,
+    "h": 33,
+    "t": "Peso"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 64,
+    "h": 33,
+    "t": "Corpo"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 62,
+    "h": 33,
+    "t": "Força"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 72,
+    "h": 33,
+    "t": "Corrida"
+   },
+   {
+    "el": "button[evoTab]",
+    "w": 77,
+    "h": 33,
+    "t": "Calorias"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:perfil": {
+  "controles": 11,
+  "textos": 36,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[profileSheet].btn.sm",
+    "w": 60,
+    "h": 34,
+    "t": "Editar"
+   },
+   {
+    "el": "button[cfgOpen].btn.block",
+    "w": 368,
+    "h": 42,
+    "t": "Configurações"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social": {
+  "controles": 20,
+  "textos": 22,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[socFeedMode].chip",
+    "w": 76,
+    "h": 29,
+    "t": "Seguindo"
+   },
+   {
+    "el": "button[socFeedMode].chip",
+    "w": 78,
+    "h": 29,
+    "t": "Descobrir"
+   },
+   {
+    "el": "button[socReload].chip",
+    "w": 73,
+    "h": 29,
+    "t": "Atualizar"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 166,
+    "h": 42,
+    "t": "Postar uma atividade"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_desafios": {
+  "controles": 21,
+  "textos": 61,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   },
+   {
+    "el": "button[chJoin].btn.sm",
+    "w": 330,
+    "h": 34,
+    "t": "Participar e disputar"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_chat": {
+  "controles": 17,
+  "textos": 19,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[socSub].btn.primary",
+    "w": 368,
+    "h": 42,
+    "t": "Encontrar pessoas"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_clubes": {
+  "controles": 26,
+  "textos": 27,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "input",
+    "w": 289,
+    "h": 43,
+    "t": "(só placeholder) Buscar "
+   },
+   {
+    "el": "button[socNewClub].btn.primary",
+    "w": 71,
+    "h": 42,
+    "t": "+ Criar"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 63,
+    "h": 33,
+    "t": "Todos"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 106,
+    "h": 33,
+    "t": "🏋️ Academia"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 91,
+    "h": 33,
+    "t": "🏃 Corrida"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 97,
+    "h": 33,
+    "t": "🚴 Ciclismo"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 94,
+    "h": 33,
+    "t": "🤸 Crossfit"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 75,
+    "h": 33,
+    "t": "🥊 Luta"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 104,
+    "h": 33,
+    "t": "⚡ Funcional"
+   },
+   {
+    "el": "button[clubK].cx-chip",
+    "w": 80,
+    "h": 33,
+    "t": "⭐ Outro"
+   }
+  ],
+  "semNome": [
+   {
+    "el": "input",
+    "t": "(só placeholder) Buscar clube "
+   }
+  ],
+  "contrasteBaixo": []
+ },
+ "dark:social_pessoas": {
+  "controles": 17,
+  "textos": 20,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "input",
+    "w": 368,
+    "h": 43,
+    "t": "Buscar pessoas pelo nome"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:social_eu": {
+  "controles": 20,
+  "textos": 29,
+  "pequenos": [
+   {
+    "el": "button.bell",
+    "w": 40,
+    "h": 40,
+    "t": "Notificações"
+   },
+   {
+    "el": "button.gear",
+    "w": 40,
+    "h": 40,
+    "t": "Configurações"
+   },
+   {
+    "el": "button[socNewPost].btn.primary",
+    "w": 73,
+    "h": 34,
+    "t": "+ Postar"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Feed"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 64,
+    "h": 33,
+    "t": "Desafios"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Chat"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Clubes"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 61,
+    "h": 33,
+    "t": "Pessoas"
+   },
+   {
+    "el": "button[socSub]",
+    "w": 55,
+    "h": 33,
+    "t": "Eu"
+   },
+   {
+    "el": "button[socEditMe].btn",
+    "w": 163,
+    "h": 42,
+    "t": "Editar perfil"
+   },
+   {
+    "el": "button[socProfile].btn",
+    "w": 159,
+    "h": 42,
+    "t": "Meus posts"
+   },
+   {
+    "el": "button[socBlocked].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Pessoas bloqueadas"
+   },
+   {
+    "el": "button[socLogout].btn.danger",
+    "w": 330,
+    "h": 42,
+    "t": "Sair da conta"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": [
+   {
+    "el": "span.av.lg",
+    "ratio": 2.61,
+    "need": 3,
+    "px": 26,
+    "t": "?",
+    "fg": "rgb(255, 255, 255)"
+   }
+  ]
+ },
+ "dark:sheet_refeicao": {
+  "controles": 48,
+  "textos": 88,
+  "pequenos": [
+   {
+    "el": "button.icon-btn",
+    "w": 36,
+    "h": 36,
+    "t": "Fechar"
+   },
+   {
+    "el": "select",
+    "w": 368,
+    "h": 41,
+    "t": "Café da manhã\nAlmoço\nLan"
+   },
+   {
+    "el": "button.btn.block",
+    "w": 368,
+    "h": 42,
+    "t": "▮▯▮▮▯▮\nLer código de bar"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Buscar"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Descrever"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Foto"
+   },
+   {
+    "el": "button",
+    "w": 88,
+    "h": 33,
+    "t": "Manual"
+   },
+   {
+    "el": "input",
+    "w": 368,
+    "h": 43,
+    "t": "Buscar alimento"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:sheet_peso": {
+  "controles": 4,
+  "textos": 4,
+  "pequenos": [
+   {
+    "el": "button.icon-btn",
+    "w": 36,
+    "h": 36,
+    "t": "Fechar"
+   },
+   {
+    "el": "input",
+    "w": 179,
+    "h": 43,
+    "t": "Peso (kg)"
+   },
+   {
+    "el": "button[ok].btn.primary",
+    "w": 368,
+    "h": 42,
+    "t": "Salvar"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:sheet_config": {
+  "controles": 27,
+  "textos": 65,
+  "pequenos": [
+   {
+    "el": "button.icon-btn",
+    "w": 36,
+    "h": 36,
+    "t": "Fechar"
+   },
+   {
+    "el": "button[accSync].btn",
+    "w": 175,
+    "h": 42,
+    "t": "Sincronizar agora"
+   },
+   {
+    "el": "button[socLogout].btn",
+    "w": 147,
+    "h": 42,
+    "t": "Sair da conta"
+   },
+   {
+    "el": "button[accDelete].btn.danger",
+    "w": 330,
+    "h": 42,
+    "t": "Excluir minha conta"
+   },
+   {
+    "el": "button[cfgDm]",
+    "w": 161,
+    "h": 33,
+    "t": "Todo mundo"
+   },
+   {
+    "el": "button[cfgDm]",
+    "w": 161,
+    "h": 33,
+    "t": "Só quem eu sigo"
+   },
+   {
+    "el": "button[coachPers].btn.sm",
+    "w": 61,
+    "h": 34,
+    "t": "Mudar"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 46,
+    "h": 29,
+    "t": "45 s"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 50,
+    "h": 29,
+    "t": "1 min"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 61,
+    "h": 29,
+    "t": "1,5 min"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 53,
+    "h": 29,
+    "t": "2 min"
+   },
+   {
+    "el": "button[restDef].chip",
+    "w": 53,
+    "h": 29,
+    "t": "3 min"
+   },
+   {
+    "el": "button[cfgTheme]",
+    "w": 106,
+    "h": 33,
+    "t": "Automático"
+   },
+   {
+    "el": "button[cfgTheme]",
+    "w": 106,
+    "h": 33,
+    "t": "Escuro"
+   },
+   {
+    "el": "button[cfgTheme]",
+    "w": 106,
+    "h": 33,
+    "t": "Claro"
+   },
+   {
+    "el": "a",
+    "w": 158,
+    "h": 16,
+    "t": "aistudio.google.com/apik"
+   },
+   {
+    "el": "input",
+    "w": 304,
+    "h": 43,
+    "t": "Chave do Gemini"
+   },
+   {
+    "el": "button[aiSave].btn.primary",
+    "w": 304,
+    "h": 42,
+    "t": "Conectar Gemini"
+   },
+   {
+    "el": "a",
+    "w": 134,
+    "h": 16,
+    "t": "console.groq.com/keys"
+   },
+   {
+    "el": "input",
+    "w": 304,
+    "h": 43,
+    "t": "Chave do Groq"
+   },
+   {
+    "el": "button[groqSave].btn.primary",
+    "w": 304,
+    "h": 42,
+    "t": "Conectar Groq"
+   },
+   {
+    "el": "button[cfgTour].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Ver o tutorial de novo"
+   },
+   {
+    "el": "button[newsAgain].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Ver as novidades da vers"
+   },
+   {
+    "el": "button[legalOpen].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Termos de uso"
+   },
+   {
+    "el": "button[legalOpen].btn.block",
+    "w": 330,
+    "h": 42,
+    "t": "Política de privacidade"
+   }
+  ],
+  "semNome": [],
+  "contrasteBaixo": []
+ },
+ "dark:sessao": null
+}
